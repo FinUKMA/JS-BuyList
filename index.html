@@ -8,6 +8,80 @@
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
+<div class="container">
+	<div class="left-panel">
+		<div class="input-section">
+			<input type="text" class="product-input" placeholder="Назва товару" >
+			<button class="add-button" data-tooltip="Додати товар до списку">Додати</button>
+		</div>
+
+		<div class="product-list">
+			<!-- Помідори -->
+			<div class="product-item">
+				<div class="product-name not-bought">Помідори</div>
+				<div class="quantity-controls">
+					<span class="quantity-display">2</span>
+				</div>
+				<div class="status-section">
+					<button class="status-btn not-bought-btn" data-tooltip="Відмітити як не куплено">Не куплено</button>
+				</div>
+			</div>
+
+			<!-- Печиво -->
+			<div class="product-item">
+				<div class="product-name">Печиво</div>
+				<div class="quantity-controls">
+					<button class="quantity-btn decrease-btn" data-tooltip="Зменшити кількість">−</button>
+					<span class="quantity-display">2</span>
+					<button class="quantity-btn increase-btn" data-tooltip="Збільшити кількість">+</button>
+				</div>
+				<div class="status-section">
+					<button class="status-btn bought-btn" data-tooltip="Відмітити як куплено">Куплено</button>
+					<button class="delete-btn" data-tooltip="Видалити товар">×</button>
+				</div>
+			</div>
+
+			<!-- Сир -->
+			<div class="product-item">
+				<div class="product-name selected">Сир</div>
+				<div class="quantity-controls">
+					<button class="quantity-btn decrease-btn disabled" data-tooltip="Зменшити кількість (недоступно)">−</button>
+					<span class="quantity-display">1</span>
+					<button class="quantity-btn increase-btn" data-tooltip="Збільшити кількість">+</button>
+				</div>
+				<div class="status-section">
+					<button class="status-btn bought-btn" data-tooltip="Відмітити як куплено">Куплено</button>
+					<button class="delete-btn" data-tooltip="Видалити товар">×</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="right-panel">
+		<div class="stats-section">
+			<h3>Залишилося</h3>
+			<div class="stats-badges">
+				<div class="stat-badge" data-tooltip="Товари до покупки">
+					Печиво
+					<span class="stat-count">2</span>
+				</div>
+				<div class="stat-badge" data-tooltip="Товари до покупки">
+					Сир
+					<span class="stat-count">1</span>
+				</div>
+			</div>
+
+			<div class="bought-items">
+				<h3>Куплено</h3>
+				<div class="bought-item" data-tooltip="Куплений товар">
+					<span class="bought-item-name">Помідори</span>
+					<span class="bought-item-quantity">2</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
 <div class="author-badge">
 	<div class="badge-label">BuyList</div>
 	<div class="badge-author">
@@ -15,9 +89,5 @@
 		<div class="badge-name">Anastasia Zarovska</div>
 	</div>
 </div>
-<!--	<span class="product-item">-->
-<!--		Apple-->
-<!--		<span class="amount">4</span>-->
-<!--	</span>-->
 </body>
 </html>
