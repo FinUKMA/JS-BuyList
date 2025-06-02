@@ -1,16 +1,106 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <meta name="description" content="Buy List">
+    <meta name ="author" content="Artem Hrytsenko">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy List</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+<div class="container">
+    <div class="main-panel">
+        <div class="add-form">
+            <input type="text" placeholder="Назва товару">
+            <button data-tooltip="Додати новий товар до списку">Додати</button>
+        </div>
+
+        <div class="product-list">
+            <div class="product-row bought">
+                <div class="left-section">
+                    <div class="product-name bought">Помідори</div>
+                </div>
+                <div class="center-section">
+                    <div class="quantity-section">
+                        <button class="quantity-btn minus-btn" data-tooltip="Зменшити кількість">−</button>
+                        <span class="quantity-display">2</span>
+                        <button class="quantity-btn plus-btn" data-tooltip="Збільшити кількість">+</button>
+                    </div>
+                </div>
+                <div class="right-section">
+                    <button class="status-btn status-not-bought" data-tooltip="Змінити статус покупки">Не куплено</button>
+                    <button class="delete-btn" data-tooltip="Видалити товар">×</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="left-section">
+                    <div class="product-name">Печиво</div>
+                </div>
+                <div class="center-section">
+                    <div class="quantity-section">
+                        <button class="quantity-btn minus-btn" data-tooltip="Зменшити кількість">−</button>
+                        <span class="quantity-display">2</span>
+                        <button class="quantity-btn plus-btn" data-tooltip="Збільшити кількість">+</button>
+                    </div>
+                </div>
+                <div class="right-section">
+                    <button class="status-btn status-bought" data-tooltip="Змінити статус покупки">Куплено</button>
+                    <button class="delete-btn" data-tooltip="Видалити товар">×</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="left-section">
+                    <input type="text" class="new-product-input" placeholder="Сир" value="Сир">
+                </div>
+                <div class="center-section">
+                    <div class="quantity-section">
+                        <button class="quantity-btn minus-btn light" data-tooltip="Зменшити кількість">−</button>
+                        <span class="quantity-display">1</span>
+                        <button class="quantity-btn plus-btn" data-tooltip="Збільшити кількість">+</button>
+                    </div>
+                </div>
+                <div class="right-section">
+                    <button class="status-btn status-bought" data-tooltip="Змінити статус покупки">Куплено</button>
+                    <button class="delete-btn" data-tooltip="Видалити товар">×</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="side-panel">
+        <h2 class="side-title">Залишилося</h2>
+
+        <div class="remaining-section">
+            <div class="remaining-items">
+                <div class="remaining-tag">
+                    <span class="remaining-name">Печиво</span>
+                    <span class="remaining-count">2</span>
+                </div>
+
+                <div class="remaining-tag">
+                    <span class="remaining-name">Сир</span>
+                    <span class="remaining-count">1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bought-section">
+            <h3 class="bought-title">Куплено</h3>
+            <div class="category-item">
+                <span class="category-name bought">Помідори</span>
+                <span class="category-count">2</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="buylist-badge" id="buylistBadge">
+        <span class="badge-title">Buy List</span>
+        <span class="badge-author">Created by: Artem Hrytsenko</span>
+    </div>
+</div>
+
 </body>
 </html>
