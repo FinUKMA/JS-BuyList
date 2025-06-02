@@ -1,17 +1,331 @@
-.product-item {
-	background-color: gray;
-	display: inline-block;
-	height: 25px;
-	padding: 5px;
-	border-radius: 5px;
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
+body {
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  background-color: lightgray;
+}
+
+.container {
+  display: flex;
+  gap: 3%;
+  width: 70%;
+  justify-content: center;
+}
+
+.left-column {
+  flex: 0 1 70%;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+}
+
+.right-column {
+  flex: 0 1 30%;
+  display: flex;
+  flex-direction: column;
+}
+
+.left-column,
+.right-column {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+    position: relative;
+  }
+
+  .left-column,
+  .right-column {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+
+.left-column > div:not(:last-child),
+.right-column > div:not(:last-child) {
+  border-bottom: 1px solid #ccc;
+}
+
+/* Ліва колонка */
+.flex-container {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.flex-container > span:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.input-row {
+  padding-left: 10px;
+  padding-right: 10px;
+  display: flex;
+  height: 50px;
+  align-items: center;
+}
+
+.input-row input[type="text"] {
+  padding: 5px;
+  color: #ccc;
+  border-style: solid none solid solid;
+  border-width: 1px 0 1px 1px;
+  border-color: #ccc;
+  border-bottom-left-radius: 4px;
+  border-top-left-radius: 4px;
+  box-sizing: border-box;
+  flex-grow: 1;
+  font-size: 13px;
+  height: 55%;
+}
+
+.inside-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.product-amount {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  padding: 5px;
+}
+
+.product-name {
+  font-size: 13px;
+}
+
+.flex-container > input {
+  border: #3595df 1px solid;
+  box-shadow: 0 0 2px 1px rgba(82, 170, 238, 0.5);
+  border-radius: 2px;
+  width: 18%;
+}
+
+/* Кнопки лівої колонки*/
+
+.circle-button {
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: bold;
+  border: none;
+  height: 25px;
+  width: 25px;
+  line-height: 25px;
+}
+
+[name="substract-product"],
+[name="delete-product"] {
+  background-color: rgb(219, 100, 70);
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  border: none;
+  height: 25px;
+  width: 25px;
+  line-height: 25%;
+}
+
+.one-left {
+  background-color: rgb(223, 147, 128);
+}
+
+[name="delete-product"] {
+  border-radius: 3px;
+}
+
+[name="add-one-product"] {
+  background-color: rgb(125, 178, 125);
+}
+
+[name="add-product"] {
+  padding-right: 20px;
+  padding-left: 20px;
+  font-size: 13px;
+  color: white;
+  font-weight: bold;
+  background-color: #2285d0;
+  border-bottom-right-radius: 4px;
+  border-top-right-radius: 4px;
+  box-sizing: border-box;
+  height: 55%;
+  border: none;
+}
+
+.check-button {
+  color: rgb(118, 118, 118);
+  font-weight: bold;
+  border: 1px solid rgb(195, 195, 195);
+  height: 25px;
+  font-size: 10px;
+  font-weight: bold;
+  padding-right: 10px;
+  padding-left: 10px;
+  border-radius: 3px;
+}
+
+/* Права колонка */
+.row {
+  padding-left: 10px;
+  padding-right: 10px;
+  gap: 1%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 50px;
+}
+
+.right-column label {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.product-item,
+.product-amount {
+  background-color: #e8e8e8;
+  color: #5e5e5e;
+  box-sizing: border-box;
+  border-radius: 5px;
+  height: 25px;
+  font-weight: bold;
+}
+
+.product-item {
+  font-size: 10px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 5%;
+  padding: 8px;
+}
+
+
+
 .amount {
-	background-color: yellow;
-	border-radius: 10px;
-	
-	display: inline-block;
-	height: 20px;
-	width: 20px;
-	text-align: center;
+  color: white;
+  font-weight: bold;
+  background-color: rgb(255, 132, 0);
+  border-radius: 50%;
+  height: 20px;
+  aspect-ratio: 1 / 1;
+  text-align: center;
+  line-height: 20px;
+  font-size: 10px;
+}
+
+button {
+  position: relative;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 2px rgba(0, 0, 0, 0.2);
+}
+button:active {
+  box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.5);
+}
+
+button.one-left:active {
+  box-shadow: inset 0 -2px 2px rgba(0, 0, 0, 0.2);
+}
+
+.badge {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 30px;
+  background: #d000d0;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  padding: 16px;
+  color: white;
+  transition: height 0.4s ease, background-color 0.4s ease;
+}
+
+.center {
+  font-size: 25px;
+  font-weight: bold;
+  text-align: baseline;
+}
+
+.badge:hover {
+  height: 75px;
+  background-color: #3a00d0;
+}
+
+.creator {
+  margin-top: 15px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.name {
+  font-size: 17px;
+}
+
+.badge:hover .creator {
+  opacity: 1;
+}
+
+@media print {
+  .badge {
+    background-color: white;
+    color: #000000;
+    border: 2px solid #3a00d0;
+    height: auto;
+  }
+
+  .center {
+    display: none;
+  }
+
+  .creator {
+    opacity: 1;
+  }
+}
+
+button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px) scale(0.5);
+  background-color: #3a00d0;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+button:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.crossed {
+  text-decoration: line-through;
+}
+.white {
+  text-decoration: line-through;
+  color: white;
 }
