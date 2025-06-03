@@ -323,6 +323,11 @@ body {
     z-index: var(--z-higher);
 }
 
+.status-btn.full-width {
+    width: calc(3.3vw + var(--spacing-lg));
+    margin-right: var(--spacing-lg);
+}
+
 .status-not-bought {
     background: var(--color-pink-light);
     color: var(--color-purple);
@@ -375,6 +380,15 @@ body {
 .product-row.bought .delete-btn {
     visibility: hidden;
 }
+
+.product-row.bought .right-section {
+    justify-content: flex-end;
+}
+
+.product-row.bought .delete-btn {
+    display: none;
+}
+
 
 /* Заголовки бічної панелі */
 .side-title {
@@ -681,10 +695,17 @@ body {
         padding: var(--spacing-xs) var(--spacing-md);
     }
 
+    .product-row{
+        overflow: hidden;
+    }
+    .product-row.bought .quantity-section{
+        padding: 0 6vw 0 0;
+    }
     /* Анімації на передньому плані для мобільної версії */
     .quantity-btn, .delete-btn, .status-btn, .add-form button {
         position: relative;
         z-index: var(--z-elevated);
+        white-space: nowrap;
     }
 
     .quantity-btn:hover, .delete-btn:hover, .status-btn:hover, .add-form button:hover {
@@ -770,7 +791,7 @@ body {
         align-items: center;
     }
 
-    .buylist-badge .badge-title::before {
+    .buylist-badge .ba dge-title::before {
         visibility: visible;
         content: "Artem\A Hrytsenko";
         position: absolute;
