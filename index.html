@@ -1,16 +1,117 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+<html lang="uk">
+<head>
+	<meta charset="UTF-8">
+	<title>My Page</title>
+	<link rel="stylesheet" type="text/css" href="main.css" />
+	<script src="main.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+
+<div id="badge" >
+	<div id = "content" data-attr = "hover-content">Buy list</div>
+	<div id = "hover-content"><br><br>Created by: <br> Dzhos Dmytro</div>
+</div>
+<main id = "main">
+	<div id = "container">
+		<footer>
+			<div id = "input">
+				<label for="textbox"></label><input type = "text" id = "textbox" placeholder = "Назва товару">
+				<button id = "add" data-tooltip="Додати">Додати</button>
+			</div>
+		</footer>
+
+		<div class="item">
+			<div class = "name" style="text-decoration: line-through">Помідор</div>
+			<button class = "plus-button" data-tooltip="Додати товар" style="visibility: hidden"></button>
+			<div class = "item-counter">2</div>
+			<button class = "minus-button" style="visibility: hidden" >-</button>
+			<div class = "bought-button">Не куплено</div>
+			<button  class = "remove-button" style = "visibility: hidden" data-tooltip="Видалити">✖️</button>
+		</div>
+		<div class="item">
+			<div class = "name">Печиво</div>
+			<button class = "plus-button" data-tooltip="Додати товар">+</button>
+			<div class = "item-counter">2</div>
+			<div class = "minus-button" data-tooltip="Списати товар">-</div>
+			<div class = "bought-button">Куплено</div>
+			<button id = "delete-button" class = "remove-button" data-tooltip="Видалити">✖️</button>
+		</div>
+		<div class="item">
+			<div class = "name">Сир</div>
+			<button class = "plus-button" data-tooltip="Додати товар">+</button>
+			<div class = "item-counter">2</div>
+			<div class = "minus-button" data-tooltip="Списати товар">-</div>
+			<div class = "bought-button">Куплено</div>
+			<button class = "remove-button" data-tooltip="Видалити">✖️</button>
+		</div>
+
+	</div>
+	<div id="storage">
+		<div class = "left">
+			<section class = "items">Залишилося</section>
+			<hr style="border: none; border-top: 1px solid darkgray;">
+			<div class = "products">
+				<div class = "product-item">
+					<div class = "item-box">
+						Печиво
+						<div class = "counter">1</div>
+					</div>
+					<div class = "item-box">
+						Печиво
+						<div class = "counter">1</div>
+					</div>
+					<div class = "item-box">
+						Печиво
+						<div class = "counter">1</div>
+					</div>
+					<div class = "item-box">
+						Сир
+						<div class = "counter">1</div>
+					</div>
+					<div class = "item-box">
+						Сир
+						<div class = "counter">1</div>
+					</div>
+					<div class = "item-box">
+						Сир
+						<div class = "counter">1</div>
+					</div>
+					<div class = "item-box">
+						Сир
+						<div class = "counter">1</div>
+					</div>
+					<div class = "item-box">
+						Сир
+						<div class = "counter">1</div>
+					</div>
+				</div>
+			</div>
+			<hr style="border: none; border-top: 1px solid darkgray;">
+		</div>
+		<section class = "items">Куплено</section>
+		<hr style="border: none; border-top: 1px solid darkgray;">
+		<div class = "products">
+			<div class = "product-item">
+				<div class = "item-box" >
+					<del>Помідори</del>
+					<div class = "counter" style="text-decoration: line-through">2</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</main>
+
+<script>
+	window.onbeforeprint = () => {
+		document.getElementById('content').textContent = '';
+	}
+	window.onafterprint = () => {
+		document.getElementById('content').textContent = "";
+	}
+</script>
+
 </body>
 </html>
