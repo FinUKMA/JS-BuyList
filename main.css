@@ -1,17 +1,465 @@
-.product-item {
-	background-color: gray;
-	display: inline-block;
-	height: 25px;
-	padding: 5px;
-	border-radius: 5px;
-}
+body {
+            font-family: Arial, sans-serif;
+            background: rgb(222, 232, 223);
+			/* для того щоб зрівнятись з краями рамок*/
+            margin: 0;
+			/* для відступу від рамок*/
+            padding: 20px;
+			/*активує Flexbox-модуль CSS для цього елемента та його безпосередніх дочірніх елементів
+			Це дозволяє легко вирівнювати, розподіляти простір та упорядковувати дочірні елементи в одновимірному просторі */
+            display: flex;
+			/*Вирівнює flex-елементи вздовж головної осі всередині flex-контейнера*/
+            justify-content: center;
+			/*висота ніколи не буде меншою за вказаний розмір*/
+            min-height: 100vh;
+        }
+			/**/
+        .container {
+            
+            display: flex;
+			/*Відстань між flex елементами*/
+            gap: 10%;
+            width: 90%;
+			height: 45%;
+            max-width: 900px;
+        }
 
-.amount {
-	background-color: yellow;
-	border-radius: 10px;
-	
-	display: inline-block;
-	height: 20px;
-	width: 20px;
-	text-align: center;
-}
+        .main-content {
+			/*замість grow, shrink, basis, отримає  в два рази більше місця ніж бокова*/
+            /* Займає 2/3 простору */
+            flex: 2;
+            background: white;
+			/*Закругляє кути елемента*/
+            border-radius: 8px;
+            padding: 20px;
+			/*Робить тіні, перший три значення це зміщення й радіус розмиття тіні*/
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 10);
+        }
+			/**/
+        .sidebar {
+			/*замість grow, shrink, basis*/
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 10);
+        }
+
+        .input-section {
+            display: flex;
+            flex-wrap: wrap; /* Дозволяє переносити елементи */
+            /* gap: 10px; */
+            margin-bottom: 20px;
+        }
+			/**/
+       .product-input {
+            flex: 1;
+            min-width: 120px; /* Мінімальна ширина */
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid #ddd; 
+            border-radius: 4px;
+            box-sizing: border-box; /* Додано */
+        }
+
+        /* Кнопка Додати */
+        .add-button {
+            background: rgb(55, 145, 206);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+            position: relative;
+            min-width: 80px; /* Мінімальна ширина */
+            box-sizing: border-box; /* все вміщається в ширину, вказану раніше*/
+        }
+			/* Псевдоелемент для анімації при наведенні */
+        .add-button:hover {
+            background: #ea1d6f;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;/*fr - fraction(частина вільного  простору)*/
+            align-items: center;
+            justify-items: center; /* вирівнювання по горизонталі */
+            padding: 10px 0;
+            border-top: 1px solid #ddd;
+            min-height: 60px;
+            gap: 10px;
+        }
+
+        .product-item {
+			grid-column: 1; /* Перша колонка */
+            min-width: 0;
+            overflow: hidden;/*ховає все що за межами*/
+            text-overflow: ellipsis;/*три крапки, якщо текст довгий*/
+            white-space: nowrap; /* Не переносити текст */
+            padding-right: 10px;
+           
+        }
+        .product-item input[type="text"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+       .editable-product {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+            text-align: center;
+            max-width: 140px; /* Щоб вмістилось у 150px контейнер */
+        }
+
+        /* Центруючий контейнер */
+        .quantity-center {
+            grid-column: 2;
+            display: flex;
+            justify-content: center;
+        }
+
+        .crossed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: row;
+            align-items:center;
+            justify-content:center;
+            gap: 5px;
+            flex-shrink: 0;/*заборона стискання*/
+        }
+        .hidden {
+            visibility: hidden;
+        }
+
+                /* Контейнер для правих кнопок */
+        .action-buttons {
+            grid-column: 3;
+            display: flex;
+            justify-content: center; /* Змінено на center */
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 25px;
+			height: 25px;
+			border-radius: 50%;
+			border: none;
+			cursor: pointer;
+			font-weight: bold;/* Жирний шрифт */
+			color: white;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			/* position: relative; */
+			transition: transform 0.2s ease;
+			font-size: 14px;
+        }
+
+        .quantity-btn.minus {
+            background: red;
+        }
+
+        .quantity-btn.plus {
+            background: green;
+        }
+
+        .quantity-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .amount {
+            background: #9aa19f;
+            border-radius: 10px;
+            padding: 2px 8px;
+            min-width: 20px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .status-btn, .remove-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .status-btn {
+            background: rgb(245, 226, 226);
+        }
+
+        .status-btn:hover {
+            background: rgb(230, 210, 210);
+        }
+
+        .remove-btn {
+            background: red;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .remove-btn:hover {
+            background: #cc0000;
+            transform: scale(1.05);
+        }
+
+        .sidebar-section {
+            margin-bottom: 20px;
+			border-bottom: 1px solid #ddd;
+        }
+
+        .sidebar-section h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+           
+        }
+        
+        .sidebar-item {
+            background: #f1c6c6;
+            color: black;
+            padding: 6px 12px;
+            margin: 5px;
+            border-radius: 10px;
+            display: inline-flex;/*не створює нового рядка після себе, навідмінну від flex, а також е займає всієї довжини*/
+            align-items: center;
+           
+        }
+
+        .sidebar-item .amount {
+            background: orange;
+            color: white;
+            margin-left: 6px;
+            
+        }
+
+        .badge-container {
+            position: fixed;
+            bottom: 0;/*розташовує на нижній край контейнера*/
+            left: 0;/*розташовує на лівий край контейнера*/
+            z-index: 1000;
+        }
+
+        .badge {
+            background: #8000cc;
+            color: white;
+            padding: 12px 24px;
+            font-weight: bold;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.2);
+            transition: all 0.8s ease;
+            height: 50px;
+            overflow: hidden;
+        }
+
+        .badge:hover {
+            height: 100px;
+            background: #3f00a8;
+        }
+
+        .badge-text {
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .author-text {
+            font-size: 14px;
+            font-weight: normal;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            text-align: center;
+        }
+
+        .badge:hover .author-text {
+            opacity: 1;/*робить елемент видимим при наведені*/
+        }
+
+        [data-tooltip] {
+            position: relative;
+        }
+
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;/* Вище елемента */
+            left: 50%;/* По центру */
+            transform: translateX(-50%) scale(0.8);/* Центрування та масштаб */
+            background: #c000f0;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.6s ease;
+            z-index: 100;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-content, .sidebar {
+                width: 100%;
+            }
+            
+            .product-row {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                justify-items: center; /* Додано вирівнювання по центру */
+                padding: 10px 0;
+                border-top: 1px solid #ddd;
+                min-height: 60px;
+                gap: 10px;
+            }
+            .buttons {
+                margin-right: 0;
+            }
+            
+            .status-btn, .remove-btn {
+                margin-left: 0;
+            }
+        }
+        /* Додаємо новий медіа-запит для проміжних розмірів */
+        @media (max-width: 900px) {
+            .container {
+                width: 95%; /* Збільшуємо ширину на середніх екранах */
+            }
+        }
+                /* Змінюємо розташування на колонки при 650px */
+        @media (max-width: 650px) {
+            .product-row {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "product"
+                    "quantity"
+                    "actions";
+                gap: 10px;
+                text-align: center;
+                padding: 15px 0;
+            }
+            
+            .product-item {
+                grid-area: product;
+                padding-right: 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .quantity-center {
+                grid-area: quantity;
+            }
+            
+            .action-buttons {
+                grid-area: actions;
+                justify-content: center;
+            }
+            
+            .editable-product {
+                width: 80%;
+                margin: 0 auto;
+                max-width: 300px;
+            }
+        }
+        /* Медіа-запити для малих екранів */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px; /* Зменшити відступи */
+            }
+            
+            .container {
+                gap: 5%; /* Зменшити проміжок */
+            }
+            
+            .input-section {
+                flex-direction: column; /* Елементи один під одним */
+            }
+            
+            .product-input, 
+            .add-button {
+                width: 100%; /* Повна ширина */
+                min-width: unset; /* Скинути мінімальну ширину */
+            }
+            
+            .main-content, 
+            .sidebar {
+                padding: 15px; /* Зменшити внутрішні відступи */
+            }
+        }
+
+        /* Для дуже малих екранів (менше 350px) */
+        @media (max-width: 350px) {
+            body {
+                padding: 5px; /* Ще менше відступів */
+            }
+            
+            .product-input {
+                font-size: 14px; /* Зменшити розмір шрифту */
+                padding: 6px;
+            }
+            
+            .add-button {
+                padding: 6px 10px; /* Зменшити відступи */
+                font-size: 14px; /* Зменшити розмір шрифту */
+            }
+        }
+        @media print {
+            .badge {
+                background: white !important;
+                color: black !important;
+                border: 3px solid #8000cc;
+                box-shadow: none;
+                height: auto !important;
+            }
+            
+            .author-text {
+                opacity: 1 !important;
+            }
+            
+            .input-section, 
+            .quantity-btn, 
+            .status-btn, w
+            .remove-btn {
+                display: none;
+            }
+            
+            .product-row {
+                display: flex;
+			    align-items: center;
+				padding: 10px 0;
+				border-top: 1px solid #ddd;
+				min-height: 50px; /* гарантує мінімальну висоту для всіх рядків */
+            }
+
+            .main-content, .sidebar {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
