@@ -1,16 +1,158 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
-
-
+<html lang="ua">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart</title>
     <link rel="stylesheet" type="text/css" href="main.css" />
-</head>
-<body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
-</body>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <h1>Супермаркет</h1>
+    </header>
+    <main>
+      <section class="shopping-cart">
+        <div class="add-product-form">
+          <form action="#">
+            <input type="text" id="product-item" placeholder="Назва товару" />
+            <button type="submit" class="add-product" data-tooltip="Додати товар">Додати</button>
+          </form>
+        </div>
+
+        <div class="product-item">
+          <span class="product-name">
+            <s>Помідори</s>
+          </span>
+          <div class="product-amount">
+            <span class="count">2</span>
+          </div>
+          <div class="product-status">
+            <span class="status">Не куплено</span>
+          </div>
+        </div>
+
+        <div class="product-item">
+          <span class="product-name">Печиво</span>
+          <div class="product-amount">
+            <button
+              type="button"
+              class="decrease-amount"
+              data-tooltip="Зменшити кількість"
+            >
+              <span class="material-symbols-outlined"> remove </span>
+            </button>
+            <span class="count">2</span>
+            <button
+              type="button"
+              class="increase-amount"
+              data-tooltip="Збільшити кількість"
+            >
+              <span class="material-symbols-outlined"> add </span>
+            </button>
+          </div>
+          <div class="product-status">
+            <span class="status">Куплено</span>
+            <button
+              type="button"
+              class="delete-item"
+              data-tooltip="Видалити товар"
+            >
+              <span class="material-symbols-outlined"> close </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="product-item">
+          <div class="edit-product-form">
+            <form action="#">
+              <input type="text" id="product-name" placeholder="Сир" />
+            </form>
+          </div>
+          <div class="product-amount">
+            <button
+              type="button"
+              class="decrease-amount"
+              data-tooltip="Зменшити кількість"
+              id="one-count"
+            >
+              <span class="material-symbols-outlined"> remove </span>
+            </button>
+            <span class="count">1</span>
+            <button
+              type="button"
+              class="increase-amount"
+              data-tooltip="Збільшити кількість"
+            >
+              <span class="material-symbols-outlined"> add </span>
+            </button>
+          </div>
+          <div class="product-status">
+            <span class="status">Куплено</span>
+            <button
+              type="button"
+              class="delete-item"
+              data-tooltip="Видалити товар"
+            >
+              <span class="material-symbols-outlined"> close </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="shopping-cart-summary">
+        <section class="remaining-items">
+          <div class="product-tag-header">
+            <h2>Залишилося</h2>
+          </div>
+          <ul class="product-tag-list">
+            <li>
+              <div class="product-tag">
+                <span class="product-name">Печиво</span>
+                <span class="count">2</span>
+              </div>
+            </li>
+            <li>
+              <div class="product-tag">
+                <span class="product-name">Сир</span>
+                <span class="count">1</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="purchased-items">
+          <div class="product-tag-header">
+            <h2>Куплено</h2>
+          </div>
+          <ul class="product-tag-list">
+            <li>
+              <div class="product-tag">
+                <span class="product-name">
+                  <s>Помідори</s>
+                </span>
+                <span class="count">
+                  <s>2</s>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="badge">
+        <p class="badge-header">Buy list</p>
+        <p class="trademark">
+          <span class="created-by">Created by:</span> <br />
+          <span class="my-name">Oleksandra Malii</span>
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>
