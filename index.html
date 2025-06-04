@@ -2,15 +2,95 @@
 <html>
 <head lang="uk">
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
+    <title>Grocery List</title>
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
-</body>
+	
+	<div class="main-container">
+
+		<div class = "grocery-list">
+			<div class="list-header">
+				<input type="text" class="input-item-name" placeholder="Назва товару" />
+				<button class="add-new-item">Add</button>
+			</div>		
+			<ul class="item-list">
+				<div id="first-item">
+					<li class="grocery-item">
+						<div class="product-name">
+							<input type="text" class="product-item" value="Помідори" disabled>
+						</div>
+
+						<div class="item-center-panel">
+							<span class="amount">0</span>
+						</div>
+						<div class="right-panel">
+							<button class="edit-item">Не куплено</button>
+							<button class="delete-item" id="do-not-display">x</button>
+						</div>
+					</li>
+				</div>
+				<li class="grocery-item">
+					<div class="product-name">
+						<input type="text" class="product-item" value="Яблука">
+					</div>
+
+					<div class="item-center-panel">
+						<button class="subtract-item" data-tooltip="Вилучити">-</button>
+						<span class="amount">2</span>
+						<button class="plus-item" data-tooltip="Додати">+</button>
+					</div>
+					<div class="right-panel">
+						<button class="edit-item">Куплено</button>
+						<button class="delete-item">x</button>
+					</div>
+				</li>
+				<li class="grocery-item">
+					<div class="product-name">
+						<input type="text" class="product-item" value="Груші">
+					</div>
+
+					<div class="item-center-panel">
+						<button class="subtract-item" disabled data-tooltip="Вилучити">-</button>
+						<span class="amount">1</span>
+						<button class="plus-item" data-tooltip="Додати">+</button>
+					</div>
+					<div class="right-panel">
+						<button class="edit-item">Куплено</button>
+						<button class="delete-item">x</button>
+					</div>
+				</li>
+			</ul>
+		</div>
+
+		<aside>
+			<div class="header">
+				<h1>Залишилося</h1>
+			</div>
+
+			<div class="product-row">
+				<div class="product">
+					Apple
+					<span class="amount-bought">4</span>
+				</div>
+				<div class="product">
+					Pear
+					<span class="amount-bought">5</span>
+				</div>
+			</div>
+
+			<div class="header">
+				<h1>Куплено</h1>
+			</div>
+
+			<div class="product-row">
+				<div class="product">
+					Tomato
+					<span class="amount-bought">9</span>
+				</div>
+			</div>
+		</aside>	
+	
+	</div>
+</body> 
 </html>
