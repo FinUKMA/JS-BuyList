@@ -1,16 +1,166 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="en">
+
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>HM-2</title>
 </head>
+
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <main>
+
+        <div class="left_menu">
+
+            <div class="search_box">
+                <input type="text" placeholder="Назва продукту" \>
+                <button type="submit" data-tooltip="Add Button"> Додати </button>
+            </div>
+
+            <div class="product_row" , id="product_row_tomatoes">
+                <div class="product_name_wrapper">
+                    <p>Помідори</p>
+                </div>
+
+                <div class="add_remove_items_menu">
+                    <button class="minus_circle_button" data-tooltip="Minus Button"> - </button>
+
+                    <div class="n_items">
+                        <p> 1 </p>
+                    </div>
+
+                    <button class="plus_circle_button"> - </button>
+                </div>
+
+                <div class="status_and_remove_menu">
+                    <div class="bought_status">
+                        <p>Не куплено</p>
+                    </div>
+
+                    <div class="cross">
+                        <p> x </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="product_row" id="product_row_coockies">
+                <div class="product_name_wrapper">
+                    <p>Печиво</p>
+                </div>
+
+                <div class="add_remove_items_menu">
+                    <button class="minus_circle_button" data-tooltip="Remove 1 item"> - </button>
+
+                    <div class="n_items">
+                        <p> 2 </p>
+                    </div>
+
+                    <button class="plus_circle_button" data-tooltip="Add 1 item"> - </button>
+                </div>
+
+                <div class="status_and_remove_menu">
+                    <div class="bought_status">
+                        <p>Куплено</p>
+                    </div>
+
+                    <div class="cross" data-tooltip="Remove from cart">
+                        <p> x </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="product_row" id="product_row_cheese">
+                <div class="product_as_input_field_wrapper">
+                    <input type="text" placeholder="Сир" id="product_as_input_field" \>
+                </div>
+
+                <div class="add_remove_items_menu">
+                    <button class="minus_circle_button" data-tooltip="Remove 1 item"> - </button>
+
+                    <div class="n_items">
+                        <p> 2 </p>
+                    </div>
+
+                    <button class="plus_circle_button" data-tooltip="Add 1 item"> - </button>
+                </div>
+
+                <div class="status_and_remove_menu">
+                    <div class="bought_status">
+                        <p>Куплено</p>
+                    </div>
+
+                    <div class="cross" data-tooltip="Remove from cart">
+                        <p> x </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="right_menu">
+
+            <div class="left_to_buy_box">
+                <p> Залишилося </p>
+            </div>
+
+            <div class="list_of_items_left">
+                <div class="item_1">
+                    <p> Печиво </p>
+
+                    <div class="circle">
+                        <p> 2 </p>
+                    </div>
+                </div>
+
+                <div class="item_2">
+                    <p> Сир </p>
+
+                    <div class="circle">
+                        <p> 1 </p>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <div class="already_bought_box">
+                <p> Куплено </p>
+            </div>
+
+            <div class="list_of_bought_items">
+                <div class="item_1">
+                    <p> Помідори </p>
+
+                    <div class="circle">
+                        <p> 2 </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="created_by_label">
+            <h2> Buy List </h2>
+            <p class="p1">
+                <span class="created-by"> Created By: </span>
+                <br>
+            <p class="p2">
+                Damian
+            </p>
+            </p>
+        </button>
+
+    </main>
+
+
+
 </body>
+
 </html>
+
+<!--  -->
