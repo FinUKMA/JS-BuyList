@@ -142,6 +142,9 @@ main {
 	border-radius: 10px;
 	/*border: 1px solid darkgrey;*/
 	box-shadow: 1px 1px gray;
+	max-height: 400px;
+	overflow-y:scroll;
+	scrollbar-width: none;
 }
 #footer {
 	position: absolute;
@@ -243,6 +246,7 @@ main {
 .bought-button {
 	box-shadow: 1px 1px darkgrey;
 	border-radius: 0.3em;
+	border: none;
 	background-color: #e4dfdf;
 	width: min(100px,20em);
 	text-align: center;
@@ -333,9 +337,7 @@ main {
 		border: none;
 		margin-left: 1rem;
 	}
-	main {
-		width: 100%!important;
-	}
+
 	.remove-button[data-tooltip]:hover:after {
 		width: 25%;
 		margin-left: -4.5rem;
@@ -375,8 +377,6 @@ main {
 }
 
 
-
-
 @media (max-width: 750px) {
 	#main {
 		width: 100%;
@@ -387,12 +387,13 @@ main {
 	#storage {
 		justify-self: center;
 		margin-top: 1rem;
-		width: auto;
+		width: 95%;
 		margin-left: 1rem;
 	}
 	#container {
 		width: auto;
 		margin-right: 1rem;
+		max-height: 300px;
 	}
 
 	footer {
