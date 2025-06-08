@@ -229,8 +229,10 @@ body {
 	background-color: var(--red-button);
 	color: var(--text-white);
 }
-.decrease-btn.disabled{
-	opacity: 0.5;
+.decrease-btn.disabled {
+	background-color: gray;
+	cursor: not-allowed;
+	opacity: 0.6;
 }
 
 .increase-btn {
