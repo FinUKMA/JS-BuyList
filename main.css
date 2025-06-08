@@ -58,7 +58,7 @@ body {
     overflow: visible;
     margin-bottom: 5px;
 }
-#cheese {
+.selection-list .item-row:last-child {
     border-bottom: 0px;
 }
 .quantity, .status, .name{
@@ -156,22 +156,33 @@ body {
     display: flex;
     flex-direction: column;
     width: 20%;
-    height: 240px;
+    min-height: 240px;
+    height: auto;
     margin-right: 1.5%;
     margin-left: 1.5%;
 }
-.title, .products {
+.title {
     display: flex;
     align-items: center;
-    height: 25%;
+    min-height: 60px;
     padding-left: 8px;
     border-bottom: 2px solid #EFEFEF;
-    overflow: hidden;
-}
-.title {
+    flex-wrap: wrap;
     font-size: 23px;
     padding-left: 14px;
+
 }
+.remaining-products, .bought-products {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px; /* nice spacing between items */
+    padding: 8px;
+    flex-grow: 1;
+    overflow-y: auto;
+    border-bottom: 2px solid #EFEFEF;
+}
+
 .product-item, .delisted-product-item {
     background-color: #E8E8E8;
     display: flex;
@@ -185,7 +196,7 @@ body {
     color: #616161;
     margin-left: 1.5%;
 }
-#bottom {
+.bought-products {
     border-bottom: 0px;
 }
 
