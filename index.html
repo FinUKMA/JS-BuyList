@@ -1,16 +1,55 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+<html lang="uk">
+<head>
+	<meta charset="UTF-8">
+	<title>My Page</title>
+	<link rel="stylesheet" type="text/css" href="main.css" />
+	<script src="main.js" defer></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+
+<div id="badge" >
+	<div id = "content" data-attr = "hover-content">Buy list</div>
+	<div id = "hover-content"><br><br>Created by: <br> Dzhos Dmytro</div>
+</div>
+<main id = "main">
+	<div id = "container">
+		<footer>
+			<div id = "input">
+				<label for="textbox"></label><input type = "text" id = "textbox" placeholder = "Назва товару">
+				<button id = "add" data-tooltip="Додати">Додати</button>
+			</div>
+		</footer>
+	</div>
+	<div id="storage">
+		<div class = "left">
+			<section class = "items">Залишилося</section>
+			<hr style="border: none; border-top: 1px solid darkgray;">
+			<div class = "products">
+				<div class = "product-item" id = "items-storage">
+				</div>
+			</div>
+			<hr style="border: none; border-top: 1px solid darkgray;">
+		</div>
+		<section class = "items">Куплено</section>
+		<hr style="border: none; border-top: 1px solid darkgray;">
+		<div class = "products">
+			<div class = "product-item" id = "unbought-items-storage">
+			</div>
+
+		</div>
+	</div>
+</main>
+
+<script>
+	window.onbeforeprint = () => {
+		document.getElementById('content').textContent = '';
+	}
+	window.onafterprint = () => {
+		document.getElementById('content').textContent = "";
+	}
+</script>
+
 </body>
 </html>
