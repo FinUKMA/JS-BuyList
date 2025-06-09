@@ -2,17 +2,89 @@ class BuyList {
     constructor() {
         this.products = [];
         this.nextId = 1;
+        this.loadStoragePreference();
+        this.setupStoragePreference();
         this.init();
     }
 
-    init() {
+    loadStoragePreference() {
+        const savedPreference = localStorage.getItem('buyListStoragePreference');
+        if (savedPreference) {
+            const radio = document.querySelector(`input[name="storage"][value="${savedPreference}"]`);
+            if (radio) {
+                radio.checked = true;
+            }
+        }
+    }
 
-        this.addProduct('Помідори', 2, true);
-        this.addProduct('Печиво', 2, false);
-        this.addProduct('Сир', 1, false);
+    setupStoragePreference() {
+        const radioButtons = document.querySelectorAll('input[name="storage"]');
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', () => {
+                localStorage.setItem('buyListStoragePreference', radio.value);
+                
+                if (radio.value === 'save') {
+                    this.saveToLocalStorage();
+                } else {
+                    localStorage.removeItem('buyListProducts');
+                    localStorage.removeItem('buyListNextId');
+                    this.loadDefaultProducts();
+                    this.render();
+                }
+            });
+        });
+    }
+
+    init() {
+        if (this.shouldSaveToStorage()) {
+            const savedProducts = this.loadFromLocalStorage();
+            if (savedProducts && savedProducts.length > 0) {
+                this.products = savedProducts;
+                this.nextId = this.loadNextIdFromStorage();
+            } else {
+                this.loadDefaultProducts();
+            }
+        } else {
+            this.loadDefaultProducts();
+        }
 
         this.bindEvents();
         this.render();
+    }
+
+    loadDefaultProducts() {
+        this.products = [];
+        this.nextId = 1;
+        this.addProduct('Помідори', 2, true, false);
+        this.addProduct('Печиво', 2, false, false);
+        this.addProduct('Сир', 1, false, false);
+    }
+
+    shouldSaveToStorage() {
+        const saveRadio = document.querySelector('input[name="storage"][value="save"]');
+        return saveRadio && saveRadio.checked;
+    }
+
+    saveToLocalStorage() {
+        if (this.shouldSaveToStorage()) {
+            localStorage.setItem('buyListProducts', JSON.stringify(this.products));
+            localStorage.setItem('buyListNextId', this.nextId.toString());
+        }
+    }
+
+    loadFromLocalStorage() {
+        const saved = localStorage.getItem('buyListProducts');
+        return saved ? JSON.parse(saved) : null;
+    }
+
+    loadNextIdFromStorage() {
+        const savedNextId = localStorage.getItem('buyListNextId');
+        return savedNextId ? parseInt(savedNextId, 10) : this.getMaxIdFromProducts() + 1;
+    }
+
+    getMaxIdFromProducts() {
+        if (this.products.length === 0) return 0;
+        return Math.max(...this.products.map(p => p.id));
     }
 
     bindEvents() {
@@ -27,7 +99,7 @@ class BuyList {
         });
     }
 
-    addProduct(name, quantity = 1, bought = false) {
+    addProduct(name, quantity = 1, bought = false, autoSave = true) {
         const product = {
             id: this.nextId++,
             name: name.trim(),
@@ -35,6 +107,9 @@ class BuyList {
             bought: bought
         };
         this.products.push(product);
+        if (autoSave) {
+            this.saveToLocalStorage();
+        }
         return product;
     }
 
@@ -52,6 +127,7 @@ class BuyList {
 
     deleteProduct(id) {
         this.products = this.products.filter(product => product.id !== id);
+        this.saveToLocalStorage();
         this.render();
     }
 
@@ -59,6 +135,7 @@ class BuyList {
         const product = this.products.find(p => p.id === id);
         if (product) {
             product.bought = !product.bought;
+            this.saveToLocalStorage();
             this.render();
         }
     }
@@ -67,6 +144,7 @@ class BuyList {
         const product = this.products.find(p => p.id === id);
         if (product && newName.trim()) {
             product.name = newName.trim();
+            this.saveToLocalStorage();
             this.render();
         }
     }
@@ -77,6 +155,7 @@ class BuyList {
             const newQuantity = product.quantity + delta;
             if (newQuantity >= 1) {
                 product.quantity = newQuantity;
+                this.saveToLocalStorage();
                 this.render();
             }
         }

@@ -69,6 +69,26 @@
     --mobile-breakpoint: 500px;
 }
 
+/* Для планшетів */
+@media (max-width: 768px) and (min-width: 501px) {
+    .settings {
+        margin: var(--spacing-lg) 0;
+        padding: var(--spacing-md);
+        gap: var(--spacing-lg);
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .settings label {
+        font-size: calc(var(--font-base) * 0.9);
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    .settings input[type="radio"] {
+        transform: scale(1.2);
+    }
+}
+
 /* Для адаптації пристроїв */
 @media (max-width: 500px) {
     :root {
@@ -168,6 +188,39 @@ body {
 .add-form button:hover {
     background: var(--color-primary-dark);
     z-index: var(--z-higher);
+}
+
+
+/* Налаштування */
+.settings {
+    margin: var(--spacing-xl) 0;
+    padding: var(--spacing-lg);
+    display: flex;
+    gap: var(--spacing-xl);
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: var(--radius-md);
+}
+
+.settings label {
+    cursor: pointer;
+    font-size: var(--font-base);
+    color: var(--color-dark);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    transition: color var(--transition-base);
+}
+
+.settings label:hover {
+    color: var(--color-primary);
+}
+
+.settings input[type="radio"] {
+    margin-right: var(--spacing-md);
+    transform: scale(1.1);
 }
 
 /* Список продуктів */
@@ -724,6 +777,56 @@ body {
         font-size: var(--font-sm);
         white-space: normal;
         text-align: center;
+    }
+
+    .settings {
+        margin: var(--spacing-xl) 0;
+        padding: var(--spacing-lg);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-lg);
+        align-items: center;
+        background: rgba(0, 0, 0, 0.03);
+        border-radius: var(--radius-md);
+    }
+
+    .settings label {
+        cursor: pointer;
+        font-size: var(--font-base);
+        color: var(--color-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--spacing-md);
+        width: 100%;
+        text-align: center;
+        white-space: nowrap;
+        transition: all var(--transition-base);
+        border-radius: var(--radius-sm);
+    }
+
+    .settings label:active {
+        background: rgba(33, 150, 243, 0.1);
+        transform: scale(0.98);
+    }
+
+    .settings input[type="radio"] {
+        margin-right: var(--spacing-md);
+        transform: scale(1.3);
+    }
+
+    /* Для дуже маленьких екранів - дозволяємо перенос тексту */
+    @media (max-width: 320px) {
+        .settings label {
+            white-space: normal;
+            text-align: center;
+            line-height: 1.3;
+            min-height: 8vw;
+        }
+        
+        .settings {
+            gap: var(--spacing-md);
+        }
     }
 
     /* Підказки при натисканні на мобільних */
