@@ -1,16 +1,36 @@
-<!DOCTYPE html>
-<html>
 <head lang="uk">
     <meta charset="UTF-8">
-    <title>My Page</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список покупок</title>
 
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <div class="container">
+        <div class="main-content">
+            <div class="input-group">
+                <input id="input-item-name" type="text" placeholder="Назва товару">
+                <button id="add-new-button">Додати</button>
+            </div>
+
+            </div>
+
+        <div class="sidebar">
+            <div class="category">
+                <h3>Залишилося</h3>
+                <div id="remaining-items-list"></div>
+            </div>
+
+            <div class="category">
+                <h3>Куплено</h3>
+                <div id="bought-items-list"></div>
+            </div>
+        </div>
+    </div>
+    <div class="badge">
+        BuyList
+        <div class="badge-author">Created by:<br>Ivan Sosniuk</div>
+    </div>
+
+    <script src="main.js"></script>
 </body>
-</html>
