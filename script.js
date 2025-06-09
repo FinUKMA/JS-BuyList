@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const statsLeft = document.querySelector('.stats-badges');
     const statsBought = document.querySelector('.bought-items');
 
-    // Ключ для localStorage
     const STORAGE_KEY = 'shopping_list_products';
 
     // Функція збереження в localStorage
@@ -44,7 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const item = document.createElement('div');
         item.classList.add('product-item');
 
-        // Назва товару
         const nameDiv = document.createElement('div');
         nameDiv.classList.add('product-name');
         if (product.bought) {
@@ -53,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         nameDiv.textContent = product.name;
 
-        // Кількість та кнопки збільшення/зменшення
         const quantityControls = document.createElement('div');
         quantityControls.classList.add('quantity-controls');
 
@@ -78,7 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             quantityControls.append(decreaseBtn, quantityDisplay, increaseBtn);
 
-            // Події для кнопок кількості
             increaseBtn.addEventListener('click', () => {
                 let qty = parseInt(quantityDisplay.textContent);
                 qty++;
@@ -106,7 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Статус та кнопки
         const statusSection = document.createElement('div');
         statusSection.classList.add('status-section');
 
@@ -123,7 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
             deleteBtn.setAttribute('data-tooltip', 'Видалити товар');
             statusSection.appendChild(deleteBtn);
 
-            // Події
             markBoughtBtn.addEventListener('click', () => {
                 product.bought = true;
                 item.remove();
@@ -155,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         item.append(nameDiv, quantityControls, statusSection);
 
-        // Редагування назви (тільки для не куплених товарів)
+        // Редагування назви
         if (!product.bought) {
             nameDiv.addEventListener('click', () => {
                 const inputEdit = document.createElement('input');
@@ -189,13 +183,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Функція додавання подій до існуючих елементів
     function addEventsToExistingElements() {
         productList.querySelectorAll('.product-item').forEach(item => {
-            // Кнопки кількості
+
             const decreaseBtn = item.querySelector('.decrease-btn');
             const increaseBtn = item.querySelector('.increase-btn');
             const quantityDisplay = item.querySelector('.quantity-display');
 
             if (increaseBtn && decreaseBtn && quantityDisplay) {
-                // Видалити старі слухачі подій (якщо є)
+
                 const newIncreaseBtn = increaseBtn.cloneNode(true);
                 const newDecreaseBtn = decreaseBtn.cloneNode(true);
                 increaseBtn.replaceWith(newIncreaseBtn);
@@ -228,7 +222,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            // Кнопки статусу
             const boughtBtn = item.querySelector('.bought-btn');
             const notBoughtBtn = item.querySelector('.not-bought-btn');
             const deleteBtn = item.querySelector('.delete-btn');
@@ -271,7 +264,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            // Редагування назви
             const nameDiv = item.querySelector('.product-name');
             if (nameDiv && !nameDiv.classList.contains('bought')) {
                 nameDiv.addEventListener('click', () => {
@@ -302,12 +294,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Функція оновлення статистики
     function updateStats() {
-        // Очистити статистику
         statsLeft.innerHTML = '';
 
-        // Зібрати товари
         const products = [];
         productList.querySelectorAll('.product-item').forEach(item => {
             const name = item.querySelector('.product-name').textContent;
@@ -317,11 +306,9 @@ document.addEventListener('DOMContentLoaded', () => {
             products.push({name, qty, bought});
         });
 
-        // Розділити на куплені та ні
         const notBought = products.filter(p => !p.bought);
         const bought = products.filter(p => p.bought);
 
-        // Вивести у statsLeft
         notBought.forEach(p => {
             const badge = document.createElement('div');
             badge.classList.add('stat-badge');
@@ -334,7 +321,6 @@ document.addEventListener('DOMContentLoaded', () => {
             statsLeft.appendChild(badge);
         });
 
-        // Вивести у statsBought
         statsBought.innerHTML = '<h3>Куплено</h3>';
         bought.forEach(p => {
             const bItem = document.createElement('div');
@@ -352,7 +338,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Додавання нового товару
     function addProductFromInput() {
         const name = input.value.trim();
         if (name === '') return;
@@ -365,17 +350,15 @@ document.addEventListener('DOMContentLoaded', () => {
         saveToStorage();
     }
 
-    // Обробка кнопки Додати
     addBtn.addEventListener('click', addProductFromInput);
 
-    // Обробка Enter в полі вводу
     input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             addProductFromInput();
         }
     });
 
-    // Ініціалізація
+
     const savedProducts = loadFromStorage();
     if (savedProducts) {
         // Якщо є збережені дані, перезаписуємо
@@ -389,7 +372,6 @@ document.addEventListener('DOMContentLoaded', () => {
         addEventsToExistingElements();
     }
 
-    // Початкове оновлення статистики
     updateStats();
 
     // Додаткові функції
