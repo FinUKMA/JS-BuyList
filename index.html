@@ -2,19 +2,19 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>My Page</title>
+    <title>Кошик</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
 	<div class="container">
-  		<section class="flex-products left">
+  		<div class="flex-products left">
 			<div class="search-products">
 				<input type="text" class="add-product" placeholder="Назва товару">
 				<button class="add-button" data-tooltip="Додати новий товар до списку">Додати</button>
 			</div>
 
-			<article class="product-item">
+			<div class="product-item">
 				<div class="name-of-product">
 					<input type="text" class="product-name" value="Помідори" disabled>
 				</div>
@@ -22,41 +22,42 @@
 					<span class="amount">2</span>
 				</div>	
 				<div class="product-actions">
-					<span class="status">Не куплено</span>
+					<button class="status" data-tooltip="Зробити товар купленим або не купленим">Не куплено</button>
 				</div>
-			</article>
+			</div>
 
-			<article class="product-item">
+			<div class="product-item">
 				<div class="name-of-product">
-					<input type="text" class="product-name" value="Печиво" readonly>
-				</div>
-				<div class="product-controls">
-					<button class="minus-button" data-tooltip="Неможливо зменшити кількість товару" disabled>−</button>
-					<span class="amount">1</span>
-					<button class="plus-button" data-tooltip="Збільшити кількість товару">+</button>
-				</div>	
-				<div class="product-actions">	
-					<span class="status">Куплено</span>
-					<button class="delete-button" data-tooltip="Видалити товар">×</button>
-				</div>
-			</article>
-
-			<article class="product-item">
-				<div class="name-of-product">
-					<input type="text" class="product-name" value="Сир" readonly>
+					<input type="text" class="product-name" value="Печиво">
 				</div>
 				<div class="product-controls">
 					<button class="minus-button" data-tooltip="Зменшити кількість товару">−</button>
 					<span class="amount">2</span>
 					<button class="plus-button" data-tooltip="Збільшити кількість товару">+</button>
 				</div>	
-				<div class="product-actions">
-					<span class="status">Куплено</span>
+				<div class="product-actions">	
+					<button class="status" data-tooltip="Зробити товар купленим або не купленим">Куплено</button>
 					<button class="delete-button" data-tooltip="Видалити товар">×</button>
 				</div>
-			</article>
-		</section>
-  		<section class="flex-products right">
+			</div>
+
+			<div class="product-item">
+				<div class="name-of-product">
+					<input type="text" class="product-name" value="Сир">
+				</div>
+				<div class="product-controls">
+					<button class="minus-button" data-tooltip="Кількість товару не може бути менше 1" disabled>−</button>
+					<span class="amount">1</span>
+					<button class="plus-button" data-tooltip="Збільшити кількість товару">+</button>
+				</div>	
+				<div class="product-actions">
+					<button class="status" data-tooltip="Зробити товар купленим або не купленим">Куплено</button>
+					<button class="delete-button" data-tooltip="Видалити товар">×</button>
+				</div>
+			</div>
+		</div>
+		
+  		<div class="flex-products right">
 			<h2 class="product-category">Залишилося</h2>
 			<div class="remaining-products">
 				<div class="product-item">Печиво
@@ -73,14 +74,15 @@
 					<span class="amount">2</span>
 				</div>
 			</div>
-		</section>
+		</div>
 	</div>
 
-	<footer class="badge">
+	<div class="badge">
         <strong class="badge-name">Buy List</strong>
         <p class="author">
             <span class="author-description">Created by:</span> Borozniak Alina
         </p>
-    </footer>
+    </div>
+	<script src="main.js"></script>
 </body>
 </html>
