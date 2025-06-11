@@ -1,17 +1,289 @@
+body {
+    background-color: lightgray;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+section {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: start;
+    margin: 0.3rem;
+}
+
+h2 {
+    margin: 0;
+    padding: 1rem;
+    border-bottom: 0.06rem solid lightgray;
+}
+
+.column-section {
+    background-color: white;
+    border-radius: 0.3rem;
+    margin: 0.6rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 0.6rem rgba(0, 0, 0, 0.1);
+}
+
+.to-buy {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 1rem;
+    border-bottom: 0.06rem solid lightgray;
+}
+
 .product-item {
-	background-color: gray;
-	display: inline-block;
-	height: 25px;
-	padding: 5px;
-	border-radius: 5px;
+    background-color: rgb(230, 230, 230);
+    height: 1.5rem;
+    padding: 0.7rem;
+    border-radius: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: rgb(100, 100, 100);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 0.3rem;
 }
 
 .amount {
-	background-color: yellow;
-	border-radius: 10px;
-	
-	display: inline-block;
-	height: 20px;
-	width: 20px;
-	text-align: center;
+    background-color: orange;
+    color: white;
+    border-radius: 0.75rem;
+    height: 1.5rem;
+    width: 1.5rem;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-product {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1.2rem;
+    border-bottom: 0.06rem solid lightgray;
+}
+
+#add {
+    flex-grow: 1;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    border: 0.06rem solid darkgray;
+    border-top-left-radius: 0.3rem;
+    border-bottom-left-radius: 0.3rem;
+}
+
+#add-button {
+    padding: 0.6rem 1.875rem;
+    font-size: 1rem;
+    color: white;
+    background-color: rgb(55, 132, 215);
+    border: none;
+    border-bottom: 0.3rem solid rgb(31, 72, 197);
+    border-top-right-radius: 0.3rem;
+    border-bottom-right-radius: 0.3rem;
+    cursor: pointer;
+}
+
+button {
+    position: relative;
+}
+
+button::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    opacity: 0;
+    pointer-events: none;
+    background: darkorchid;
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: normal;
+    white-space: nowrap;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 10;
+}
+
+button:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+.buy-button {
+    height: 2.5rem;
+    padding: 0.7rem 1.2rem;
+    font-weight: bold;
+    color: rgb(100, 100, 100);
+    background: linear-gradient(to bottom, rgb(245,245,245), rgb(235,235,235));
+    border: 1px solid lightgray;
+    border-bottom: 0.2rem solid rgb(180, 180, 180);
+    border-radius: 0.3rem;
+    cursor: pointer;
+    width: fit-content;
+    justify-self: right;
+}
+
+.product-name {
+    grid-area: product-name;
+    font-size: 1rem;
+    justify-self: left;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: 1fr 2.5rem 1.8rem 2.5rem 1fr 2.5rem;
+    column-gap: 0.7rem;
+    justify-items: center;
+    align-items: center;
+    grid-template-areas:
+        "product-name . product-amount . not-bought not-bought"
+        "product-name minus product-amount plus bought remove"
+        "product-name minus product-amount plus bought remove";
+    padding: 0.4rem 1.2rem;
+    border-bottom: 0.06rem solid lightgray;
+}
+
+.bought {
+    grid-area: bought;
+}
+
+.not-bought {
+    grid-area: not-bought;
+}
+
+.sign {
+    box-sizing: border-box;
+    border: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    border-radius: 1.25rem;
+    cursor: pointer;
+}
+
+.minus {
+    background-color: rgb(247, 63, 63);
+    border-bottom: 0.2rem solid rgb(186, 37, 37);
+    grid-area: minus;
+}
+
+.minus:disabled {
+    background-color: rgb(252, 172, 172);
+    border-bottom: 0.2rem solid rgb(253, 136, 136);
+    cursor: not-allowed;
+}
+
+.plus {
+    background-color: rgb(109, 214, 60);
+    border-bottom: 0.2rem solid rgb(54, 129, 24);
+    grid-area: plus;
+}
+
+.remove {
+    background-color: rgb(247, 63, 63);
+    border-bottom: 0.2rem solid rgb(186, 37, 37);
+    border-radius: 0.3rem;
+    grid-area: remove;
+}
+
+.product-amount {
+    grid-area: product-amount;
+    width: 1.8rem;
+    height: 1.8rem;
+    background-color: rgb(235, 235, 235);
+    font-weight: bold;
+    color: rgb(100, 100, 100);
+    border-radius: 0.3rem;
+    padding: 0.15rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.badge {
+    background-color: darkorchid;
+    color: white;
+    font-family: Helvetica, sans-serif;
+    border-top-left-radius: 0.6rem;
+    border-top-right-radius: 0.6rem;
+    position: fixed;
+    bottom: -3.75rem;
+    height: 6.875rem;
+    width: 5rem;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(0);
+    transition: transform 0.4s ease, background-color 0.4s ease, height 0.4s ease;
+}
+
+.badge:hover {
+    background-color: blue;
+    transform: translateY(-3.75rem);
+    cursor: default;
+}
+
+#author-name {
+    font-size: 0.7rem;
+    flex-direction: column;
+    text-align: left;
+    padding-left: 10%;
+}
+
+#name {
+    font-size: 0.8rem;
+}
+
+@media print {
+    html{
+        font-size: 2vmin;
+        print-color-adjust: exact;
+    }
+    .buy-button {
+        font-size: 100%;
+    }
+    button::after {
+        display: none;
+    }
+    #buy-list {
+        display: none;
+    }
+
+    .badge, .badge:hover {
+        background-color: white;
+        color: black;
+        border: 1px solid darkorchid;
+        height: 3.125rem;
+        width: auto;
+        bottom: 0;
+        justify-content: space-around;
+        font-size: 1rem;
+    }
+
+    #author-name {
+        display: flex;
+    }
+}
+
+@media (max-width: 600px) {
+    section {
+        flex-direction: column;
+    }
 }
