@@ -4,9 +4,11 @@ body {
 
 main {
 	display: flex;
+	flex-direction: row;
 	background-color: lightgray;
 	padding: 8px;
 	padding-left: 4px;
+	box-sizing: content-box;
 }
 
 footer {
@@ -38,13 +40,14 @@ button:hover::after {
 }
 
 .bag-window {
-	box-sizing: content-box;
+	box-sizing: border-box;
 	padding: 0%;
 	list-style: none;
 	background-color: white;
 	border-radius: 10px;
 	box-shadow: 2px 2px 5px gray;
-	display: block;
+	display: flex;
+	flex-direction: column;
 }
 
 #product-list {
@@ -71,7 +74,7 @@ button:hover::after {
 	padding: 2%;
 }
 
-#add-product > button[type="submit"] {
+#search-button {
 	transition:
 		background-color 0.2s,
 		border-color 0.2s;
@@ -85,7 +88,7 @@ button:hover::after {
 	padding: 1.6% 4% 4%;
 }
 
-#add-product > button[type="submit"]:hover {
+#search-button:hover {
 	color: white;
 	background-color: rgb(0, 39, 87);
 	border-color: rgb(0, 16, 27);
@@ -132,6 +135,18 @@ button:hover::after {
 	border-color: darkred;
 }
 
+#product-list > .entry .count button[name="subtract"]:disabled {
+	color: rgb(186, 186, 186);
+	background-color: rgb(219, 162, 162);
+	border-color: rgb(91, 53, 53);
+}
+
+#product-list > .entry .count button[name="subtract"]:disabled:hover {
+	color: rgb(186, 186, 186);
+	background-color: rgb(219, 162, 162);
+	border-color: rgb(91, 53, 53);
+}
+
 #product-list > .entry .count button[name="subtract"]:hover {
 	background-color: darkred;
 	border-color: black;
@@ -160,10 +175,18 @@ button:hover::after {
 }
 
 #product-list > .entry .status > button[name="status"] {
+	transition: 
+		background-color 0.2s,
+		border-color 0.2s;
 	font-size: medium;
 	color: rgb(67, 67, 67);
 	background-color: lightgray;
 	border-color: gray;
+}
+
+#product-list > .entry .status > button[name="status"]:hover {
+	background-color: rgb(129, 129, 129);
+	border-color: rgb(43, 43, 43);
 }
 
 #product-list > .entry .status > button[name="remove"] {

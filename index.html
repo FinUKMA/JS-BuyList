@@ -10,68 +10,21 @@
 	<main>
 		<menu class="bag-window" id="product-list">
 			<li>
-				<form id="add-product">
-					<input type="search" name="product" placeholder="Назва товару">
-					<button type="submit" data-tooltip="Додати">Додати</button>
+				<form id="add-product" name="add-product">
+					<input id="search-field" type="search" name="product" placeholder="Назва товару">
+					<button type="submit" id="search-button" data-tooltip="Додати">Додати</button>
 				</form>
-			</li>
-			<li class="entry">
-				<span class="name"><s>Помідори</s></span>
-				<span class="count">
-					<span class="value">2</span>
-				</span>
-				<span class="status">
-					<button name="status" disabled data-tooltip="Не куплено">Не куплено</button>
-				</span>
-			</li>
-			<li class="entry">
-				<span class="name">Печиво</span>
-				<span class="count">
-					<button name="subtract" data-tooltip="Відняти">-</button>
-					<span class="value">2</span>
-					<button name="add" data-tooltip="Додати">+</button>
-				</span>
-				<span class="status">
-					<button name="status" disabled data-tooltip="Куплено">Куплено</button>
-					<button name="remove" data-tooltip="Видалити">x</button>
-				</span>
-			</li>
-			<li class="entry">
-				<span class="name">Сир</span>
-				<span class="count">
-					<button name="subtract" data-tooltip="Відняти">-</button>
-					<span class="value">1</span>
-					<button name="add" data-tooltip="Додати">+</button>
-				</span>
-				<span class="status">
-					<button name="status" disabled data-tooltip="Куплено">Куплено</button>
-					<button name="remove" data-tooltip="Видалити">x</button>
-				</span>
 			</li>
 		</menu>
 		<menu class="bag-window" id="bag">
 			<li class="entry">
 				<h2>Залишилося</h2>
 			</li>
-			<li class="entry">
-				<span class="product-item">
-					Печиво
-					<span class="count">2</span>
-				</span>
-				<span class="product-item">
-					Сир
-					<span class="count">1</span>
-				</span>
-			</li>
+			<li class="entry" id="left"></li>
 			<li class="entry">
 				<h2>Куплено</h2>
 			</li>
-			<li class="entry">
-				<span class="product-item">
-					<s>Помідори</s>
-					<span class="count"><s>2</span>
-				</span>
-			</li>
+			<li class="entry" id="bought"></li>
 		</menu>
 	</main>
 	<footer>
@@ -83,5 +36,6 @@
 			</div>
 		</div>
 	</footer>
+	<script src="js/script.js"></script>
 </body>
 </html>
