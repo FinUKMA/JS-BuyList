@@ -1,16 +1,61 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="en">
+
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>HM-3</title>
 </head>
+
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <main>
+
+        <div class="left_menu">
+
+            <div class="search_box">
+                <input type="text" id="search_box_input" placeholder="Назва продукту">
+                <button type="submit" data-tooltip="Add Button" id="Add_button"> Додати </button>
+            </div>
+
+        </div>
+
+        <div class="right_menu">
+
+            <div class="left_to_buy_box">
+                <p> Залишилося </p>
+            </div>
+
+            <div class="list_of_items_left">
+
+            </div>
+
+
+            <div class="already_bought_box">
+                <p> Куплено </p>
+            </div>
+
+            <div class="list_of_bought_items">
+                
+            </div>
+
+        </div>
+
+        <button class="created_by_label">
+            <h2> Buy List </h2>
+            <p class="p1">
+                <span class="created-by"> Created By: </span>
+                <br>
+            <p class="p2">
+                Damian
+            </p>
+            </p>
+        </button>
+
+    </main>
+
+    <script src="index.js"></script>
+
 </body>
+
 </html>
