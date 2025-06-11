@@ -1,11 +1,6 @@
 body {
-  height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-}
-
-body {
   font-family: "Roboto", sans-serif;
   font-size: 15px;
   background-color: lightgray;
@@ -14,21 +9,10 @@ body {
 .container {
   display: flex;
   gap: 3%;
-  width: 70%;
+  width: 100%;
   justify-content: center;
-}
-
-.left-column {
-  flex: 0 1 70%;
-  display: flex;
-  flex-direction: column;
-  align-self: start;
-}
-
-.right-column {
-  flex: 0 1 30%;
-  display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  margin: 20px;
 }
 
 .left-column,
@@ -36,40 +20,33 @@ body {
   background-color: white;
   border-radius: 10px;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
 }
 
-@media (max-width: 600px) {
-  .container {
-    flex-direction: column;
-    position: relative;
-  }
-
-  .left-column,
-  .right-column {
-    width: 100%;
-    margin-bottom: 20px;
-  }
+.left-column {
+  flex: 1 1 70%;
+  align-self: start;
+  max-width: 900px;
 }
 
-.left-column > div:not(:last-child),
+.right-column {
+  flex: 1 0 30%;
+}
+
+.left-column ul,
+.right-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.left-column ul > div:not(:last-child),
 .right-column > div:not(:last-child) {
   border-bottom: 1px solid #ccc;
 }
 
 /* Ліва колонка */
-.flex-container {
-  padding: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-}
-
-.flex-container > span:nth-child(2) {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
 
 .input-row {
   padding-left: 10px;
@@ -77,6 +54,7 @@ body {
   display: flex;
   height: 50px;
   align-items: center;
+  border-bottom: 1px solid #ccc;
 }
 
 .input-row input[type="text"] {
@@ -93,9 +71,36 @@ body {
   height: 55%;
 }
 
-.inside-row {
+.flex-container {
+  padding: 10px;
   display: flex;
   align-items: center;
+  gap: 10px;
+}
+
+.product-name {
+  overflow-wrap: break-word;
+  white-space: normal;
+  word-break: break-word;
+  flex: 1 1 33%;
+  font-size: 13px;
+}
+
+.first-inside-row {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 33%;
+
+  gap: 5px;
+}
+
+.second-inside-row {
+  display: flex;
+  align-items: right;
+  justify-content: right;
+flex: 1 1 33%;
   gap: 5px;
 }
 
@@ -107,15 +112,11 @@ body {
   padding: 5px;
 }
 
-.product-name {
-  font-size: 13px;
-}
-
 .flex-container > input {
   border: #3595df 1px solid;
   box-shadow: 0 0 2px 1px rgba(82, 170, 238, 0.5);
   border-radius: 2px;
-  width: 18%;
+  width: 32%;
 }
 
 /* Кнопки лівої колонки*/
@@ -182,7 +183,7 @@ body {
 }
 
 /* Права колонка */
-.row {
+.label-row {
   padding-left: 10px;
   padding-right: 10px;
   gap: 1%;
@@ -190,6 +191,19 @@ body {
   align-items: center;
   position: relative;
   height: 50px;
+}
+
+.row ul {
+  padding-left: 10px;
+  padding-right: 10px;
+  gap: 1%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex-wrap: wrap;
+  min-height: 50px;
+  height: auto;
+  width: auto;
 }
 
 .right-column label {
@@ -208,15 +222,18 @@ body {
 }
 
 .product-item {
+  overflow-wrap: break-word;
+  white-space: normal;
+  word-break: break-word;
   font-size: 10px;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
-  gap: 5%;
+  gap: 3px;
   padding: 8px;
+  margin: 5px;
+  height: 100%;
 }
-
-
 
 .amount {
   color: white;
@@ -246,7 +263,7 @@ button.one-left:active {
 .badge {
   position: fixed;
   bottom: 0;
-  left: 0;
+  left: 10px;
   height: 30px;
   background: #d000d0;
   border-top-left-radius: 12px;
@@ -283,23 +300,6 @@ button.one-left:active {
   opacity: 1;
 }
 
-@media print {
-  .badge {
-    background-color: white;
-    color: #000000;
-    border: 2px solid #3a00d0;
-    height: auto;
-  }
-
-  .center {
-    display: none;
-  }
-
-  .creator {
-    opacity: 1;
-  }
-}
-
 button::after {
   content: attr(data-tooltip);
   position: absolute;
@@ -328,4 +328,33 @@ button:hover::after {
 .white {
   text-decoration: line-through;
   color: white;
+}
+
+@media (max-width: 625px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .left-column,
+  .right-column {
+    margin-bottom: 20px;
+    width: 100%;
+  }
+}
+
+@media print {
+  .badge {
+    background-color: white;
+    color: #000000;
+    border: 2px solid #3a00d0;
+    height: auto;
+  }
+
+  .center {
+    display: none;
+  }
+
+  .creator {
+    opacity: 100%;
+  }
 }
