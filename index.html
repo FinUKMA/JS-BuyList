@@ -1,101 +1,96 @@
 <!DOCTYPE html>
-<html lang="uk-UA">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Shopping List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
     <link rel="stylesheet" href="main.css">
 </head>
-    <body>
-        <div class="flex-container">
-            <div class="user-interaction-container">
-                <div class="adding-line">
-                    <input type="text" class="text-field" placeholder="Назва товару">
-                    <button class="add-button" data-tooltip="Додати новий товар">Додати</button>
+<body>
+    <main class="main-container">
+        <section class="search-line-section">
+            <input type="text" class="search-line-text" placeholder="Enter city name">
+            <button type="submit" class="search-btn">Search</button>
+        </section>
+        
+        <section class="weather-info-section">
+            <div class="location-and-temperature-section">
+                <h2>Kyiv</h2>
+                <p class="country">Ukraine</p>
+                <div class="temperature">23°C</div>
+                <p class="weather-condition">Clear</p>
+            </div>
+            <div class="image-and-stats-section">
+                <div class="weather-icon">
+                    <img src="img/sun.png" alt="sun-icon">
                 </div>
-
-                <div class="product-line purchased">
-                    <div class="product-info">
-                        <div class="product-name">Помідори</div>
-                    </div>
-                    <div class="quantity-controls">
-                        <button class="quantity-btn minus" data-tooltip="Зменшити кількість">−</button>
-                        <div class="quantity-display">2</div>
-                        <button class="quantity-btn plus" data-tooltip="Збільшити кількість">+</button>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="action-btn not-bought-btn purchased" data-tooltip="Повернути в список покупок">Не куплено</button>
-                    </div>
-                </div>
-
-                <div class="product-line">
-                    <div class="product-info">
-                        <div class="product-name">Печиво</div>
-                    </div>
-                    <div class="quantity-controls">
-                        <button class="quantity-btn minus" data-tooltip="Зменшити кількість">−</button>
-                        <div class="quantity-display">2</div>
-                        <button class="quantity-btn plus" data-tooltip="Збільшити кількість">+</button>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="action-btn bought-btn" data-tooltip="Позначити як куплене">Куплено</button>
-                        <button class="action-btn delete-btn" data-tooltip="Видалити товар">×</button>
-                    </div>
-                </div>
-
-                <div class="product-line">
-                    <div class="product-info">
-                        <div>
-                            <input type="text" class="text-field-product product-name" value="Сир">
-                        </div>
-                    </div>
-                    <div class="quantity-controls">
-                        <button class="quantity-btn minus last" data-tooltip="Зменшити кількість" disabled>−</button>
-                        <span class="quantity-display">1</span>
-                        <button class="quantity-btn plus" data-tooltip="Збільшити кількість">+</button>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="action-btn bought-btn" data-tooltip="Позначити як куплене">Куплено</button>
-                        <button class="action-btn delete-btn" data-tooltip="Видалити товар">×</button>
-                    </div>
+                <div class="weather-stats">
+                    <p>Wind: 13 km/h</p>
+                    <p>Humidity: 56%</p>
                 </div>
             </div>
-
-            <div class="products-info-container">
-                <div class="products-info-section">
-                    <h2>Залишилося</h2>
-                </div>
-
-                <div class="products-info-section">
-                    <div class="product-item remaining">
-                        <div class="product-item-name">Печиво</div>
-                        <div class="quantity-marker">2</div>
+        </section>
+        
+        <section class="carousel-section">
+            <div class="carousel-container">
+                <div class="carousel-info-section today">
+                    <div class="day-name">Today</div>
+                    <div class="day-icon sun-icon">
+                        <img src="img/sun.png" alt="sun-icon" class="sun-icon carousel-item">
                     </div>
-
-                    <div class="product-item remaining">
-                        <div class="product-item-name">Сир</div>
-                        <div class="quantity-marker">1</div>
-                    </div>
+                    <div class="high-temp">23°C</div>
+                    <div class="low-temp">14°C</div>
                 </div>
-
-                <div class="products-info-section">
-                    <h2>Куплено</h2>
-                </div>
-
-                <div class="products-info-section">
-                    <div class="product-item purchased">
-                        <div class="product-item-name">Помідори</div>
-                        <div class="quantity-marker">2</div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Tue</div>
+                    <div class="day-icon sun-icon">
+                        <img src="img/sun-sky.png" alt="sun-icon" class="sun-icon carousel-item">
                     </div>
+                    <div class="high-temp">20°C</div>
+                    <div class="low-temp">13°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Wed</div>
+                    <div class="day-icon cloud-icon">
+                        <img src="img/sun.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">22°C</div>
+                    <div class="low-temp">13°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Thu</div>
+                    <div class="day-icon sun-icon">
+                        <img src="img/sun-sky.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">22°C</div>
+                    <div class="low-temp">13°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Fri</div>
+                    <div class="day-icon sun-icon">
+                        <img src="img/sun.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">24°C</div>
+                    <div class="low-temp">15°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Sat</div>
+                    <div class="day-icon cloud-icon">
+                        <img src="img/sun-sky.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">19°C</div>
+                    <div class="low-temp">12°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Sun</div>
+                    <div class="day-icon cloud-icon">
+                        <img src="img/sun.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">21°C</div>
+                    <div class="low-temp">15°C</div>
                 </div>
             </div>
-        </div>
-
-        <div class="badge">
-            <span class="badge-title">BuyList</span>
-            <span class="badge-text">Created by:</span>
-            <span class="badge-author">Handziur Dmytro</span>
-        </div>
-        <script src="script.js"></script>
-    </body>
+        </section>
+    </main>
+</body>
 </html>
