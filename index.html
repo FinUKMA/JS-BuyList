@@ -1,16 +1,96 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="en">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <main class="main-container">
+        <section class="search-line-section">
+            <input type="text" class="search-line-text" placeholder="Enter city name">
+            <button type="submit" class="search-btn">Search</button>
+        </section>
+        
+        <section class="weather-info-section">
+            <div class="location-and-temperature-section">
+                <h2>Kyiv</h2>
+                <p class="country">Ukraine</p>
+                <div class="temperature">23°C</div>
+                <p class="weather-condition">Clear</p>
+            </div>
+            <div class="image-and-stats-section">
+                <div class="weather-icon">
+                    <img src="img/sun.png" alt="sun-icon">
+                </div>
+                <div class="weather-stats">
+                    <p>Wind: 13 km/h</p>
+                    <p>Humidity: 56%</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="carousel-section">
+            <div class="carousel-container">
+                <div class="carousel-info-section today">
+                    <div class="day-name">Today</div>
+                    <div class="day-icon sun-icon">
+                        <img src="img/sun.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">23°C</div>
+                    <div class="low-temp">14°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Tue</div>
+                    <div class="day-icon sun-icon">
+                        <img src="img/sun-sky.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">20°C</div>
+                    <div class="low-temp">13°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Wed</div>
+                    <div class="day-icon cloud-icon">
+                        <img src="img/sun.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">22°C</div>
+                    <div class="low-temp">13°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Thu</div>
+                    <div class="day-icon sun-icon">
+                        <img src="img/sun-sky.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">22°C</div>
+                    <div class="low-temp">13°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Fri</div>
+                    <div class="day-icon sun-icon">
+                        <img src="img/sun.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">24°C</div>
+                    <div class="low-temp">15°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Sat</div>
+                    <div class="day-icon cloud-icon">
+                        <img src="img/sun-sky.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">19°C</div>
+                    <div class="low-temp">12°C</div>
+                </div>
+                <div class="carousel-info-section">
+                    <div class="day-name">Sun</div>
+                    <div class="day-icon cloud-icon">
+                        <img src="img/sun.png" alt="sun-icon" class="sun-icon carousel-item">
+                    </div>
+                    <div class="high-temp">21°C</div>
+                    <div class="low-temp">15°C</div>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
