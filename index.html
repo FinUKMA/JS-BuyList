@@ -1,16 +1,44 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
+    <title>Homework 2</title>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <div class="shopping-cart-container">
+        <section class="product-management">
+            <div class="product-search">
+                <input type="text" id="product-search-input" name="search-product" placeholder="Назва товару" />
+                <button type="button" id="product-add-button" data-tooltip="Додати продукт">Додати</button>
+            </div>
+            <div class="product-list-main">
+            </div>
+        </section>
+
+        <section class="summary-lists">
+            <section class="unbought-products">
+                <span class="summary-title">Залишилося</span>
+                <div class="unbought-product-list">
+                </div>
+            </section>
+
+            <section class="purchased-products">
+                <span class="summary-title">Куплено</span>
+                <div class="purchased-product-list">
+                </div>
+            </section>
+        </section>
+    </div>
+
+    <section class="badge">
+        <span class="badge-title">Buy List</span>
+        <div class="creator-info">
+            <span class="creator-label">Created by:</span>
+            <span class="creator-name">Maryna Samsoniuk</span>
+        </div>
+    </section>
 </body>
 </html>
