@@ -1,17 +1,407 @@
-.product-item {
-	background-color: gray;
-	display: inline-block;
-	height: 25px;
-	padding: 5px;
+:root{
+	--label-with-name-base-color: #4B0082;
+	--label-with-name-change-color: #8A2BE2;
+
+	--shadow-for-white-components: #393E46;
+
+	--add-item-button: #6A7EC8;
+	--add-item-shadow: #394889;
+	--add-item-pressed: #5569B0;
+
+	--bought-or-not-bought-pressed: #c0c0c0;
+
+	--plus-button-base-color: #8A9A4C;
+	--plus-button-shadow-color: #626F47;
+	--plus-button-pressed: #798942;
+
+	--minus-button-and-remove-base-color: #D84040;
+	--minus-button-and-remove-shadow: #A31D1D;
+	--minus-button-and-remove-pressed: #bd3737;
+	--minus-button-and-remove-disabeled: #E4A9A9;
+
+	--amount-base-color: #CA7842;
+
+	--base-white-color: whitesmoke;
+}
+
+body{
+	background-color: lightgray;
+	margin: 15px;
+}
+
+.wrapper{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 40px;
+	font-size: 20px;
+	font-family: Georgia, serif;
+}
+
+@media (max-width: 768px){
+	.wrapper{
+		flex-direction: column;
+	}
+	.product-item, .checkout{
+		width: 100%;
+	}
+	.items{
+		flex-direction: column;
+		gap: 10px;
+	}
+	.checkout-items{
+		flex-direction: column;
+	}
+	.check-item{
+		flex-direction: column;
+	}
+}
+
+@media print {
+	.badge {
+		background-color: white;
+		border: 2px solid var(--label-with-name-base-color);
+	}
+
+	.badge-title::before {
+		content: "Made by: Polunova Anna";
+		color: black;
+		display: block;
+	}
+
+	.badge-title {
+		color: transparent;
+	}
+
+	.check-item, .amount{
+		border: 2px solid black
+	}
+}
+
+/*
+Екран з покупкою товарів
+ */
+.product-item{
+	background-color: var(--base-white-color);
+	flex: 2;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	height: fit-content;
+	padding: 20px;
+	border-radius: 5px;
+	box-shadow: 2px 2px 4px var(--shadow-for-white-components);
+}
+
+.search{
+	display: flex;
+	width: 100%;
+	align-items: flex-start;
+}
+
+.search-item{
+	flex: 1;
+	font-size: inherit;
+	font-family: inherit;
+	padding: 10px;
+	border: 1px solid lightgray;
+	border-right: none;
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
+}
+
+.add-item{
+	background-color: var(--add-item-button);
+	margin-left: -5px;
+	color: var(--base-white-color);
+	border-top-right-radius: 5px;
+	border-bottom-right-radius: 5px;
+	font-size: inherit;
+	font-family: inherit;
+	padding: 10px 20px;
+	box-shadow: 2px 2px 1px var(--add-item-shadow);
+	cursor: pointer;
+	border-style: none;
+}
+
+.add-item:hover, .add-item:focus{
+	transform: translateY(1px);
+	background-color: var(--add-item-pressed);
+}
+
+.items {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 20px;
+}
+
+.item-name{
+	flex: 2 1 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	min-width: 0;
+}
+
+.quantity{
+	flex: 2;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	justify-content: center;
+}
+
+.quantity-buttons {
+	flex: 1 1 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	justify-content: center;
+}
+
+.actions{
+	flex: 2 1 0;
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
+	flex-wrap: nowrap;
+}
+
+.amount{
+	background-color: lightgray;
+	color: var(--shadow-for-white-components);
+	text-align: center;
+	padding: 5px 10px;
 	border-radius: 5px;
 }
 
-.amount {
-	background-color: yellow;
-	border-radius: 10px;
-	
-	display: inline-block;
-	height: 20px;
-	width: 20px;
+.bought-or-not{
+	background-color: lightgray;
+	color: var(--shadow-for-white-components);
+	border-radius: 5px;
+	font-size: inherit;
+	font-family: inherit;
+	padding: 10px 20px;
+	box-shadow: 2px 2px 1px var(--shadow-for-white-components);
+	cursor: pointer;
+	border-style: none;
+}
+
+.bought-or-not:enabled:hover, .bought-or-not:enabled:focus{
+	transform: translateY(1px);
+	background-color: var(--bought-or-not-bought-pressed);
+}
+
+.for-item{
+	font-size: inherit;
+	font-family: inherit;
+	padding: 10px;
+	border: 1px solid lightgray;
+	border-radius: 5px;
+}
+
+.plus{
+	background-color: var(--plus-button-base-color);
+	color: var(--base-white-color);
+	font-family: inherit;
+	font-size: inherit;
+	box-shadow: 2px 2px 1px var(--plus-button-shadow-color);
+	cursor: pointer;
+	border-style: none;
+	border-radius: 50%;
+	padding: 0;
+	height: 40px;
+	width: 40px;
 	text-align: center;
+}
+
+.plus:hover, .plus:focus{
+	transform: translateY(1px);
+	background-color: var(--plus-button-pressed);
+}
+
+.minus{
+	background-color: var(--minus-button-and-remove-base-color);
+	color: var(--base-white-color);
+	font-family: inherit;
+	font-size: inherit;
+	box-shadow: 2px 2px 1px var(--minus-button-and-remove-shadow);
+	cursor: pointer;
+	border-style: none;
+	border-radius: 50%;
+	padding: 0;
+	height: 40px;
+	width: 40px;
+	text-align: center;
+}
+
+.minus:enabled:hover, .minus:enabled:focus{
+	transform: translateY(1px);
+	background-color: var(--minus-button-and-remove-pressed);
+}
+
+.minus:disabled {
+	background-color: var(--minus-button-and-remove-disabeled);
+	color: var(--base-white-color);
+	box-shadow: none;
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+.remove{
+	background-color: var(--minus-button-and-remove-base-color);
+	color: var(--base-white-color);
+	font-family: inherit;
+	box-shadow: 2px 2px 1px var(--minus-button-and-remove-shadow);
+	cursor: pointer;
+	border-style: none;
+	padding: 10px 20px;
+	border-radius: 5px;
+	font-size: 15px;
+}
+
+.remove:hover, .remove:focus{
+	transform: translateY(1px);
+	background-color: var(--minus-button-and-remove-pressed);
+}
+
+/*
+Екран з кількістю куплених товарів
+ */
+.checkout{
+	background-color: var(--base-white-color);
+	flex: 1;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	height: fit-content;
+	border-radius: 5px;
+	padding: 20px;
+	justify-content: center;
+	gap: 20px;
+	box-shadow: 2px 2px 4px var(--shadow-for-white-components);
+}
+
+.checkout-items{
+	display: flex;
+	flex-direction: row;
+	gap: 20px;
+	justify-content: left;
+}
+
+.check-item{
+	display: flex;
+	align-items: center;
+	text-align: center;
+	gap: 10px;
+	background-color: lightgray;
+	color: var(--shadow-for-white-components);
+	padding: 10px 20px;
+	border-radius: 5px;
+}
+
+.check-amount{
+	border-style: none;
+	border-radius: 50%;
+	height: 35px;
+	width: 35px;
+	color: var(--base-white-color);
+	background-color: var(--amount-base-color);
+	align-items: center;
+	justify-content: center;
+	display: flex;
+}
+
+.checkout h2{
+	margin: 0;
+}
+
+/*
+Шось додаткове (краще переробити на границю)
+ */
+
+.divider {
+	height: 1px;
+	background-color: lightgray;
+	margin: 0 -20px;
+}
+
+.badge {
+	position: fixed;
+	bottom: 0;
+	left: 10px;
+	background-color: var(--label-with-name-base-color);
+	color: var(--base-white-color);
+	padding: 10px 20px;
+	border-top-right-radius: 15px;
+	border-top-left-radius: 15px;
+	z-index: 1000;
+	cursor: pointer;
+	transform: translateY(50px);
+	transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.badge-inner{
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	transition: transform 0.3s ease;
+	transform: translateY(0);
+}
+
+.badge-title{
+	font-weight: bold;
+	font-size: 1.2em;
+}
+
+.badge-to-appear{
+	opacity: 0;
+	transform: translateY(-10px);
+	transition: all 0.3s ease;
+}
+
+.badge-author{
+	font-weight: bold;
+	font-style: italic;
+	font-size: 1.2em;
+}
+
+.badge:hover{
+	background-color: var(--label-with-name-change-color);
+	transform: translateY(0);
+}
+
+.badge:hover .badge-to-appear{
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.tooltip {
+	position: relative;
+	cursor: pointer;
+}
+
+.tooltip::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	bottom: -35px;
+	left: 50%;
+	transform: translateX(-50%) scale(0.8);
+	background-color: var(--label-with-name-change-color);
+	color: var(--base-white-color);
+	padding: 6px 10px;
+	border-radius: 10px;
+	white-space: nowrap;
+	font-size: 14px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s ease, transform 0.3s ease;
+	z-index: 100;
+}
+
+.tooltip:hover::after {
+	opacity: 1;
+	transform: translateX(-50%) scale(1);
 }
