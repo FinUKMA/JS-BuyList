@@ -1,16 +1,65 @@
 <!DOCTYPE html>
 <html>
-<head lang="uk">
-    <meta charset="UTF-8">
+  <head lang="uk">
+    <meta charset="UTF-8" />
     <title>My Page</title>
 
-
     <link rel="stylesheet" type="text/css" href="main.css" />
-</head>
-<body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
-</body>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="left-column">
+        <div class="input-row">
+          <input
+            type="text"
+            name="input-name"
+            id="product-input"
+            placeholder="Назва товару"
+          />
+          <button
+            type="submit"
+            id="add-button"
+            data-tooltip="Новий товар"
+            name="add-product"
+          >
+            Додати
+          </button>
+        </div>
+           <ul id="product-list"></ul>
+        </div>
+
+      <div class="right-column">
+        <div class="label-row">
+          <label>Залишилося</label>
+        </div>
+        <div class="row">
+          <ul id="not-bought-list"></ul>
+        </div>
+
+        <div class="label-row">
+          <label>Куплено</label>
+        </div>
+        <div class="row">
+           <ul id="bought-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge">
+      <div class="center">
+        <span>Buy List</span>
+      </div>
+      <div class="creator">
+        Created by:<br />
+        <span class="name">Olya Tkachuk</span>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
 </html>
