@@ -1,16 +1,30 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Page</title>
-
-
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+	<div class="products">
+		<form class="add-field" onsubmit="addProduct(); return false">
+			<input type="text" class="text-field" placeholder="Назва товару"/>
+			<input type="submit" class="add-button" value="Додати"/>
+		</form>
+		<div></div>
+	</div>
+	<div class="cart">
+		<h2 class="cart-border">Залишилося</h2>
+		<div class="cart-border to-buy"></div>
+		<h2 class="cart-border">Куплено</h2>
+		<div class="cart-border bought-list"></div>
+	</div>
+	<div class="badge">
+		<b class="buy-list">Buy List</b>
+		<p>Created by:</p>
+		<p>Ostapchuk Mykhailo</p>
+	</div>
 </body>
+<script src="script.js"></script>
 </html>
