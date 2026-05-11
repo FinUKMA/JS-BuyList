@@ -1,16 +1,41 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
+    <title>Моя сторінка</title>
 
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <link rel="stylesheet" type="text/css" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+	<main>
+		<menu class="bag-window" id="product-list">
+			<li>
+				<form id="add-product" name="add-product">
+					<input id="search-field" type="search" name="product" placeholder="Назва товару">
+					<button type="submit" id="search-button" data-tooltip="Додати">Додати</button>
+				</form>
+			</li>
+		</menu>
+		<menu class="bag-window" id="bag">
+			<li class="entry">
+				<h2>Залишилося</h2>
+			</li>
+			<li class="entry" id="left"></li>
+			<li class="entry">
+				<h2>Куплено</h2>
+			</li>
+			<li class="entry" id="bought"></li>
+		</menu>
+	</main>
+	<footer>
+		<div id="badge">
+			<b>Buy List</b>
+			<div id="caption">
+				<p>Created by:</p>
+				<p>Arsenii Filiushkin</p>
+			</div>
+		</div>
+	</footer>
+	<script src="js/script.js"></script>
 </body>
 </html>
