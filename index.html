@@ -1,16 +1,186 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy List</title>
+  <link rel="stylesheet" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+
+  <main class="page">
+    <h1>Кошик покупок</h1>
+
+    <section class="wrapper" aria-label="Кошик покупок">
+
+      <section class="left-column" aria-label="Список товарів">
+        <form class="form">
+          <label class="hidden-label" for="item-name">Назва товару</label>
+
+          <input
+            id="item-name"
+            type="text"
+            placeholder="Назва товару"
+          >
+
+          <button
+            class="btn add-btn"
+            type="button"
+            data-tooltip="Додати товар"
+          >
+            Додати
+          </button>
+        </form>
+
+        <div class="row bought-row">
+          <span class="item-name">Помідори</span>
+
+          <div class="amount only-count">
+            <span class="count">2</span>
+          </div>
+
+          <div class="row-buttons">
+            <button
+              class="btn status-btn"
+              type="button"
+              data-tooltip="Повернути товар назад"
+            >
+              Не куплено
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <span class="item-name">Печиво</span>
+
+          <div class="amount">
+            <button
+              class="btn circle minus"
+              type="button"
+              data-tooltip="Зменшити кількість"
+              aria-label="Зменшити кількість печива"
+            >
+              −
+            </button>
+
+            <span class="count">2</span>
+
+            <button
+              class="btn circle plus"
+              type="button"
+              data-tooltip="Збільшити кількість"
+              aria-label="Збільшити кількість печива"
+            >
+              +
+            </button>
+          </div>
+
+          <div class="row-buttons">
+            <button
+              class="btn status-btn"
+              type="button"
+              data-tooltip="Позначити як куплено"
+            >
+              Куплено
+            </button>
+
+            <button
+              class="btn delete-btn"
+              type="button"
+              data-tooltip="Видалити товар"
+              aria-label="Видалити печиво"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <span class="item-name">Сир</span>
+
+          <div class="amount">
+            <button
+              class="btn circle minus disabled"
+              type="button"
+              data-tooltip="Мінімальна кількість — 1"
+              aria-label="Зменшити кількість сиру"
+            >
+              −
+            </button>
+
+            <span class="count">1</span>
+
+            <button
+              class="btn circle plus"
+              type="button"
+              data-tooltip="Збільшити кількість"
+              aria-label="Збільшити кількість сиру"
+            >
+              +
+            </button>
+          </div>
+
+          <div class="row-buttons">
+            <button
+              class="btn status-btn"
+              type="button"
+              data-tooltip="Позначити як куплено"
+            >
+              Куплено
+            </button>
+
+            <button
+              class="btn delete-btn"
+              type="button"
+              data-tooltip="Видалити товар"
+              aria-label="Видалити сир"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-column" aria-label="Підсумок покупок">
+        <section class="summary-block">
+          <h2>Залишилося</h2>
+
+          <div class="summary-list">
+            <span class="small-badge">
+              Печиво
+              <span class="orange-count">2</span>
+            </span>
+
+            <span class="small-badge">
+              Сир
+              <span class="orange-count">1</span>
+            </span>
+          </div>
+        </section>
+
+        <section class="summary-block">
+          <h2>Куплено</h2>
+
+          <div class="summary-list">
+            <span class="small-badge bought-small">
+              Помідори
+              <span class="orange-count">2</span>
+            </span>
+          </div>
+        </section>
+      </aside>
+
+    </section>
+  </main>
+
+  <div class="main-badge" aria-label="Автор роботи">
+    <span class="badge-buy">Buy List</span>
+
+    <span class="badge-name">
+      Created by:<br>
+      <strong>Анна</strong>
+    </span>
+  </div>
+
 </body>
 </html>
