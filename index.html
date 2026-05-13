@@ -8,9 +8,75 @@
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+	<div class="basket-container">
+
+
+		<div class="left-block">
+
+<div class="left-block-first-line">
+	<input type="text" placeholder="Назва товару"><button data-tooltip="Tooltip">Додати</button>
+	</div>
+
+
+	<div class="left-block-products">
+		
+		<div class="left-block-products-first-line">
+			<div class="product-name" style="text-decoration: line-through;">Помідор</div>
+			<button data-tooltip="Tooltip" style="border: none; outline: none;"><div class="product-count">2</div></button>
+			<div class="product-status"><button data-tooltip="Tooltip">Не куплено</button></div>
+		</div>
+		<div class="left-block-products-first-line">
+			<div class="product-name" >Печиво</div>
+			<div class="product-center">
+				<div class="count-minus">-</div>
+				<button data-tooltip="Tooltip" style="border: none; outline: none;">	<div class="count-number">2</div></button>
+				<div class="count-plus">+</div>
+						</div>
+			<div class="product-status"><button data-tooltip="Tooltip">Куплено</button></div>
+		</div>		<div class="left-block-products-first-line">
+			<div class="product-name">Сир</div>
+			<div class="product-center">
+				<div class="count-minus">-</div>
+				<div class="count-number"><button data-tooltip="Tooltip" style="border: none; outline: none; background: transparent; padding: 0; font-weight: 550	;">2</button></div>
+				<div class="count-plus">+</div>
+						</div>
+			<div class="product-status"><button data-tooltip="Tooltip">Куплено</button></div>
+		</div>
+
+	</div>
+	
+		</div>
+
+		<div class="right-block">
+
+			<h1>Залишилося</h1>
+			<div class="products-line">
+		
+				<div class="product-inline"><p>Печиво <button data-tooltip="Tooltip">2</button></p></div>
+				<div class="product-inline"><p>Сир <button data-tooltip="Tooltip">2</button></p></div>
+
+			</div>
+			<h1>Куплено</h1>
+			<div class="products-line">
+				<div class="product-inline"><p><b style="text-decoration: line-through;">Помідори </b><button data-tooltip="Tooltip">2</button></p></div>
+
+			</div>
+</div>
+
+
+
+
+	</div>
+
+
+
+
+	<div class="badge">
+		<h1 class="badge-title">Buy List</h1>
+		<p>Created by:<br>
+		<name>Nikolaichuk Artur</name>
+		</p>
+
+	</div>
 </body>
 </html>
