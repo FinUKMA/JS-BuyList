@@ -1,16 +1,57 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Page</title>
 
 
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <link rel="stylesheet" type="text/css" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+	<div class="main-wrapper">
+		<div class="left-side">
+			<fieldset>
+				<div class="spacing">
+					<label for="product"></label>
+					<input type="text" id="product" name="product_name" required placeholder="Назва товару"> 
+					<button type="button">Додати</button>
+				</div>
+			</fieldset>
+
+			<div class="product-item">
+				<span class="product-title">Помідори</span>
+				<div class="quantity-control">
+					<button class="minus">-</button>
+					<span class="amount">1</span>
+					<button class="plus">+</button>
+				</div>
+
+				<div class="action-buttons">
+					<button class="bought">Куплено</button>
+					<button class="delete">x</button>
+				</div>
+			</div>
+
+			<div class="product-item">
+				<span class="product-title">Печиво</span>
+				<div class="quantity-control">
+					<button class="minus">-</button>
+					<span class="amount">1</span>
+					<button class="plus">+</button>
+				</div>
+
+				<div class="action-buttons">
+					<button class="bought">Куплено</button>
+					<button class="delete">x</button>
+				</div>
+			</div>			
+		</div>
+
+		<div class="right-side">
+
+		</div>
+	</div>
+
 </body>
 </html>
