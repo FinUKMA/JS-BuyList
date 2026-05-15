@@ -269,7 +269,7 @@ del {
 
 .badge-container {
     position: fixed;
-    bottom: 0;
+    bottom: -2px;
     top: auto;
     left: 0;
     background-color: #a200ff;
