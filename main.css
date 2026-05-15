@@ -1,17 +1,321 @@
-.product-item {
-	background-color: gray;
-	display: inline-block;
-	height: 25px;
-	padding: 5px;
-	border-radius: 5px;
+body {
+    background-color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
 }
 
-.amount {
-	background-color: yellow;
-	border-radius: 10px;
-	
-	display: inline-block;
-	height: 20px;
-	width: 20px;
-	text-align: center;
+.container {
+    display: flex;
+    gap: 20px;
+    max-width: 1000px;
+    width: 100%;
+}
+
+/* Ліва панель */
+.left-panel {
+    background-color: white;
+    flex: 2;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+.add-item-container {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+
+.add-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+    outline: none;
+}
+
+.add-button {
+    background-color: #3b78c4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+.items-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.item-row:last-child {
+    border-bottom: none;
+}
+
+.item-title {
+    flex: 1;
+    font-size: 18px;
+}
+
+.item-title-edit {
+    flex: 1;
+    font-size: 18px;
+    padding: 5px;
+    margin-right: 15px;
+    border: 1px solid #3b78c4;
+    border-radius: 4px;
+    outline: none;
+}
+
+.crossed-out {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* Кнопки кількості */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 120px;
+    justify-content: center;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-btn.minus {
+    background-color: #c9302c;
+}
+
+.qty-btn.minus.faded {
+    background-color: #e59a98;
+    cursor: not-allowed;
+}
+
+.qty-btn.plus {
+    background-color: #4cae4c;
+}
+
+.quantity-value {
+    background-color: #e0e0e0;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Кнопки дій */
+.action-buttons {
+    display: flex;
+    gap: 5px;
+    width: 140px;
+    justify-content: flex-end;
+}
+
+.status-btn {
+    padding: 8px 12px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #555;
+}
+
+.delete-btn {
+    background-color: #c9302c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Права панель */
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stats-card {
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+.stats-card h2 {
+    margin-top: 0;
+    font-size: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.stats-items-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stat-badge {
+    background-color: #e6e6e6;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-qty {
+    background-color: #e67e22;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Підказки (Tooltips) */
+[data-tooltip] {
+    position: relative;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    transform-origin: bottom center;
+    background-color: #6a0dad;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: normal;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+[data-tooltip]:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+/* Адаптивність (Mobile responsiveness) */
+@media screen and (max-width: 650px) {
+    .container {
+        flex-direction: column;
+    }
+}
+
+/* Бейдж автора */
+.author-badge {
+    position: fixed;
+    bottom: 0;
+    left: 20px;
+    transform: translateY(calc(100% - 45px));
+    background-color: #9c00d4;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px 12px 0 0;
+    transition: transform 0.4s ease, background-color 0.4s ease;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+    font-family: Arial, sans-serif;
+}
+
+.badge-title {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 25px;
+    margin-bottom: 20px;
+}
+
+.badge-author {
+    display: block;
+    font-size: 15px;
+    line-height: 1.4;
+    padding-bottom: 5px;
+}
+
+.author-badge:hover {
+    transform: translateY(0);
+    background-color: #3b00bd;
+}
+
+@media print {
+    body {
+        background-color: white !important;
+    }
+
+    [data-tooltip]::after {
+        display: none !important;
+    }
+
+    .author-badge {
+        position: static;
+        transform: translateY(0);
+        background-color: white !important;
+        color: #4a148c !important;
+        border: 2px solid #4a148c !important;
+        border-radius: 6px !important;
+        padding: 15px;
+        box-shadow: none;
+        display: inline-block;
+        margin-top: 30px;
+    }
+
+    .badge-title {
+        display: none;
+    }
+
+    .badge-author {
+        color: #4a148c !important;
+        margin: 0;
+        padding: 0;
+        font-weight: bold;
+    }
 }
