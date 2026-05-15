@@ -312,7 +312,7 @@ del {
     transform: none;
 }
 
-@media (max-width: 650px) {
+@media (max-width: 500px) {
     body {
         flex-direction: column;
         align-items: center;
@@ -320,7 +320,6 @@ del {
     }
     main, aside {
         width: 100%;
-        max-width: 500px;
     }
 }
 
