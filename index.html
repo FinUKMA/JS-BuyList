@@ -1,16 +1,87 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
+<html lang="uk">
+    <head>
+        <title>BuyList</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div class="main-cont">
+            <div class="secondary-cont" id="left-cont">
 
+                <div class="main-search-bar">
+                    <input type="text" placeholder="Назва товару">
+                    <button data-tooltip="Додати товар до списку">Додати</button>
+                </div>
+                
+                <ul>
+                    <li>
+                        <span class="prod-name" id="tomato">Помідори</span>
+                        <div class="quantity-reg">
+                            <span class="prod-quantity-left">2</span>
+                        </div>
+                        <div class="card-status">
+                            <span class="status">Не куплено</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="prod-name">Печиво</span>
 
-    <link rel="stylesheet" type="text/css" href="main.css" />
-</head>
-<body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
-</body>
+                        <div class="quantity-reg">
+                            <button class="sub" data-tooltip="Відняти одиницю товару">-</button>
+                            <span class="prod-quantity-left">2</span>
+                            <button class="add" data-tooltip="Додати одиницю товару">+</button>
+                        </div>
+                        <div class="card-status">
+                            <span class="status">Куплено</span>
+                            <button class="discard" data-tooltip="Вилучити товар">&times;</button>
+                        </div>
+                        
+                    </li>
+                    <li>
+                        <span class="prod-name"><input type="text" id="last-input-bar"></span>
+
+                        <div class="quantity-reg">
+                            <button class="sub" data-tooltip="Відняти одиницю товару">-</button>
+                            <span class="prod-quantity-left">2</span>
+                            <button class="add" data-tooltip="Додати одиницю товару">+</button>
+                        </div>
+                        
+                        <div class="card-status">
+                            <span class="status">Куплено</span>
+                            <button class="discard" data-tooltip="Вилучити товар">&times;</button>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="secondary-cont" id="right-cont">
+                <div class="prod-remained">
+                    <h2>Залишилося</h2>
+                    <div class="prod-list">
+                        <span class="prod-item-rem">Печиво<span class="prod-quantity-right">2</span></span>
+                        <span class="prod-item-rem">Сир<span class="prod-quantity-right">1</span></span>
+                    </div>
+                </div>
+                
+                <div class="prod-bought">
+                    <h2>Куплено</h2>
+                    <div class="prod-list">
+                        <span class="prod-item-bought">Помідори<span class="prod-quantity-right">2</span></span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <div class="badge">
+            <div class="badge-visible">
+                Buy List
+            </div>
+            <div class="badge-hidden">
+                Created by:
+                <span class="creator">Ihor Movchan</span> 
+            </div>
+        </div>
+    </body>
 </html>

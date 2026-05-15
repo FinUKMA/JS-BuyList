@@ -1,0 +1,325 @@
+:root {
+    --main-border-radius: 5px;
+}
+
+body {
+    font-family: sans-serif, 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS';
+    background-color: lightgray;
+    margin: 0px;
+    min-height: 100vh;
+}
+
+.main-cont {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin: 5px;
+    padding-top: 15px;
+    position: relative;
+}
+
+.secondary-cont {
+    background-color: white;
+    margin: 10px;
+    border-radius: var(--main-border-radius);
+}
+
+#left-cont {
+    flex: 2;
+}
+
+#right-cont {
+    flex: 1;
+}
+
+.main-search-bar {
+    display: flex;
+    height: 100%;
+    padding: 12px 15px;
+}
+
+.main-search-bar input {
+    flex: 1;
+    border: 1px solid lightgray;
+    border-right: none;
+    border-radius: 6px 0px 0px 6px;
+    font-size: large;
+    padding-left: 20px;
+}
+
+.main-search-bar button {
+    background-color: rgb(37, 122, 241);
+    color: white;
+    font-weight: bold;
+    font-size: large;
+    border: none;
+    border-radius: 0px 6px 6px 0px;
+    padding: 12px 25px;
+    box-shadow: inset 0px -5px 0px rgb(30, 103, 206);
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+    padding: 0px;
+    margin: 0px;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-top: 1px solid lightgray ;
+    gap: 15px;
+}
+
+.prod-name, #last-input-bar {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    font-size: large;
+    box-sizing: border-box;
+}
+
+#tomato {
+    text-decoration: line-through;
+}
+
+#last-input-bar {
+    outline: none;
+    border-radius: var(--main-border-radius);
+    border: 1px solid lightgray;
+    flex: none;
+    width: 60%;
+    height: 30px;
+    font-size: small;
+}
+
+#last-input-bar:focus {
+    border-color: rgb(70, 210, 245);
+    box-shadow: 0 0 8px rgba(102, 175, 233, 0.6);
+}
+
+#last-input-bar:hover {
+    border-color: rgb(70, 210, 245);
+}
+
+.quantity-reg {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.quantity-reg button {
+    font-size: large;
+    font-weight: bold;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+.sub {
+    background-color: rgb(230, 0, 0);
+    box-shadow: 0px 2px 0px darkred;
+}
+
+.add {
+    background-color: rgb(54, 199, 54);
+    box-shadow: 0px 2px 0px green;
+}
+
+.prod-quantity-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    width: 40px;
+    background-color: rgb(230, 230, 230);
+    border-radius: var(--main-border-radius);
+}
+
+.card-status {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+}
+
+.status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(242, 242, 242);
+    width: 120px;
+    height: 40px;
+    border: 1px solid lightgray;
+    border-radius: var(--main-border-radius);
+    box-shadow: 0px 3px 0px lightgray;
+}
+
+.discard {
+    color: white;
+    background-color: rgb(230, 0, 0);
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: var(--main-border-radius);
+    font-size:large;
+    font-weight: bold;
+    box-shadow: 0px 3px 0px darkred;
+    cursor: pointer;
+}
+
+#right-cont h2 {
+    display: flex;
+    border-bottom: 1px solid lightgray;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 0px;
+    padding: 15px;
+}
+
+.prod-list {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 15px;
+}
+
+.prod-remained {
+    border-bottom: 1px solid lightgray;
+}
+
+.prod-item-rem, .prod-item-bought {
+    background-color: rgb(230, 230, 230);
+    padding: 5px;
+    margin: 5px;
+    border-radius: var(--main-border-radius);
+}
+
+.prod-item-bought {
+    text-decoration: line-through;
+}
+
+.prod-quantity-right {
+    display: inline-flex;
+    background-color: darkorange;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    margin: 2px;
+}
+
+.prod-item-bought .prod-quantity-right {
+    text-decoration: line-through;
+}
+
+.badge {
+    position: fixed;
+    left: 20px;
+    bottom: 0px;
+    height: 40px;
+    z-index: 10;
+    background-color: blueviolet;
+    border-radius: 10px 10px 0px 0px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: height 0.4s ease-in-out, background-color 0.4s ease-in-out;
+    overflow: hidden
+}
+
+.badge:hover {
+    background-color: blue;
+    height: 80px;
+}
+
+.badge-visible, .badge-hidden {
+    padding: 0px 20px;
+    height: 40px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.badge-visible {
+    font-size: large;
+}
+
+.badge-hidden {
+    font-size: small;
+    flex-direction: column;
+}
+
+.creator {
+    font-size: medium;
+}
+
+@media print {
+    .badge {
+        background-color: white !important;
+        border: 2px solid blueviolet;
+        color: black;
+    }
+
+    .badge-visible {
+        display: none;
+    }
+}
+
+@media (max-width: 499px) {
+    .main-cont {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #left-cont, #right-cont {
+        flex: auto;
+        margin: 0;
+    }
+
+    #left-cont {
+        margin-bottom: 20px;
+    }
+}
+
+button[data-tooltip] {
+    position: relative;
+}
+
+button[data-tooltip]::after {
+    z-index: 10;
+    pointer-events: none;
+    content: attr(data-tooltip);
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    font-size: medium;
+    background-color: rgb(163, 69, 251);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+    transform-origin: bottom center;
+    transform: translateX(-50%) scale(0);
+    transition: all 0.3s ease-in-out ;
+}
+
+button[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1);
+}
