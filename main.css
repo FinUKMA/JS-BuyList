@@ -14,7 +14,6 @@ body {
     width: 100%;
 }
 
-/* Ліва панель */
 .left-panel {
     background-color: white;
     flex: 2;
@@ -88,7 +87,6 @@ body {
     color: #888;
 }
 
-/* Кнопки кількості */
 .quantity-controls {
     display: flex;
     align-items: center;
@@ -159,7 +157,6 @@ body {
     font-weight: bold;
 }
 
-/* Права панель */
 .right-panel {
     flex: 1;
     display: flex;
@@ -211,7 +208,6 @@ body {
     font-weight: bold;
 }
 
-/* Підказки (Tooltips) */
 [data-tooltip] {
     position: relative;
 }
@@ -242,14 +238,12 @@ body {
     transform: translateX(-50%) scale(1);
 }
 
-/* Адаптивність (Mobile responsiveness) */
 @media screen and (max-width: 650px) {
     .container {
         flex-direction: column;
     }
 }
 
-/* Бейдж автора */
 .author-badge {
     position: fixed;
     bottom: 0;
