@@ -1,16 +1,105 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
+<html lang="uk">
 
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+<head>
+	<meta charset="UTF-8">
+	<title>Кошик покупок</title>
+	<link rel="stylesheet" href="main.css">
 </head>
+
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+	<div class="student-badge">
+		<span class="badge-title">BuyList</span>
+
+		<div class="badge-author-group">
+			<span class="badge-madeby">Created by:</span>
+			<span class="badge-author">Андрій Заяць</span>
+		</div>
+	</div>
+	<main>
+		<div class="cart-container">
+
+			<div class="left-panel">
+
+				<div class="add-item-form">
+					<input type="text" placeholder="Назва товару" class="input-new-item">
+					<button class="btn-add" data-tooltip="Додати товар">Додати</button>
+				</div>
+
+				<div class="items-list">
+
+					<div class="item-row">
+						<div class="item-name">Помідори</div>
+						<div class="item-controls">
+							<span class="qty-label">2</span>
+						</div>
+						<div class="item-status">
+							<button class="btn-state" data-tooltip="Не куплено">Не куплено</button>
+						</div>
+					</div>
+
+					<div class="item-row">
+						<div class="item-name">Печиво</div>
+						<div class="item-controls">
+							<button class="btn-qty minus" data-tooltip="Зменшити кількість">-</button>
+							<span class="qty-label">2</span>
+							<button class="btn-qty plus" data-tooltip="Збільшити кількість">+</button>
+						</div>
+						<div class="item-status">
+							<button class="btn-state" data-tooltip="Куплено">Куплено</button>
+							<button class="btn-delete" data-tooltip="Видалити товар">×</button>
+						</div>
+					</div>
+
+					<div class="item-row">
+						<div class="item-name">
+							<input type="text" class="input-edit-item" value="Сир">
+						</div>
+						<div class="item-controls">
+							<button class="btn-qty minus disabled" disabled data-tooltip="Зменшити кількість">-</button>
+							<span class="qty-label">1</span>
+							<button class="btn-qty plus" data-tooltip="Збільшити кількість">+</button>
+						</div>
+						<div class="item-status">
+							<button class="btn-state" data-tooltip="Куплено">Куплено</button>
+							<button class="btn-delete" data-tooltip="Видалити товар">×</button>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="right-panel">
+
+				<div class="summary-section">
+					<h2>Залишилося</h2>
+					<div class="badge-container">
+						<span class="product-item">
+							<span class="name">Печиво</span>
+							<span class="amount">2</span>
+						</span>
+						<span class="product-item">
+							<span class="name">Сир</span>
+							<span class="amount">1</span>
+						</span>
+					</div>
+				</div>
+
+				<div class="summary-section">
+					<h2>Куплено</h2>
+					<div class="badge-container">
+						<span class="product-item bought-badge">
+							<span class="name">Помідори</span>
+							<span class="amount">2</span>
+						</span>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</main>
+
 </body>
+
 </html>
