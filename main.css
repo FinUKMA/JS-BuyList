@@ -1,17 +1,318 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #d9d9d9;
+    font-family: Arial, sans-serif;
+    padding: 40px;
+    margin: 0;
+}
+
+.cart-container {
+    display: flex;
+    gap: 20px;
+    max-width: 950px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+.left-panel {
+    flex: 2;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.add-item-form {
+    display: flex;
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.input-new-item {
+    flex-grow: 1;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+}
+
+.btn-add {
+    background-color: #4A89DC;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.item-row:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    flex: 1;
+    font-size: 16px;
+    color: #333;
+}
+
+.input-edit-item {
+    font-size: 14px;
+    padding: 6px 8px;
+    border: 1px solid #84B1E6;
+    border-radius: 3px;
+    outline: none;
+    width: 120px;
+}
+
+.item-controls {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-qty {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-qty.minus { background-color: #D9534F; }
+.btn-qty.plus { background-color: #5CB85C; }
+.btn-qty.minus.disabled { 
+    background-color: #EAA8A6;
+    cursor: default; 
+}
+
+.qty-label {
+    background-color: #E8E8E8;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #333;
+    min-width: 35px;
+    text-align: center;
+}
+
+.item-status {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-state {
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background: linear-gradient(to bottom, #fff, #eee);
+    font-size: 12px;
+    font-weight: bold;
+    color: #444;
+    cursor: pointer;
+}
+
+.btn-delete {
+    background-color: #D9534F;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #e2615c, #c9302c);
+}
+
+.right-panel {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+@media (max-width: 500px) {
+  .cart-container   { display: block; }
+  .right-panel      { margin-top: 20px; } /* мобільний — стек */
+}
+
+.summary-section {
+    background-color: white;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.summary-section h2 {
+    margin: 0 0 15px 0;
+    font-size: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 15px;
+    color: #333;
+}
+
+.badge-container {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
 .product-item {
-	background-color: gray;
-	display: inline-block;
-	height: 25px;
-	padding: 5px;
-	border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    background-color: #E8E8E8;
+    border-radius: 4px;
+    padding: 4px 4px 4px 8px;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
 }
 
 .amount {
-	background-color: yellow;
-	border-radius: 10px;
-	
-	display: inline-block;
-	height: 20px;
-	width: 20px;
-	text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #DE6D31;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-item.bought-badge .name {
+    text-decoration: line-through;
+    font-weight: normal;
+}
+
+button[data-tooltip] {
+    position: relative;
+}
+
+button[data-tooltip]::after {
+    content: attr(data-tooltip); 
+    
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    z-index: 10;
+    
+    background-color: #9d32d0;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+    white-space: nowrap;
+    
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) scale(0.6); 
+    transform-origin: bottom center; 
+    transition: all 0.3s ease-out; 
+}
+
+button[data-tooltip]:hover::after {
+    visibility: visible;
+    transform: translateX(-50%) scale(1);
+}
+
+.student-badge {
+    position: fixed;
+    bottom: 0;
+    left: 40px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    background-color: #A032CD; 
+    color: white;
+    padding: 15px 30px 15px 30px; 
+    border-radius: 10px 10px 0 0;
+    font-family: Arial, sans-serif;
+    
+    border: 2px solid transparent; 
+    border-bottom: none;
+    
+    transform: translateY(65px); 
+    transition: all 0.4s ease;
+}
+
+.student-badge:hover {
+    transform: translateY(0);
+    background-color: #3C14D0;
+}
+
+.badge-title {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.badge-author-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+}
+
+.badge-madeby {
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.badge-author {
+    font-size: 16px;
+}
+
+@media print {
+    .student-badge {
+        position: absolute;
+        background-color: white !important;
+        transform: translateY(0);
+        padding: 10px 15px;
+        border: 2px solid #555 !important; 
+        border-radius: 6px;
+        
+        align-items: flex-start; 
+    }
+
+    .badge-title {
+        display: none !important; 
+    }
+
+    .badge-madeby, 
+    .badge-author {
+        color: black;
+    }
 }
