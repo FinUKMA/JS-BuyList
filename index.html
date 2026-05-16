@@ -8,9 +8,62 @@
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+	<div class="block">
+		<div class="add-product-item">
+			<input type="text" class="text_input" data-tooltip="Input item you want to add">
+			<button value="Save" class="button-add" data-tooltip="Button to add an item">Add</button>
+		</div>
+
+		<span class="product-item">
+			Apple
+			<div class="amount-block">
+				<button value="subtract" class="minus" data-tooltip="Subtract from number of the items you have planned">−</button>
+				<span class="amount">4</span>
+				<button value="add" class="plus" data-tooltip="Add to number of the items you have planned">+</button>
+			</div>
+			<button value="Done" class="button-bought" data-tooltip="The item is already bought">Bought</button>
+			<button value="Delete" class="button-del" data-tooltip="Delete item from the list">×</button>
+		</span>
+
+		<span class="product-item">
+			Orange
+			<div class="amount-block">
+				<button value="subtract" class="minus" data-tooltip="Subtract from number of the items you have planned">−</button>
+				<span class="amount">4</span>
+				<button value="add" class="plus" data-tooltip="Add to number of the items you have planned">+</button>
+			</div>
+			<button value="Done" class="button-bought" data-tooltip="The item is already bought">Bought</button>
+			<button value="Delete" class="button-del" data-tooltip="Delete item from the list">×</button>
+		</span>
+
+		<span class="product-item">
+			Cheese
+			<div class="amount-block">
+				<button value="subtract" class="minus" data-tooltip="Subtract from number of the items you have planned">−</button>
+				<span class="amount">1</span>
+				<button value="add" class="plus" data-tooltip="Add to number of the items you have planned">+</button>
+			</div>
+			<button value="Done" class="button-bought" data-tooltip="The item is already bought">Bought</button>
+			<button value="Delete" class="button-del" data-tooltip="Delete item from the list">×</button>
+		</span>
+
+
+		<span class="product-item">
+			Coockie
+			<div class="amount-block">
+				<button value="subtract" class="minus" data-tooltip="Subtract from number of the items you have planned">−</button>
+				<span class="amount">2</span>
+				<button value="add" class="plus" data-tooltip="Add to number of the items you have planned">+</button>
+			</div>
+			<button value="Done" class="button-bought" data-tooltip="The item is already bought">Bought</button>
+			<button value="Delete" class="button-del" data-tooltip="Delete item from the list">×</button>
+		</span>
+	</div>
+
+	<button class="badge" data-tooltip="badge">
+		<b>Buy List</b>
+		<span class="badge-by">Created by:</span>
+		<span class="badge-name">Jane K.</span>
+	</button>
 </body>
 </html>
