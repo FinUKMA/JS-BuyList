@@ -9,6 +9,8 @@ body {
 	padding: 20px;
 }
 
+
+
 .main-wrapper {
 	display: flex;
 	flex-direction: column;
@@ -17,14 +19,24 @@ body {
 	margin: 0 auto;
 }
 
-@media (min-width: 500px) {
-	.main-wrapper {
-		flex-direction: row;
-		align-items: flex-start;
-	}
-	.left-side {flex: 2;}
-	.right-side {flex: 1;}
+.left-side {
+	background-color: white;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	overflow: hidden;
 }
+
+.right-side {
+	background-color: white;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	overflow: hidden;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+
 
 fieldset {
 	background-color: transparent;
@@ -34,6 +46,28 @@ fieldset {
 	width: 100%;
 }
 
+.spacing {
+	display: flex;
+	gap: 12px;
+	width: 100%;
+}
+
+.spacing input {
+	flex-grow: 1;
+	padding: 10px 15px;
+	border: 1px solid #ccc;
+	font-size: 16px;
+	outline: none;
+	transition: border-color 0.2s, box-shadow 0.2s1;
+}
+
+.spacing input:focus {
+	border-color: aqua;
+	box-shadow: 0 0 4px blueviolet;
+}
+
+
+
 .product-item {
 	background-color: transparent;
 	display: grid;
@@ -42,14 +76,10 @@ fieldset {
 	gap: 20px;
 	padding: 12px 15px;
 	width: 100%;
-}
-
-.product-item {
 	border-top: 1px solid #ccc;
 }
 
 .product-title {
-	flex: 1;
     font-size: 18px;
     font-weight: bold;
 }
@@ -60,11 +90,9 @@ fieldset {
 	font-size: 18px;
 	font-weight: bold;
 	color: black;
-
 	border: 1px solid #ccc;
 	outline: none;
 	background-color: #fff;
-
 	transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -88,15 +116,6 @@ fieldset {
 	flex-shrink: 0;
 }
 
-.action-buttons {
-    display: flex;
-    gap: 10px;
-
-	flex: 1;
-	justify-content: flex-end;
-	flex-shrink: 0;
-}
-
 .amount {
 	background-color: #eee;
 	border-radius: 5px;
@@ -105,6 +124,15 @@ fieldset {
 	min-width: 30px;
 	text-align: center;
 }
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+	justify-content: flex-end;
+	flex-shrink: 0;
+}
+
+
 
 button {
 	border: none;
@@ -145,29 +173,85 @@ button.delete {
 	font-weight: bold;
 }
 
-.spacing {
+
+
+.right-side > div {
+	padding: 15px 20px;
+}
+
+.right-side > div:not(:last-child) {
+	border-bottom: 1px solid #ccc;
+}
+
+.stats-header {
+	font-size: 22px;
+	font-weight: bold;
+	color: black;
+}
+
+.badge-container {
 	display: flex;
-	gap: 12px;
-	width: 100%;
+	flex-wrap: wrap;
+	gap: 10px;
 }
 
-.spacing input {
-	flex-grow: 1;
-	padding: 10px 15px;
-	border: 1px solid #ccc;
-	font-size: 16px;
-	outline: none;
-	transition: border-color 0.2s;
+.product-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background-color: #d3d3d3;
+	padding: 6px 12px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: bold;
+	color: black;
 }
 
-.spacing input:focus {
-	border-color: aqua;
-	box-shadow: 0 0 4px blueviolet;
+.badge-number {
+	background-color: chocolate;
+	color: white;
+	font-size: 12px;
+	font-weight: bold;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
-.left-side {
-	background-color: white;
-	border: 1px solid #ccc;
-	border-radius: 8px;
-	overflow: hidden;
+.bought-badge span:first-child {
+	text-decoration: line-through;
+	color: chocolate;
+}
+
+@media (min-width: 500px) {
+	.main-wrapper {
+		flex-direction: row;
+		align-items: flex-start;
+	}
+
+	.left-side {flex: 2;}
+
+	.right-side {flex: 1;}
+
+	.product-item {
+		grid-template-columns: 1fr auto auto;
+		gap: 15px;
+	}
+
+	.quantity-control {
+		width: auto;
+	}
+}
+
+@media (min-width: 800px) {
+	.product-item {
+		grid-template-columns: 1fr 120px 1fr;
+		gap: 20px;
+	}
+
+	.quantity-control {
+		width: 120px;
+	}
 }
