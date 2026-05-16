@@ -15,21 +15,41 @@
         <button type="submit">Додати</button>
     </form>
     <ul class="items-list">
-        <li class="item-row">
+    <li class="item-row is-bought">
         <span class="item-name">Помідори</span>
-        
+        <div class="item-controls">
+            <span class="item-quantity">2</span>
+        </div>
+        <div class="item-actions">
+            <button class="btn-bought" type="button" data-tooltip="Відмітити як не куплене">Не куплено</button>
+        </div>
+    </li>
+    <li class="item-row">
+        <span class="item-name">Печиво</span>
         <div class="item-controls">
             <button class="btn-minus" type="button" aria-label="Зменшити" data-tooltip="Зменшити">-</button>
-            <span class="item-quantity">1</span>
+            <span class="item-quantity">2</span>
             <button class="btn-plus" type="button" aria-label="Збільшити" data-tooltip="Збільшити">+</button>
         </div>
-        
         <div class="item-actions">
             <button class="btn-bought" type="button" data-tooltip="Відмітити як куплене">Куплено</button>
             <button class="btn-delete" type="button" aria-label="Видалити" data-tooltip="Видалити">✖</button>
         </div>
     </li>
-    </ul>
+    <li class="item-row is-editing">
+        <input type="text" class="item-edit-input" value="Сир" aria-label="Редагувати назву товару">
+        <div class="item-controls">
+            <button class="btn-minus" type="button" disabled aria-label="Зменшити" data-tooltip="Зменшити">-</button>
+            <span class="item-quantity">1</span>
+            <button class="btn-plus" type="button" aria-label="Збільшити" data-tooltip="Збільшити">+</button>
+        </div>
+        <div class="item-actions">
+            <button class="btn-bought" type="button" data-tooltip="Відмітити як куплене">Куплено</button>
+            <button class="btn-delete" type="button" aria-label="Видалити" data-tooltip="Видалити">✖</button>
+        </div>
+    </li>
+
+</ul>
 
 </section>
 
