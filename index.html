@@ -1,16 +1,83 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy List</title>
+  <link rel="stylesheet" type="text/css" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+
+  <!-- BADGE -->
+  <div class="badge">
+    <span class="badge-title">Buy List</span>
+    <span class="badge-author">Created by:<br><strong>Max Grygorenko</strong></span>
+  </div>
+
+  <!-- APP -->
+  <div class="app">
+
+    <!-- LEFT COLUMN -->
+    <main class="left-col">
+      <div class="add-row">
+        <input type="text" placeholder="Назва товару" aria-label="Назва товару">
+        <button data-tooltip="Додати товар">Додати</button>
+      </div>
+
+      <ul class="item-list">
+        <li class="item">
+          <span class="item-name">Помідори</span>
+          <div class="qty-block">
+            <button class="btn-circle btn-minus" data-tooltip="Зменшити кількість">−</button>
+            <span class="qty">2</span>
+            <button class="btn-circle btn-plus" data-tooltip="Збільшити кількість">+</button>
+          </div>
+          <button class="btn-buy" data-tooltip="Позначити як куплено">Не куплено</button>
+          <button class="btn-delete" data-tooltip="Видалити">✕</button>
+        </li>
+
+        <li class="item">
+          <span class="item-name bought">Печиво</span>
+          <div class="qty-block">
+            <button class="btn-circle btn-minus" data-tooltip="Зменшити кількість">−</button>
+            <span class="qty">2</span>
+            <button class="btn-circle btn-plus" data-tooltip="Збільшити кількість">+</button>
+          </div>
+          <button class="btn-buy is-bought" data-tooltip="Позначити як не куплено">Куплено</button>
+          <button class="btn-delete" data-tooltip="Видалити">✕</button>
+        </li>
+
+        <li class="item">
+          <span class="item-name bought">Сир</span>
+          <div class="qty-block">
+            <button class="btn-circle btn-minus" data-tooltip="Зменшити кількість">−</button>
+            <span class="qty">1</span>
+            <button class="btn-circle btn-plus" data-tooltip="Збільшити кількість">+</button>
+          </div>
+          <button class="btn-buy is-bought" data-tooltip="Позначити як не куплено">Куплено</button>
+          <button class="btn-delete" data-tooltip="Видалити">✕</button>
+        </li>
+      </ul>
+    </main>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="right-col">
+      <section class="summary-block">
+        <h2>Залишилося</h2>
+        <div class="tag-list">
+          <span class="tag">Печиво <span class="tag-count">2</span></span>
+          <span class="tag">Сир <span class="tag-count">1</span></span>
+        </div>
+      </section>
+      <section class="summary-block">
+        <h2>Куплено</h2>
+        <div class="tag-list">
+          <span class="tag">Помідори <span class="tag-count">2</span></span>
+        </div>
+      </section>
+    </aside>
+
+  </div>
+
 </body>
 </html>
