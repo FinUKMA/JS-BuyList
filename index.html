@@ -15,9 +15,20 @@
         <button type="submit">Додати</button>
     </form>
     <ul class="items-list">
-        <li>Помідори</li>
-        <li>Печиво</li>
-        <li>Сир</li>
+        <li class="item-row">
+        <span class="item-name">Помідори</span>
+        
+        <div class="item-controls">
+            <button class="btn-minus" type="button" aria-label="Зменшити" data-tooltip="Зменшити">-</button>
+            <span class="item-quantity">1</span>
+            <button class="btn-plus" type="button" aria-label="Збільшити" data-tooltip="Збільшити">+</button>
+        </div>
+        
+        <div class="item-actions">
+            <button class="btn-bought" type="button" data-tooltip="Відмітити як куплене">Куплено</button>
+            <button class="btn-delete" type="button" aria-label="Видалити" data-tooltip="Видалити">✖</button>
+        </div>
+    </li>
     </ul>
 
 </section>
