@@ -1,17 +1,258 @@
-.product-item {
+
+body{
 	background-color: gray;
-	display: inline-block;
-	height: 25px;
-	padding: 5px;
-	border-radius: 5px;
+}
+main {
+	
+	display: flex;
+	flex-direction: row;
+	gap: 20px;
+	margin: 0 auto;
+	padding: 40px;
+}
+@media (max-width: 650px) {
+    main {
+        flex-direction: column; 
+    }
+}
+button[data-tooltip]{
+	position: relative;
+}
+button[data-tooltip]::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	bottom: 100%;               
+	left: 50%;
+	opacity: 0;
+	transform: translateX(-50%) translateY(10px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+ 	background-color: #af00da;
+	color: white; 
+	padding: 6px 12px;
+	border-radius: 8px;
+	pointer-events: none;
+	/*щоб не мигала підказка*/
+}
+button{
+	font-size: large;
+	--bg: #f2f2f2;
+	background: var(--bg);
+	border-radius: 8px;
+	border: none;
+	box-shadow: inset 0 -5px 0 color-mix(in oklch, var(--bg), black 15%);
+	transform-origin: bottom center;
+}
+button[data-tooltip]:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-8px) scale(1); 
 }
 
-.amount {
-	background-color: yellow;
-	border-radius: 10px;
-	
-	display: inline-block;
-	height: 20px;
-	width: 20px;
-	text-align: center;
+li.item_list_part {
+	display: grid;
+	grid-template-columns: 5fr 5fr 3fr;
+	border-top: 1px solid #e0e0e0;
+	padding-top: 15px;
+	padding-bottom: 15px;
+	align-items: center;
+}
+section.buy_block{
+	border-radius: 8px;
+	padding: 20px;
+	background-color: white;
+	flex-grow: 2;
+	}
+section.stats_block{
+	border-radius: 8px;
+	padding: 20px;
+	background-color: white;
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+form.find_item{
+	display: flex;
+	border-color: #999999;
+	border-radius: 8px;
+	}
+input.name_input{
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-left: 15px;
+	flex-grow: 5;
+	font-size: large;
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
+}
+button.add_button{
+	border-top-left-radius: 0px;
+	border-bottom-left-radius: 0px;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	flex-grow: 1;
+	--bg: #1e85d0;
+	color: black;
+	/*
+	тут чорний колір свідомо, бо білий погано читається (на мою думку, і lighthouse свариться також)
+	*/
+	font-weight: bold;
+
+}
+button.minus_button{
+	color: #fbe9e9;
+	--bg: #db2828;
+}
+button.plus_button{
+	color: #fbe9e9;
+	--bg: #22ba46;
+}
+button.minus_button, button.plus_button{
+	justify-content: center;
+	align-items: center;
+	padding: 0px;
+	display: inline-flex;
+	border-radius: 50%;
+	font-size: 1.5rem;
+	width: 2.5rem;
+	border: none;
+	aspect-ratio: 1;
+	cursor: pointer;
+}
+span.text_in_box{
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #e8e8e8;
+	color: #5d5d5d;
+	border-radius: 8px;
+	width: 2.5rem;
+	aspect-ratio: 1;
+}
+
+div.count_control{
+	gap: 0.5rem;
+	display: flex;
+	align-items: center;
+}
+button.cross_button{
+	color: #fbe9e9;
+	display: inline-flex; 
+	align-items: center; 
+	justify-content: center;
+	--bg: #db2828;
+	border-radius: 8px;
+	width: 2.5rem;
+	height: 2.5rem;
+}
+div.buy_control{
+	display: flex;
+	justify-content:center;
+	gap: 5px;
+	width: 100%;
+	flex-grow: 2;
+}
+button.buy_button{
+	flex-grow: 5;
+}
+ul.remain_list{
+	display: flex;
+	list-style: none;
+	gap: 15px;
+	border-bottom: 0.5px solid #dededf;
+	padding-bottom: 15px;
+	border-top: 0.5px solid #dededf;
+	padding-top: 15px;
+}
+div.remain_item_div{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #e8e8e8;
+	color: #5d5d5d;
+	border-radius: 8px;
+	padding: 10px;
+	padding-left: 15px;
+	gap: 5px;
+	font-weight: bold;
+}
+
+span.remain_count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2711d;
+  color: white;
+  border-radius: 50%;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.85rem;
+}
+span.item_name{
+	font-size: 1.5rem;
+}
+header.bought_header, header.remain_header{
+	font-weight: bold;
+	font-size: 2rem;
+}
+header.bought_header{
+	border-bottom: 0.5px solid #dededf;
+	padding-bottom: 25px;
+}
+div.my_name_bage{
+	text-align: left;
+	position: absolute;
+	bottom: 0;
+	height: 2rem;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	transition: height 0.3s ease;
+	background-color: #af00da;
+	border-top-right-radius: 8px;
+	border-top-left-radius: 8px;
+	padding-left: 1rem;
+	padding-right: 1rem;
+	color: white;
+	border: 2px solid #ba3bda;
+
+}
+div.my_name_bage:hover{
+	height: 7rem;
+	background-color: #4d00da;
+}
+span.list{
+	font-weight: bold;
+	font-size: 1.8rem;
+	padding-bottom: 1rem;
+}
+span.created_by{
+	font-size: 1.3rem;
+}
+span.name{
+	font-size: 1.5rem;
+}
+div.help_div{
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+@media print{
+	div.my_name_bage{
+		background-color: white;
+		height: auto;
+		overflow: auto;
+	}
+
+	span.list{
+		display: none;
+	}
+	div.help_div{
+		color:black
+	}
+	body{
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+	}
+
 }
