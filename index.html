@@ -1,16 +1,84 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <link rel="stylesheet" href="style.css" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My page</title>
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <main>
+        <article id="first_block">
+        <form class="form" action="/search" method="GET">
+            <input type="text" name="q" placeholder="Назва товару" required>
+            <button type="submit">Додати</button>
+        </form>
+        
+            <section class="product_line">
+                <span id="tomato" class="name">Помідори</span>
+                <div class="center_column">
+                    <span class="amount">2</span>
+                </div> 
+                <div class="right_colunm">
+                    <span class="status"> Не куплено</span>
+                </div>
+            </section>
+            
+            <section class="product_line">
+                <span class="name">Печиво</span>
+                <div class="center_column">
+                    <button class="button_minus tooltip" data-tooltips="Видалити товар" type="button">-</button>
+                    <span class="amount">2</span>
+                    <button class="button_plus tooltip" data-tooltips="Додати товар" type="button">+</button>
+                </div>
+                <div class="right_colunm">
+                    <span class="status">Куплено</span>
+                    <button class="cross_button tooltip" data-tooltips="Видалити з кошику">x</button>
+                </div>
+            </section>
+            
+            <section class="product_line">
+                <span class="name">Сир</span>
+                <div class="center_column">
+                    <button class="button_minus disabled" data-tooltips="Видалити товар" type="button">-</button>
+                    <span class="amount">1</span>
+                    <button  class="button_plus tooltip" data-tooltips="Додати товар" type="button">+</button>
+                </div>
+                <div class="right_colunm">
+                    <span class="status" >Куплено</span>
+                    <button class="cross_button tooltip" data-tooltips="Видалити з кошику"">x</button>
+                </div>
+            </section>
+        </article>
+        <article id="second_block">
+            <section>
+                <h3 class="header_3">Залишилося</h3>
+                <div class="container">
+                    <span class="product_item">
+                        <span class="item_name">Печиво</span>
+                        <span class="left_amount">2</span>
+                    </span>
+                    <span class="product_item">
+                        <span class="item_name">Сир</span>
+                        <span class="left_amount">1</span>
+                    </span>
+                </div>
+            </section>
+            <section>
+                <h3 class="header_3">Куплено</h3>
+                <div class="container">
+                   <span id="last_row" class="product_item bought">
+                        <span class="item_name">Помідори</span>
+                        <span class="left_amount">2</span>
+                    </span>
+               </div>
+            </section>
+        </article>
+    </main>
+    <div id="sign">
+        <span class="label_text">Buy list</span>
+        <span class="author">Created by:<br>Tretiak Oleh</span>
+    </div>
 </body>
 </html>
+
