@@ -211,6 +211,40 @@ body {
     cursor: not-allowed;       
 }
 
+.badge {
+    position: fixed;
+    bottom: 0;
+    left: 20px;
+    background-color: #8b00ff;
+    color: white;
+    border-radius: 15px 15px 0 0;
+    padding: 15px 25px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transform: translateY(65px); 
+    transition: transform 0.4s ease, background-color 0.4s ease; 
+    cursor: default;
+    z-index: 1000;
+}
+
+.badge-title {
+    display: block;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 25px; 
+}
+
+.badge-author {
+    display: block;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.badge:hover {
+    transform: translateY(0);
+    background-color: #4b0082;
+}
+
 @media print {
     .badge {
         background-color: white !important;
@@ -261,6 +295,7 @@ button[data-tooltip]::after {
     transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
     z-index: 999;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
 }
 
 button[data-tooltip]:hover::after {
