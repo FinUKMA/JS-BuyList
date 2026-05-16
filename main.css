@@ -27,38 +27,74 @@ body {
 }
 
 fieldset {
-	background-color: white;
-	border: 1px solid #ccc;
+	background-color: transparent;
+	border: none;
+	padding: 15px;
+	margin: 0;
 	width: 100%;
-	margin-bottom: 10px;
 }
 
 .product-item {
-	background-color: white;
-	display: flex;
+	background-color: transparent;
+	display: grid;
+	grid-template-columns: 1fr 120px 1fr;
 	align-items: center;
-	margin-top: 10px;
-	padding: 15px;
-	border-radius: 5px;
+	gap: 20px;
+	padding: 12px 15px;
 	width: 100%;
 }
 
+.product-item {
+	border-top: 1px solid #ccc;
+}
+
 .product-title {
-	flex-grow: 1;
+	flex: 1;
     font-size: 18px;
     font-weight: bold;
+}
+
+.product-title-input {
+	width: 100%;
+	padding: 6px 12px;
+	font-size: 18px;
+	font-weight: bold;
+	color: black;
+
+	border: 1px solid #ccc;
+	outline: none;
+	background-color: #fff;
+
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.product-title-input:focus {
+	border-color: aqua;
+	box-shadow: 0 0 4px blueviolet;
+}
+
+.crossed-out {
+	text-decoration: line-through;
+	color: #888;
+	font-weight: normal;
 }
 
 .quantity-control {
 	display: flex;
 	align-items: center;
+	justify-content: center;
 	gap: 10px;
-	margin-right: 20px;
+	width: 120px;
+	flex-shrink: 0;
 }
 
 .action-buttons {
     display: flex;
     gap: 10px;
+
+	flex: 1;
+	justify-content: flex-end;
+	flex-shrink: 0;
 }
 
 .amount {
@@ -66,6 +102,8 @@ fieldset {
 	border-radius: 5px;
 	padding: 5px 10px;
 	font-weight: bold;
+	min-width: 30px;
+	text-align: center;
 }
 
 button {
@@ -105,4 +143,31 @@ button.delete {
 	background-color: crimson;
 	color: black;
 	font-weight: bold;
+}
+
+.spacing {
+	display: flex;
+	gap: 12px;
+	width: 100%;
+}
+
+.spacing input {
+	flex-grow: 1;
+	padding: 10px 15px;
+	border: 1px solid #ccc;
+	font-size: 16px;
+	outline: none;
+	transition: border-color 0.2s;
+}
+
+.spacing input:focus {
+	border-color: aqua;
+	box-shadow: 0 0 4px blueviolet;
+}
+
+.left-side {
+	background-color: white;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	overflow: hidden;
 }
