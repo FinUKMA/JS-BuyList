@@ -210,3 +210,61 @@ body {
     color: #fa9696;            
     cursor: not-allowed;       
 }
+
+@media print {
+    .badge {
+        background-color: white !important;
+        color: #8b00ff !important;
+        border: 2px solid #8b00ff !important;
+        position: absolute !important;
+        bottom: 20px !important;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    .badge-title {
+        display: none !important;
+    }
+    .badge-author {
+        color: #8b00ff !important;
+        font-weight: bold !important;
+    }
+}
+
+@media (max-width: 650px) {
+    .left-column, .sidebar {
+        width: 100% !important;
+        float: none !important;
+        margin-left: 0 !important;
+        margin-bottom: 20px;
+    }
+}
+
+button[data-tooltip] {
+    position: relative; 
+}
+
+button[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 35px; 
+    left: 50%;
+    background-color: #8b00ff; 
+    color: white;
+    padding: 6px 10px;
+    border-radius: 20px; 
+    font-size: 12px;
+    font-weight: normal;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(10px) scale(0.7);
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 999;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+button[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
