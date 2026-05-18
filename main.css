@@ -15,3 +15,281 @@
 	width: 20px;
 	text-align: center;
 }
+
+.product-item {
+	background-color: gray;
+	display: inline-block;
+	height: 25px;
+	padding: 5px;
+	border-radius: 5px;
+}
+
+.amount {
+	background-color: yellow;
+	border-radius: 10px;
+	
+	display: inline-block;
+	height: 20px;
+	width: 20px;
+	text-align: center;
+}
+.badge {
+	background-color: purple;
+	position: fixed; bottom: 0; left: 0;
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+	font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+	padding: 20px;
+	color: white;
+	transition: background-color 0.8s;
+}
+
+.badge::after{
+	content: "Created by: \A Andriy \A Shegynskyi";
+	white-space: pre;
+	display: block;
+	font-size: small;
+	font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+	margin-top: 0;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.8s, margin-top 0.8s; 
+}
+
+.badge:hover{
+	background-color: blue;
+}
+
+.badge:hover::after{
+	max-height: 100px;
+	margin-top: 5px;
+	
+}
+
+@media print {
+    .badge {
+        background-color: white;
+        border: 2px solid purple;
+        font-size: 0;
+    }
+
+    .badge::after {
+        max-height: 120px;
+        font-size: 16px;
+        color: black;
+    }
+}
+* { 
+  box-sizing: border-box; 
+  font-family: sans-serif; 
+}
+
+body { 
+  background-color: #d1d1d1; 
+  padding: 20px; 
+}
+
+.app-container {
+  display: flex;
+  gap: 20px;
+  max-width: 900px;
+  align-items: flex-start;
+}
+
+.left-panel, .right-panel {
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.left-panel { flex: 2; }
+.right-panel { flex: 1; }
+
+.add-row {
+  display: flex;
+  padding: 15px;
+  border-bottom: 2px solid #eee;
+}
+
+.add-input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px 0 0 5px;
+  outline: none;
+}
+
+.add-btn {
+  background-color: #2789d6;
+  color: white;
+  border: none;
+  font-weight: bold;
+  padding: 0 20px;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.item-row:last-child { 
+  border-bottom: none; 
+}
+
+.col-name { 
+  flex: 1; 
+  font-size: 16px; 
+}
+
+.col-controls { 
+  width: 130px; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  gap: 8px; 
+}
+
+.col-actions { 
+  width: 140px; 
+  display: flex; 
+  justify-content: flex-end; 
+  gap: 8px; 
+}
+
+.crossed { 
+  text-decoration: line-through; 
+  color: #555; 
+}
+
+.edit-input {
+  width: 90%;
+  padding: 8px;
+  border: 1px solid #2789d6;
+  border-radius: 4px;
+}
+
+.count-box {
+  background: #eaeaea;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.round-btn {
+  width: 32px; 
+  height: 32px;
+  border-radius: 50%;
+  border: none; 
+  color: white; 
+  font-weight: bold; 
+  font-size: 16px; 
+  cursor: pointer;
+}
+
+.square-btn {
+  width: 32px; 
+  height: 32px;
+  border-radius: 5px;
+  border: none; 
+  color: white; 
+  font-weight: bold; 
+  cursor: pointer;
+}
+
+.btn-red { background-color: #df3636; }
+.btn-green { background-color: #27c151; }
+.faded { opacity: 0.4; }
+
+.status-btn {
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.stats-block { padding: 20px; }
+
+.stats-block h2 { 
+  margin-top: 0; 
+  font-size: 20px; 
+}
+
+.divider { 
+  border: 0; 
+  border-top: 1px solid #eee; 
+  margin: 0; 
+}
+
+.badge-list { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 10px; 
+}
+
+.gray-badge {
+  background: #eaeaea;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 14px;
+  display: flex; 
+  align-items: center; 
+  gap: 8px;
+}
+
+.orange-circle {
+  background: #ed7a15;
+  color: white;
+  width: 22px; 
+  height: 22px;
+  border-radius: 50%;
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  font-weight: bold; 
+  font-size: 12px;
+}
+
+.with-tooltip {
+  position: relative;
+}
+
+.with-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%; 
+  left: 50%;
+  background-color: #aa00ff;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  margin-bottom: 8px;
+  transform-origin: bottom center;
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  pointer-events: none; 
+  z-index: 10;
+}
+
+.with-tooltip:hover::after {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .app-container { 
+    flex-direction: column; 
+  }
+  .item-row { 
+    flex-wrap: wrap; 
+    gap: 11px; 
+  }
+}
