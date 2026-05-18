@@ -1,16 +1,99 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
+<html lang="en">
+    <head>
+        <title>Buy List</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="main.css">
+    </head>
+    <body>
+        <header>
+            <h1>Buy List</h1>
+        </header>
+        <div class="layout">
 
+            <main class="card">
+            <!--Ліва колонка, кошик-->
 
-    <link rel="stylesheet" type="text/css" href="main.css" />
-</head>
-<body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
-</body>
+                <form class="add-row">
+                <!--Рядок з пошуком та додаванням-->
+                    <input class="input-find" type="text" placeholder="Product name">
+                    <button type="submit" class="btn-add" data-tooltip="Add the product">Add</button>
+                </form>
+
+                <ul class="product-list">
+                    <li class="product-row">
+                        <div class="product-name crossed">Tomatoes</div>
+                        <div class="quantity">
+                            <button type="button" class="btn-minus" style="visibility: hidden" data-tooltip="Decrease the number">-</button>
+                            <div class="quantity-num">2</div>
+                            <button type="button" class="btn-plus" style="visibility: hidden" data-tooltip="Increase the number">+</button>
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn-status" data-tooltip="Change the status">Not bought</button>
+                        </div>
+                    </li>
+
+                    <li class="product-row">
+                        <div class="product-name">Cookies</div>
+                        <div class="quantity">
+                            <button type="button" class="btn-minus" data-tooltip="Decrease the number">-</button>
+                            <div class="quantity-num">2</div>
+                            <button type="button" class="btn-plus" data-tooltip="Increase the number">+</button>
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn-status" data-tooltip="Change the status">Bought</button>
+                            <button type="button" class="btn-del" data-tooltip="Delete the product">⨯</button>
+                        </div>
+                    </li>
+
+                    <li class="product-row">
+                        <input type="text" class="input-find-product" value="Cheese">
+                        <div class="quantity">
+                            <button type="button" class="btn-minus" disabled data-tooltip="Decrease the number">-</button>
+                            <div class="quantity-num">1</div>
+                            <button type="button" class="btn-plus" data-tooltip="Increase the number">+</button>
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn-status" data-tooltip="Change the status">Bought</button>
+                            <button type="button" class="btn-del" data-tooltip="Delete the product">⨯</button>
+                        </div>
+                    </li>
+                </ul>
+            </main>
+
+            <aside class="sidebar">
+            <!--Права колонка, список-->
+                <section class="sidebar-section">
+                    <h2 class="sidebar-title">Left to buy:</h2>
+                        <div class="product-tags">
+                            <div class="product-tag">Cookies
+                                <span class="num-tag">2</span>
+                            </div>
+                            <div class="product-tag">Cheese
+                                <span class="num-tag">1</span>
+                            </div>
+                        </div>
+                </section>
+
+                <section class="sidebar-section">
+                    <h2 class="sidebar-title">Bought:</h2>
+                        <div class="product-tags">
+                            <div class="product-tag crossed">Tomatoes
+                                <span class="num-tag  crossed">2</span>
+                            </div>
+                        </div>
+                </section>
+            </aside>
+
+        </div>
+
+        <div class="badge">
+            <div class="badge-content">
+                <div class="badge-title">Buy List</div>
+                <div class="badge-creator">Created by:<br>Julia Sakharova</div>
+            </div>
+        </div>
+    </body>
+
 </html>
