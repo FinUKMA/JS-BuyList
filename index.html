@@ -8,9 +8,75 @@
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
+    <div class="app-container">
+  
+        <div class="left-panel">
+    
+            <div class="add-row">
+                <input type="text" class="add-input" placeholder="Назва товару">
+                <button class="add-btn with-tooltip" data-tooltip="Додати новий товар">Додати</button>
+            </div>
+
+            <div class="item-row">
+                <div class="col-name"><span class="crossed">Помідори</span></div>
+                <div class="col-controls">
+                    <span class="count-box">2</span>
+                </div>
+                <div class="col-actions">
+                    <button class="status-btn with-tooltip" data-tooltip="Відмітити як куплено">Не куплено</button>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <div class="col-name"><span>Печиво</span></div>
+                <div class="col-controls">
+                    <button class="round-btn btn-red with-tooltip" data-tooltip="Зменшити кількість">-</button>
+                    <span class="count-box">2</span>
+                    <button class="round-btn btn-green with-tooltip" data-tooltip="Зібльшити кількість">+</button>
+                </div>
+                <div class="col-actions">
+                    <button class="status-btn with-tooltip" data-tooltip="Скасувати покупку">Куплено</button>
+                    <button class="square-btn btn-red with-tooltip" data-tooltip="Видалити зі списку">✖</button>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <div class="col-name">
+                    <input type="text" class="edit-input" value="Сир">
+                </div>
+                <div class="col-controls">
+                    <button class="round-btn btn-red faded with-tooltip" data-tooltip="Зменшити кількість">-</button> <span class="count-box">1</span>
+                    <button class="round-btn btn-green with-tooltip" data-tooltip="Зібльшити кількість">+</button>
+                </div>
+                <div class="col-actions">
+                    <button class="status-btn with-tooltip" data-tooltip="Скасувати покупку">Куплено</button>
+                    <button class="square-btn btn-red with-tooltip" data-tooltip="Видалити зі списку">✖</button>
+                </div>
+            </div>
+
+        </div> 
+        <div class="right-panel">
+            <div class="stats-block">
+                <h2>Залишилося</h2>
+                <div class="badge-list">
+                    <span class="gray-badge">Печиво <span class="orange-circle">2</span></span>
+                    <span class="gray-badge">Сир <span class="orange-circle">1</span></span>
+                </div>
+            </div>
+    
+            <hr class="divider"> <div class="stats-block">
+                <h2>Куплено</h2>
+                <div class="badge-list">
+                    <span class="gray-badge"><span class="crossed">Помідори</span> <span class="orange-circle">2</span></span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+	<span class="badge">
+		Buy List
 	</span>
+</body>
+</html>
 </body>
 </html>
