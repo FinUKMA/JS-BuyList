@@ -84,7 +84,9 @@ productList.addEventListener('click', function(event) {
 
     if (!productRow) return;
 
-    const productName = productRow.querySelector('.product-title').textContent;
+    const titleElement = productRow.querySelector('.product-title');
+
+    let productName = titleElement ? titleElement.textContent : '';
 
     if (target.classList.contains('delete')) {
         productRow.remove();
@@ -101,5 +103,36 @@ productList.addEventListener('click', function(event) {
         const updateHTML = renderProductRow(productName, currentAmount, newStatus);
 
         productRow.outerHTML = updateHTML;
+        return;
     }
+
+    if (target.classList.contains('product-title') && !target.classList.contains('crossed-out')) {
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'product-title-input';
+        input.value = productName;
+
+        target.replaceWith(input);
+        input.focus();
+
+        input.addEventListener('blur', function() {
+
+            // Якщо поле порожнє, повертаємо стару назву
+            const newName = input.value.trim() || productName;
+
+            const span = document.createElement('span');
+            span.className = 'product-title';
+            span.textContent = newName;
+
+            input.replaceWith(span);
+        });
+
+        input.addEventListener('keypress', function(e){
+            if (e.key == 'Enter') {
+                input.blur();
+            }
+        });
+    }
+
 });
