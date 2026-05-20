@@ -1,14 +1,18 @@
-const initialProducts = [
+const defaultProducts = [
     { name: "Помідори", amount: 2, isBought: false },
     { name: "Печиво", amount: 3, isBought: true },
     { name: "Сир", amount: 1, isBought: false } 
 ];
+
+const initialProducts = JSON.parse(localStorage.getItem('buy-list-data')) || defaultProducts;
 
 const inputField = document.getElementById('product'); // Поле вводу
 const addButton = document.querySelector('.spacing button'); // Кнопка "Додати"
 const productList = document.querySelector('.left-side');
 
 
+
+// Шаблон товару
 function renderProductRow(name, amount, isBought) {
     const titleClass = isBought ? "product-title crossed-out" : "product-title";
 
@@ -41,6 +45,9 @@ function renderProductRow(name, amount, isBought) {
     `;
 }
 
+
+
+// Додавання товару 
 function createNewProduct() {
     const text = inputField.value.trim();
 
@@ -59,6 +66,8 @@ function createNewProduct() {
     updateStatistics();
 }
 
+
+// Статистика та для збереження в LocalStore
 function updateStatistics() {
     const remainingContainer = document.getElementById('remaining-badges');
     const boughtContainer = document.getElementById('bought-badges');
@@ -67,6 +76,8 @@ function updateStatistics() {
     boughtContainer.innerHTML = '';
 
     const allProductRows = productList.querySelectorAll('.product-item');
+
+    const currentProductState = [];
 
     allProductRows.forEach(row => {
 
@@ -100,9 +111,19 @@ function updateStatistics() {
             `;
             remainingContainer.insertAdjacentHTML('beforeend', badgeHTML);
         }
+
+        currentProductState.push({
+            name: name,
+            amount: parseInt(amount),
+            isBought: isBought
+        });
     });
+
+    localStorage.setItem('buy-list-data', JSON.stringify(currentProductState));
 }
 
+
+// Старт програми
 function initApp() {
     initialProducts.forEach(product => {
         const html = renderProductRow(product.name, product.amount, product.isBought);
