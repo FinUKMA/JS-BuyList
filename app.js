@@ -8,6 +8,7 @@ const inputField = document.getElementById('product'); // Поле вводу
 const addButton = document.querySelector('.spacing button'); // Кнопка "Додати"
 const productList = document.querySelector('.left-side');
 
+
 function renderProductRow(name, amount, isBought) {
     const titleClass = isBought ? "product-title crossed-out" : "product-title";
 
@@ -18,12 +19,14 @@ function renderProductRow(name, amount, isBought) {
     const actionText = isBought ? "Не куплено" : "Куплено";
     const actionTooltip = isBought ? "Повернути до списку закупів" : "Позначити як куплене";
 
+    const isMinusDisabled = amount <= 1 ? 'disabled' : '';
+
     return `
         <div class="product-item">
             <span class="${titleClass}">${name}</span>
             
             <div class="quantity-control">
-                ${!isBought ? `<button class="minus" data-tooltip="Зменшити кількість">-</button>` : ''}
+                ${!isBought ? `<button class="minus" data-tooltip="Зменшити кількість" ${isMinusDisabled}>-</button>` : ''}
                 
                 <span class="amount">${amount}</span>
                 
@@ -53,6 +56,51 @@ function createNewProduct() {
     inputField.value = "";
     // Повертаємо курсор назад у поле вводу
     inputField.focus();
+    updateStatistics();
+}
+
+function updateStatistics() {
+    const remainingContainer = document.getElementById('remaining-badges');
+    const boughtContainer = document.getElementById('bought-badges');
+
+    remainingContainer.innerHTML = '';
+    boughtContainer.innerHTML = '';
+
+    const allProductRows = productList.querySelectorAll('.product-item');
+
+    allProductRows.forEach(row => {
+
+        const titleElement = row.querySelector('.product-title');
+        const editInput = row.querySelector('.product-title-input');
+        let name = titleElement ? titleElement.textContent : '';
+        if (editInput) name = editInput.value.trim();
+
+        if (!name) return;
+
+        const amount = row.querySelector('.amount').textContent;
+
+        const boughtButton = row.querySelector('.bought');
+        const isBought = (titleElement && titleElement.classList.contains('crossed-out')) || 
+                         (boughtButton && boughtButton.textContent === 'Не куплено');
+
+        if (isBought) {
+            const badgeHTML = `
+                <div class="product-badge bought-badge">
+                    <span>${name}</span>
+                    <span class="badge-number">${amount}</span>
+                </div>
+            `;
+            boughtContainer.insertAdjacentHTML('beforeend', badgeHTML);
+        } else {
+            const badgeHTML = `
+                <div class="product-badge">
+                    <span>${name}</span>
+                    <span class="badge-number">${amount}</span>
+                </div>
+            `;
+            remainingContainer.insertAdjacentHTML('beforeend', badgeHTML);
+        }
+    });
 }
 
 function initApp() {
@@ -60,6 +108,7 @@ function initApp() {
         const html = renderProductRow(product.name, product.amount, product.isBought);
         productList.insertAdjacentHTML('beforeend', html);
     });
+    updateStatistics();
 }
 
 initApp();
@@ -85,14 +134,19 @@ productList.addEventListener('click', function(event) {
     if (!productRow) return;
 
     const titleElement = productRow.querySelector('.product-title');
-
     let productName = titleElement ? titleElement.textContent : '';
 
+    const amountElement = productRow.querySelector('.amount');
+    let currentAmount = amountElement ? parseInt(amountElement.textContent) : 1;
+
+    // --- Видалення ---
     if (target.classList.contains('delete')) {
         productRow.remove();
+        updateStatistics();
         return;
     }
 
+    // --- Куплено/ Не куплено ---
     if (target.classList.contains('bought')) {
         // Якщо текст на кнопці "Не куплено" — значить зараз товар у стані "куплений", і навпаки
         const currentStatus = target.textContent == "Не куплено";
@@ -103,9 +157,11 @@ productList.addEventListener('click', function(event) {
         const updateHTML = renderProductRow(productName, currentAmount, newStatus);
 
         productRow.outerHTML = updateHTML;
+        updateStatistics();
         return;
     }
 
+    // --- Редагування назви ---
     if (target.classList.contains('product-title') && !target.classList.contains('crossed-out')) {
 
         const input = document.createElement('input');
@@ -126,6 +182,7 @@ productList.addEventListener('click', function(event) {
             span.textContent = newName;
 
             input.replaceWith(span);
+            updateStatistics();
         });
 
         input.addEventListener('keypress', function(e){
@@ -133,6 +190,37 @@ productList.addEventListener('click', function(event) {
                 input.blur();
             }
         });
+        return;
+    }
+
+    // --- Кнопка плюс ---
+    if (target.classList.contains('plus')) {
+        currentAmount += 1; // Збільшуємо число на 1
+        
+        // Якщо назву зараз паралельно редагують
+        const editInput = productRow.querySelector('.product-title-input');
+        if (editInput) productName = editInput.value.trim();
+
+        // Перемальовуємо рядок з новою кількістю
+        productRow.outerHTML = renderProductRow(productName, currentAmount, false);
+        updateStatistics();
+        return;
+    }
+
+    // --- Кнопка мінус ---
+    if (target.classList.contains('minus')) {
+        // Зменшуємо лише якщо кількість більша за 1
+        if (currentAmount > 1) {
+            currentAmount -= 1; // Зменшуємо число на 1
+            
+            const editInput = productRow.querySelector('.product-title-input');
+            if (editInput) productName = editInput.value.trim();
+
+            // Перемальовуємо рядок
+            productRow.outerHTML = renderProductRow(productName, currentAmount, false);
+            updateStatistics();
+        }
+        return;
     }
 
 });

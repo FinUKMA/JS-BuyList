@@ -172,7 +172,11 @@ button.delete {
 	font-weight: bold;
 }
 
-
+button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	pointer-events: none;
+}
 
 .right-side > div {
 	padding: 15px 20px;
