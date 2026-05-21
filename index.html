@@ -1,16 +1,43 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
+<html lang="uk">
+	<head>
+		<meta charset="UTF-8">
+		<title>My Page</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="homework 1">
 
+		<link rel="stylesheet" type="text/css" href="main.css" />
+	</head>
+	<body>
+		<main>
+			<section class="buy_block">
+				<form class="find_item">
+					<input type="text" placeholder="Назва товару" class="name_input">
+					<button type="submit" data-tooltip="Додати товар" class="add_button">Додати</button>
+				</form>
+				<ul class="item_list">
+				</ul>
+			</section>
+			<section class="stats_block">
+				<section class="remain">
+					<header class="remain_header">Залишилося</header>
+					<ul class="remain_list">
+					</ul>
+				</section>
+				<section class="bought"> 
+					<header class="bought_header">Куплено</header>
+					<ul class="bought_list"></ul>
+				</section>
+			</section>
+		</main>
+		<div class="my_name_bage">
 
-    <link rel="stylesheet" type="text/css" href="main.css" />
-</head>
-<body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
-</body>
+			<span class="list">Buy List</span>
+			<div class="help_div">
+				<span class="created_by">Created by:</span>
+				<span class="name">Stanislav Koshynskyi</span>
+			</div>
+		</div>
+		<script src="main.js"></script>
+	</body>
 </html>
