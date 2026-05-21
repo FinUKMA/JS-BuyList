@@ -10,11 +10,7 @@ main {
 	margin: 0 auto;
 	padding: 40px;
 }
-@media (max-width: 650px) {
-    main {
-        flex-direction: column; 
-    }
-}
+
 button[data-tooltip]{
 	position: relative;
 }
@@ -59,13 +55,13 @@ section.buy_block{
 	border-radius: 8px;
 	padding: 20px;
 	background-color: white;
-	flex-grow: 2;
+	flex: 2 1 0%;
 	}
 section.stats_block{
 	border-radius: 8px;
 	padding: 20px;
 	background-color: white;
-	flex-grow: 1;
+	flex: 1 1 0%;
 	display: flex;
 	flex-direction: column;
 	gap: 2rem;
@@ -162,8 +158,9 @@ ul.remain_list{
 	padding-bottom: 15px;
 	border-top: 0.5px solid #dededf;
 	padding-top: 15px;
+	flex-wrap: wrap;
 }
-div.remain_item_div{
+.stat_item_div{
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -174,6 +171,7 @@ div.remain_item_div{
 	padding-left: 15px;
 	gap: 5px;
 	font-weight: bold;
+	max-width: 100%;
 }
 
 span.remain_count {
@@ -188,6 +186,8 @@ span.remain_count {
   font-size: 0.85rem;
 }
 span.item_name{
+	overflow-wrap: break-word;
+	min-width: 0;
 	font-size: 1.5rem;
 }
 header.bought_header, header.remain_header{
@@ -200,7 +200,7 @@ header.bought_header{
 }
 div.my_name_bage{
 	text-align: left;
-	position: absolute;
+	position: fixed;
 	bottom: 0;
 	height: 2rem;
 	overflow: hidden;
@@ -237,6 +237,34 @@ div.help_div{
 	flex-direction: column;
 	align-items: flex-start;
 }
+
+li.item_list_part.bought span.item_name {
+	text-decoration: line-through;
+	color: #999;
+}
+
+ul.bought_list{
+
+	display: flex;
+	list-style: none;
+	gap: 15px;
+	padding-bottom: 15px;
+	padding-top: 15px;
+	flex-wrap: wrap;
+	text-decoration: line-through;
+	
+}
+
+
+li.item_list_part.bought .count_control {
+    visibility: hidden; 
+}
+
+li.item_list_part.bought .cross_button {
+    visibility: hidden;
+}
+
+
 @media print{
 	div.my_name_bage{
 		background-color: white;
@@ -255,4 +283,36 @@ div.help_div{
 		-webkit-print-color-adjust: exact;
 	}
 
+}
+
+button.minus_button:disabled {
+	--bg: #e0e0e0;
+	color: #9a9a9a;
+	cursor: not-allowed;
+	box-shadow: none;	
+}
+.item_list_part .edit_name_input {
+    display: none;
+}
+
+.item_list_part.is_editing .item_name {
+    display: none;
+}
+
+.item_list_part.is_editing .edit_name_input {
+    display: inline-block;
+}
+span.remain_item, span.bought_item{
+	word-break: break-all;
+	min-width: 0;
+}
+@media (max-width: 650px) {
+    main {
+        flex-direction: column;
+	padding: 2px;
+    }
+    li.item_list_part{
+    	grid-template-columns: 1fr;
+	gap: 15px;
+    }
 }
