@@ -1,17 +1,402 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #e2e2e2;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 120px 40px 40px 40px;
+    margin: 0;
+}
+
+.title {
+    display: none;
+}
+
+.add-btn, .minus-btn, .plus-btn, .status-btn-t, .status-btn-f, .cancel-btn {
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+    border: none;
+}
+
+main {
+    flex: 3;
+    max-width: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+aside {
+    flex: 1;
+    max-width: 250px;
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.add-item-form {
+    display: flex;
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.input-wrapper {
+    position: relative;
+    flex-grow: 1;
+}
+
+.input-field {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #dcdcdc;
+    border-right: none;
+    border-radius: 5px 0 0 5px;
+    padding-left: 15px;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 15px;
+    color: #a0a0a0;
+    pointer-events: none;
+    font-size: 18px;
+}
+
+.input-field:focus + .form-label,
+.input-field:valid + .form-label {
+    display: none;
+}
+
+.add-btn {
+    background-color: #4a86e8;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 0 20px;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    height: 40px;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+}
+
 .product-item {
-	background-color: gray;
-	display: inline-block;
-	height: 25px;
-	padding: 5px;
-	border-radius: 5px;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.product-item:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    flex-grow: 1;
+    font-size: 16px;
+}
+
+.edit-input {
+    width: 120px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    padding: 2px 6px;
+    background: white;
+    outline: none;
+    border: 1px solid #4a86e8;
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(74, 134, 232, 0.6);
+}
+
+.edit-input:focus {
+    border-color: #3b6dcd;
+    box-shadow: 0 0 15px rgba(74, 134, 232, 0.9);
+}
+
+@keyframes neon-flicker {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(74, 134, 232, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 16px rgba(74, 134, 232, 0.8);
+    }
+}
+
+.central-item-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-right: 140px;
+    flex-shrink: 0;
+}
+
+.minus-btn, .plus-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.plus-btn {
+    background-color: #5b9f5b;
+}
+
+.minus-btn {
+    background-color: #d12e2e;
+}
+
+.minus-btn:disabled {
+    background-color: #eeb5b5;
+    cursor: not-allowed;
+}
+
+.hidden {
+    visibility: hidden;
 }
 
 .amount {
-	background-color: yellow;
-	border-radius: 10px;
-	
-	display: inline-block;
-	height: 20px;
-	width: 20px;
-	text-align: center;
+    background-color: #f0f0f0;
+    font-weight: bold;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    width: 28px;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.status-btn-t, .status-btn-f {
+    background-color: #f3f3f3;
+    border: 1px solid #dcdcdc;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+.status-btn-t {
+    width: 70px;
+    color: #777777;
+    padding: 0;
+    margin-left: 30px;
+}
+
+.status-btn-f {
+    width: 70px;
+    color: #777777;
+    padding: 0;
+}
+
+.cancel-btn {
+    background-color: #d12e2e;
+    color: white;
+    border-radius: 4px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    font-size: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.summary-block {
+    padding: 20px;
+}
+
+.summary-block:first-child {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.summary-title {
+    margin: 0 -20px 15px -20px;
+    padding: 0 20px 15px 20px; 
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 22px;
+}
+
+.summary-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.summary-badge {
+    background-color: #e8e8e8;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.badge-name {
+    font-size: 10px;
+    color: #777777;
+}
+
+.badge-amount {
+    background-color: #e67c30;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+}
+
+del {
+    text-decoration: line-through;
+}
+
+[data-tooltip] {
+    position: relative;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px) scale(0.8);
+    background-color: #6b21a8;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 10;
+}
+
+[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-45px) scale(1);
+}
+
+.badge-container {
+    position: fixed;
+    bottom: -3px;
+    top: auto;
+    left: 0;
+    background-color: #a200ff;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 0 15px 0 0;
+    height: 55px;
+    overflow: hidden;
+    transition: height 0.4s ease, background-color 0.4s ease;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.badge-main-text {
+    font-weight: bold;
+    font-size: 22px;
+    margin: 0;
+}
+
+.badge-author {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.author-label {
+    font-size: 12px;
+}
+
+.author-name {
+    font-size: 16px;
+}
+
+.badge-container:hover {
+    height: 105px;
+    background-color: #2a00ff;
+    transform: none;
+}
+
+@media (max-width: 500px) {
+    body {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+    main, aside {
+        width: 100%;
+        flex: none;
+        max-width: none;
+    }
+}
+
+@media print {
+    .badge-container {
+        background-color: white !important;
+        color: black !important;
+        border: 2px solid #4c1d95 !important;
+        height: auto;
+    }
+    .badge-main-text {
+        display: none;
+    }
+    .badge-container::before {
+        content: "П'ятаченко Гліб";
+        font-weight: bold;
+    }
+    .badge-author {
+        display: none;
+    }
 }
