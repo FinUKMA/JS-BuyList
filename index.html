@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk">
-<head lang="uk">
+<head>
     <meta charset="UTF-8">
     <title>Shopping Cart</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,82 +9,38 @@
 </head>
 <body>
     <main class="main-container">
-        <div class= "list-container">
-            <div class ="search-container">
-            <input type="text" placeholder="Назва товару..." class="search-bar">
-            <button class="add-button" data-tooltip="Додати товар">Додати</button>
-            </div>
-            <div class="product-list">
-                <div class="list-row">
-                    <span class  = "product-name" id = "tomatoes">Помідори</span>
-                    <div class = "quantity-controls">
-                    <button class = "delete-button-tomatoes" data-tooltip="Зменшити кількість">-</button>
-                    <span class="amount-to-buy">2</span>
-                    <button class = "increase-button-tomatoes" data-tooltip="Збільшити кількість">+</button>
-                    </div>
-                    <div class="action-buttons">
-                    <button class = "status-button-not-bought" data-tooltip="Позначити як куплено">Не куплено</button>
-                    </div>
-                </div>
-                <div class="list-row">
-                    <span class  = "product-name">Печиво</span>
-                    <div class = "quantity-controls">
-                    <button class = "delete-button" data-tooltip="Зменшити кількість">-</button>
-                    <span class="amount-to-buy">2</span>
-                    <button class = "increase-button" data-tooltip="Збільшити кількість">+</button>
-                    </div>
-                    <div class="action-buttons">
-                    <button class = "status-button-bought" data-tooltip="Позначити як не куплено">Куплено</button>
-                    <button class="cross" data-tooltip="Видалити товар">✖</button>
-                    </div>
-                </div>
-                <div class="list-row">
-                    <input type="text" value="Сир" class="product-name edit-mode" aria-label="Назва товару">
-                    <div class = "quantity-controls">
-                    <button class = "delete-button disabled" data-tooltip="Зменшити кількість">-</button>
-                    <span class="amount-to-buy">1</span>
-                    <button class = "increase-button" data-tooltip="Збільшити кількість">+</button>
-                    </div>
-                    <div class="action-buttons">
-                    <button class = "status-button-bought" data-tooltip="Позначити як не куплено">Куплено</button>
-                    <button class="cross" data-tooltip="Видалити товар">✖</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    <div class="total-container">
-    
-    <div class="status-section">
-        <span class="title">Залишилося</span>
-        <div class="badge-group">
-            <span class="product-item">
-                Печиво <span class="amount">4</span>
-            </span>
-            <span class="product-item">
-                Сир <span class="amount">1</span>
-            </span>
-        </div>
-    </div>
-    
-    <div class="status-section">
-        <span class="title">Куплено</span>
-        <div class="badge-group">
-           <span class="product-item" id="tomatoes">
-            <span class="name-text">Помідори</span>
-            <span class="amount">2</span>
-</span>
-        </div>
-    </div>
         
+        <div class="list-container">
+            <div class="search-container">
+                <input type="text" placeholder="Назва товару..." class="search-bar">
+                <button class="add-button" data-tooltip="Додати товар">Додати</button>
+            </div>
+            
+            <div class="product-list"></div>
+        </div>
 
-    </div>
-    <div class = "badge">
-        <span class = "badge-text">Buy List</span>
-        <span class = "badge-animation">Created by:</span>
-        <span class = "badge-author">Veronika Prosvirkin</span>
-    </div>
+        <div class="total-container">
+            <div class="status-section">
+                <span class="title">Залишилося</span>
+                
+                <div class="badge-group" id="left-to-buy"></div>
+            </div>
+            
+            <div class="status-section">
+                <span class="title">Куплено</span>
+                
+                <div class="badge-group" id="bought-items"></div>
+            </div>
+        </div>
+
+        <div class="badge">
+            <span class="badge-text">Buy List</span>
+            <span class="badge-animation">Created by:</span>
+            <span class="badge-author">Veronika Prosvirkin</span>
+        </div>
+
     </main>
-	
+
+    <script src="logic.js"></script>
 </body>
 </html>
