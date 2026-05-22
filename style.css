@@ -80,8 +80,8 @@ main {
 .amount {
     background-color: rgb(212, 212, 212);
     padding: 5px;
-    height: 15px;
-    width: 15px;
+    height: 20px;
+    width: 20px;
     border-radius: 5px;
     text-align: center;
     color: rgb(87, 85, 85);
@@ -99,6 +99,13 @@ main {
     font-size: 17px;
 }
 
+.name-input {
+    width: 60%;
+    border: 1px solid rgb(18, 18, 213);
+    border-radius: 4px;
+    outline-color: blue;
+}
+
 /*------------Second block--------------------*/
 
 .flex-container{
@@ -114,16 +121,14 @@ main {
 }
 
 .container {
-    border-bottom: 1px solid rgb(117, 114, 114);
     border-color:rgb(117, 114, 114);
     margin-top: 15px;
     padding-bottom: 10px;
     
     
+    
 }
-#last_row {
-    border-bottom: none;
-}
+
 .product_item {
     display: inline-flex;
     align-items: center;
@@ -132,25 +137,40 @@ main {
     padding: 5px;
     border-radius: 5px;
     color: rgb(87, 85, 85);
-    margin-left: 8px;
+    margin: 8px;
     
 }
 .left_amount {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgb(247, 161, 3);
+    background-color: rgb(218, 142, 2);
     border-radius:50%;
-    width: 20px;
-    height: 20px;
+    width: 25px;
+    height: 25px;
     text-decoration: none;
     
+}
+.cancel-add-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 .product_item.bought .item_name {
     text-decoration: line-through;
 }
 
+.product_line.bought-line .name {
+    text-decoration: line-through;
+    color: #757272;
+}
 
+
+
+.bought-goods .item_name{
+    text-decoration: line-through;
+    color: #757272;
+}
 
 
 /*---------------------- Buttons ---------------------------------*/
@@ -160,9 +180,7 @@ main {
     border: none;
     border-radius: 5px;
 }
-.cross_button[data-tooltip] {
-    position: relative;
-}
+
 
 .button_plus {
     display: flex;
@@ -190,10 +208,26 @@ main {
     height: 20px;
 }
 
+.return_to_unbought {
+    background-color: rgb(224, 11, 11);
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.buy-button {
+    background-color: rgb(6, 125, 34);
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
 
 .button_minus.disabled {
     background-color: rgb(162, 108, 108);
 }
+
+
 
 /*----------------------data-tooltips---------------------*/
 .tooltip {
