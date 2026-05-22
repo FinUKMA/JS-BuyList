@@ -1,16 +1,46 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <title>Shopping Cart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Кошик покупок з товарами та їх кількістю.">
+    <link rel="stylesheet" type="text/css" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <main class="main-container">
+        
+        <div class="list-container">
+            <div class="search-container">
+                <input type="text" placeholder="Назва товару..." class="search-bar">
+                <button class="add-button" data-tooltip="Додати товар">Додати</button>
+            </div>
+            
+            <div class="product-list"></div>
+        </div>
+
+        <div class="total-container">
+            <div class="status-section">
+                <span class="title">Залишилося</span>
+                
+                <div class="badge-group" id="left-to-buy"></div>
+            </div>
+            
+            <div class="status-section">
+                <span class="title">Куплено</span>
+                
+                <div class="badge-group" id="bought-items"></div>
+            </div>
+        </div>
+
+        <div class="badge">
+            <span class="badge-text">Buy List</span>
+            <span class="badge-animation">Created by:</span>
+            <span class="badge-author">Veronika Prosvirkin</span>
+        </div>
+
+    </main>
+
+    <script src="logic.js"></script>
 </body>
 </html>
