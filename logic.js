@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: 3, name: "Сир", quantity: 1, isBought: false }
     ];
 
-    // bonus part (з виправленою умовою)
+    // bonus part\
     let cart = JSON.parse(localStorage.getItem('shoppingCart'));
     if (!cart || cart.length === 0) {
         cart = defaultCart;
