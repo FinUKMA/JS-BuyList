@@ -1,0 +1,323 @@
+* {
+    margin: 0px;
+}
+body {
+    background-color: rgb(159, 159, 159);
+}
+main {
+    display: flex;
+    gap: 10px;
+    margin: 10px;
+    justify-content: space-evenly;
+}
+#first_block{
+    border-radius: 5px;
+    box-shadow: 1px 1px #525a68;
+    background-color: white;
+    width: 55%;
+}
+#second_block{
+    border-radius: 5px;
+    box-shadow: 1px 1px;
+    background-color: white;
+    width: 35%;
+    
+}
+
+.form {
+    padding-bottom: 10px;
+    display: flex;
+    border-bottom: 1px solid rgb(117, 114, 114);
+    border-color: rgb(117, 114, 114);
+    padding: 10px;
+}
+#first_block input[type="text"] {
+    flex-grow: 1;
+    padding: 5px;
+    border-right: none;
+    border: 1px solid rgb(117, 114, 114);
+    border-right: none;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+#first_block button[type="submit"] {
+    background-color: rgb(18, 18, 213);
+    color: white;
+    border: none;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+
+}
+.product_line {
+    display: flex;
+    border-bottom: 1px solid rgb(117, 114, 114);
+    padding: 10px;
+    justify-content: space-between;
+}
+.name, .center_column, .right_colunm{
+    flex: 1;
+
+}
+
+.center_column {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+.right_colunm {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+}
+
+#tomato {
+    text-decoration: line-through;
+}
+.amount {
+    background-color: rgb(212, 212, 212);
+    padding: 5px;
+    height: 20px;
+    width: 20px;
+    border-radius: 5px;
+    text-align: center;
+    color: rgb(87, 85, 85);
+}
+.status {
+    background-color: rgb(212, 212, 212);
+    box-shadow: 1px 1px;
+    padding: 10px;
+    text-align: center;
+    color: rgb(68, 67, 67);
+}
+
+.name {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+}
+
+.name-input {
+    width: 60%;
+    border: 1px solid rgb(18, 18, 213);
+    border-radius: 4px;
+    outline-color: blue;
+}
+
+/*------------Second block--------------------*/
+
+.flex-container{
+    display: inline-flex;
+    align-items: center;
+    gap: 0px;
+
+}
+.header_3 {
+    border-bottom: 1px solid rgb(117, 114, 114);
+    border-color: rgb(117, 114, 114);
+    padding: 17px;
+}
+
+.container {
+    border-color:rgb(117, 114, 114);
+    margin-top: 15px;
+    padding-bottom: 10px;
+    
+    
+    
+}
+
+.product_item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgb(212, 212, 212);
+    padding: 5px;
+    border-radius: 5px;
+    color: rgb(87, 85, 85);
+    margin: 8px;
+    
+}
+.left_amount {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(218, 142, 2);
+    border-radius:50%;
+    width: 25px;
+    height: 25px;
+    text-decoration: none;
+    
+}
+.cancel-add-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.product_item.bought .item_name {
+    text-decoration: line-through;
+}
+
+.product_line.bought-line .name {
+    text-decoration: line-through;
+    color: #757272;
+}
+
+
+
+.bought-goods .item_name{
+    text-decoration: line-through;
+    color: #757272;
+}
+
+
+/*---------------------- Buttons ---------------------------------*/
+.cross_button {
+    background-color: rgb(224, 11, 11);
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+
+.button_plus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: white;
+    background-color: rgb(42, 204, 9);
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+
+}
+.button_minus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: white;
+    background-color: rgb(210, 40, 11);
+    border: none;
+    border-radius: 60%;
+    width: 20px;
+    height: 20px;
+}
+
+.return_to_unbought {
+    background-color: rgb(224, 11, 11);
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.buy-button {
+    background-color: rgb(6, 125, 34);
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+
+.button_minus.disabled {
+    background-color: rgb(162, 108, 108);
+}
+
+
+
+/*----------------------data-tooltips---------------------*/
+.tooltip {
+    position: relative;
+}
+.tooltip::after,
+.tooltip::before {
+    content: " ";
+    position: absolute;
+    background-color: blueviolet;
+    height: auto;
+    width: fit-content;
+    top: 0; 
+    left: 50%;
+    transform: translate(-50%, -100%) scale(0);
+    transition: .3s ease-in-out transform ;
+    
+
+
+}
+.tooltip::before{
+    font-size: 14px;
+    content: attr(data-tooltips);
+    border-radius: 5px;
+    padding: 3px;
+    top: -10px;
+    transform-origin: bottom;
+}
+.tooltip::after {
+    height: 10px;
+    width: 10px;
+    transform: translate(-50%, -150%) rotate(45deg) scale(0);
+}
+.tooltip:hover::after {
+    transform: translate(-50%, -150%) rotate(45deg) scale(1);
+}
+.tooltip:hover::before {
+    transform: translate(-50%, -100%) scale(1);
+}
+
+
+/*---------Бейдж--------------------*/
+#sign {
+    font-size: 16px;
+    position: fixed;
+    left: 10px;
+    bottom: -45px; 
+    width: 100px;
+    
+    background-color: blueviolet;
+    padding: 10px;
+    text-align: center;
+    border-radius: 5px 5px 0px 0px;
+    color: rgb(221, 230, 238);
+
+    transition: bottom 0.3s ease, background-color 0.4s ease;
+   
+}
+#sign:hover{
+    background-color: rgb(23, 17, 196);
+    bottom: 0px;
+}
+
+.label_text {
+    font-size: 16px;
+}
+
+
+@media screen and (max-width: 500px){
+    main {
+        flex-direction: column;
+        justify-content: center;
+    }
+    #first_block {
+        width: 100%;
+    }
+    #second_block {
+        width: 100%;
+    }
+    
+}
+@media print {
+    #sign {
+        bottom: 20px;
+        background-color: white;
+        color: black;
+        border: 2px solid black ;
+        width: 20%;
+    }
+    .label_text {
+        display: none; 
+    }
+}
