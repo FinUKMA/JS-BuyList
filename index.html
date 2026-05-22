@@ -1,16 +1,111 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuyList</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <main class="page">
+        <div class="content-grid">
+            <section class="panel">
+                <form class="add-form">
+                    <input class="text-input" type="text" placeholder="Назва товару" aria-label="Назва товару">
+                    <button class="add-button" type="submit" data-tooltip="Додати новий товар">Додати</button>
+                </form>
+
+                <ul class="shopping-list">
+                    <li class="shopping-row">
+                        <div class="product-name product-name--crossed">Помідори</div>
+                        <div class="count-box count-box--solo">
+                            <span class="count-box__value">2</span>
+                        </div>
+                        <div class="row-actions">
+                            <button class="status-button status-button--muted" type="button" data-tooltip="Позначити як не куплене">Не куплено</button>
+                        </div>
+                    </li>
+
+                    <li class="shopping-row">
+                        <div class="product-name">Печиво</div>
+                        <div class="count-controls">
+                            <button class="circle-button circle-button--red" type="button" aria-label="Зменшити кількість" data-tooltip="Зменшити кількість">
+                                <span class="circle-button__icon circle-button__icon--minus" aria-hidden="true"></span>
+                            </button>
+                            <span class="count-box__value">2</span>
+                            <button class="circle-button circle-button--success" type="button" aria-label="Збільшити кількість" data-tooltip="Збільшити кількість">
+                                <span class="circle-button__icon circle-button__icon--plus" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <div class="row-actions">
+                            <button class="status-button" type="button" data-tooltip="Позначити як куплене">Куплено</button>
+                            <button class="remove-button" type="button" aria-label="Видалити товар" data-tooltip="Видалити товар">
+                                <span class="remove-button__icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </li>
+
+                    <li class="shopping-row">
+                        <div class="product-name">Сир</div>
+                        <div class="count-controls">
+                            <button class="circle-button circle-button--red circle-button--disabled" type="button" aria-label="Зменшення недоступне" data-tooltip="Зменшення недоступне">
+                                <span class="circle-button__icon circle-button__icon--minus" aria-hidden="true"></span>
+                            </button>
+                            <span class="count-box__value">1</span>
+                            <button class="circle-button circle-button--success" type="button" aria-label="Збільшити кількість" data-tooltip="Збільшити кількість">
+                                <span class="circle-button__icon circle-button__icon--plus" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <div class="row-actions">
+                            <button class="status-button" type="button" data-tooltip="Позначити як куплене">Куплено</button>
+                            <button class="remove-button" type="button" aria-label="Видалити товар" data-tooltip="Видалити товар">
+                                <span class="remove-button__icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <aside class="panel">
+                <section class="summary-section">
+                    <h2 class="summary-title">Залишилося</h2>
+                    <div class="tag-list tag-list--pending">
+                        <span class="tag">
+                            Печиво
+                            <span class="tag__count">2</span>
+                        </span>
+                        <span class="tag">
+                            Сир
+                            <span class="tag__count">1</span>
+                        </span>
+                    </div>
+                </section>
+
+                <section class="summary-section">
+                    <h2 class="summary-title">Куплено</h2>
+                    <div class="tag-list tag-list--bought">
+                        <span class="tag tag--crossed">
+                            Помідори
+                            <span class="tag__count">2</span>
+                        </span>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <div class="author-badge" aria-label="Інформація про автора">
+        <span class="author-badge__screen-brand">BuyList</span>
+        <span class="author-badge__screen-author">
+            <span>Created by:</span>
+            <span>Rinata Abdurakhimova</span>
+        </span>
+        <span class="author-badge__print-name">
+            <span>Created by:</span>
+            <span>Rinata Abdurakhimova</span>
+        </span>
+    </div>
+
+    <script src="main.js"></script>
 </body>
 </html>
