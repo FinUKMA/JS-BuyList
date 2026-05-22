@@ -1,7 +1,8 @@
 .box-base {
 	box-sizing: border-box;
 	width: auto;
-	height: 350px;
+	min-height: 350px;
+	height: auto;
 	align-self: center;
 	border: 1px solid #dddddd;
 	background: #dddddd;
@@ -9,6 +10,12 @@
 	gap: 35px;
 	padding-left: 10px;
 	padding-right: 20px;
+	padding-bottom: 20px;
+}
+#goods-list {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
 }
 .left-column{
 	flex: 2.3;
@@ -19,6 +26,17 @@
 	flex: 1;
 	display: flex;
 	flex-direction: column;
+}
+.row-with-item{
+	box-sizing: border-box;
+	height: 65px;
+	border: 1px solid #dddddd;
+	background: white;
+	box-shadow: darkgray 0 0 3px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 20px;
 }
 .box-1 {
 	box-sizing: border-box;
@@ -32,40 +50,7 @@
 	display: flex;
 	align-items: center;
 }
-.box-2{
-	box-sizing: border-box;
-	height: calc(100%/5.4);
-	border: 1px solid #dddddd;
-	background: white;
-	box-shadow: darkgray 0 0 3px;
-	display: flex;
-	align-items: center;
-	padding: 0 20px;
 
-}
-.box-3{
-	box-sizing: border-box;
-	height: calc(100%/5.4);
-	border: 1px solid #dddddd;
-	background: white;
-	box-shadow: darkgray 0 0 3px;
-	display: flex;
-	align-items: center;
-	padding: 0 20px;
-}
-.box-4{
-	box-sizing: border-box;
-	height: calc(100%/5.4);
-	border: 1px solid #dddddd;
-	background: white;
-	box-shadow: darkgray 0 0 3px;
-	border-bottom-left-radius: 5px;
-	border-bottom-right-radius: 5px ;
-	display: flex;
-	align-items: center;
-	padding: 0 20px;
-
-}
 
 .box-right-1{
 	box-sizing: border-box;
@@ -162,7 +147,7 @@
 .tomato{
 	font-family: Calibri;
 	font-size: 20px;
-	text-decoration: line-through;
+	text-decoration: none;
 }
 .choice-2-1{
 	background-color: #e6e6e6;
@@ -257,6 +242,7 @@
 	height: 25px;
 	padding: 5px;
 	border-radius: 5px;
+	margin-right: 12px;
 }
 
 .amount {

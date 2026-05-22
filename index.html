@@ -7,84 +7,39 @@
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<div class="box-base">
-		<div class="left-column">
-			<div class="box-1">
-
-					<input type="text" id="search-item" name="пошук товарів" placeholder="Назва товару">
-					<button type="submit" id="add-button" data-tooltip="Додати новий товар у список">Додати</button>
-			</div>
-			<div class ="box-2">
-				<div class="tomato">
-					Помідори
-				</div>
-				<button type="button" class="choice-2-1" data-tooltip="2">2</button>
-				<button type="button" id="not-buy" data-tooltip="Не куплено">Не куплено</button>
-
-			</div>
-			<div class ="box-3">
-				<div id="cookies">
-					Печиво
-				</div>
-				<div class="controller-amount">
-				<button class="minus" type="button" data-tooltip="Відняти одиницю товару">-</button>
-				<button type="button" class="choice-2-2" data-tooltip="2">2</button>
-				<button class="plus" type="button" data-tooltip="Додати одиницю товару">+</button>
-				</div>
-				<div class="buy-controller">
-			<button class= "buy" type="button" data-tooltip="Куплено">Куплено</button>
-				<button class ="x" type="button" data-tooltip="Видалити товар">x</button>
-					</div>
-			</div>
-			<div class ="box-4">
-			<input type="text" class="cheese-input" value="Сир">
-				<div class="controller-amount">
-					<button class="minus" type="button" data-tooltip="Відняти одиницю товару">-</button>
-					<button type="button" class="choice-2-2" data-tooltip="2">2</button>
-					<button class="plus" type="button" data-tooltip="Додати одиницю товару">+</button>
-				</div>
-				<div class="buy-controller">
-					<button class= "buy" type="button" data-tooltip="Куплено">Куплено</button>
-					<button class ="x" type="button" data-tooltip="Видалити товар">x</button>
-			</div>
-		</div>
+<div class="box-base">
+	<div class="left-column">
+		<div class="box-1">
+			<input type="text" id="search-item" name="пошук товарів" placeholder="Назва товару" autofocus>
+			<button type="button" id="add-button" data-tooltip="Додати новий товар у список">Додати</button>
 		</div>
 
-		<div class ="right-column">
-			<div class="box-right-1">
-				<h1>Залишилося</h1>
-			</div>
-			<div class="box-right-2">
-				<span class="product-item">
-		Печиво
-		<span class="amount">4</span>
-	</span>
-				<span class="product-item">
-		Сир
-		<span class="amount">4</span>
-	</span>
-			</div>
-			<div class="box-right-3">
-				<h1>Куплено</h1>
-			</div>
-			<div class="box-right-4">
-				<span id="tomato2">
-		Помідори
-		<span class="amount">4</span>
-	</span>
-			</div>
+		<div id="goods-list"></div>
+	</div>
+
+	<div class="right-column">
+		<div class="box-right-1">
+			<h1>Залишилося</h1>
 		</div>
-			<div class="badge-container">
+		<div class="box-right-2" id="remaining-list"></div>
 
-				<div class="badge">
-					<h2 class="web">Buy List</h2>
-					<p class="print">
-						Created by:<br>
-						Дар'я Бобко
-					</p>
-				</div>
+		<div class="box-right-3">
+			<h1>Куплено</h1>
+		</div>
+		<div class="box-right-4" id="bought-list"></div>
+	</div>
 
-			</div>
+	<div class="badge-container">
+		<div class="badge">
+			<h2 class="web">Buy List</h2>
+			<p class="print">
+				Created by:<br>
+				Дар'я Бобко
+			</p>
+		</div>
+	</div>
 </div>
+
+<script src="script.js"></script>
 </body>
 </html>
