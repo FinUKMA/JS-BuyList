@@ -17,46 +17,7 @@
         <button class="add-btn" type="submit" data-tooltip="Додати новий пункт для покупок"> Додати </button>
     </form>
 
-    <ul>
-        <li class="product-item">
-            <span class="item-name"><del>Помідори</del></span>
-
-            <span class="central-item-block">
-                <button class="minus-btn hidden" type="button" data-tooltip="Зменшити кількість"> - </button>
-                <span class="amount">2</span>
-                <button class="plus-btn hidden" type="button" data-tooltip="Збільшити кількість"> + </button>
-            </span>
-            <button class="status-btn-t" type="button" data-tooltip="Змінити статус"> Не куплено </button>
-        </li>
-
-        <li class="product-item">
-            <span class="item-name"> Печиво </span>
-
-            <span class="central-item-block">
-                <button class="minus-btn" type="button" data-tooltip="Зменшити кількість"> - </button >
-                <span class="amount">2</span>
-                <button class="plus-btn" type="button" data-tooltip="Збільшити кількість"> + </button>
-            </span>
-
-            <button class="status-btn-f" type="button" data-tooltip="Змінити статус"> Куплено </button>
-            <button class="cancel-btn" type="button" data-tooltip="Видалити пункт"> ✖ </button>
-        </li>
-
-        <li class="product-item">
-
-            <span class="item-name">
-                <input class="edit-input" type="text" value="Сир" required>
-            </span>
-            
-            <span class="central-item-block">
-                <button class="minus-btn" type="button" disabled data-tooltip="Зменшити кількість"> - </button >
-                <span class="amount">1</span>
-                <button class="plus-btn" type="button" data-tooltip="Збільшити кількість"> + </button>
-            </span>
-
-            <button class="status-btn-f" type="button" data-tooltip="Змінити статус"> Куплено </button>
-            <button class="cancel-btn" type="button" data-tooltip="Видалити пункт"> ✖ </button>
-        </li>
+    <ul id="product-list">
     </ul>
 
 </main>
@@ -64,25 +25,13 @@
 <aside class="summary-panel">
     <section class="summary-block">
         <h2 class="summary-title">Залишилося</h2>
-        <div class="summary-items">
-            <span class="summary-badge">
-                <span class="badge-name">Печиво</span>
-                <span class="badge-amount">2</span>
-            </span>
-            <span class="summary-badge">
-                <span class="badge-name">Сир</span>
-                <span class="badge-amount">1</span>
-            </span>
+        <div class="summary-items" id="left-panel">
         </div>
     </section>
 
     <section class="summary-block">
         <h2 class="summary-title">Куплено</h2>
-        <div class="summary-items">
-            <span class="summary-badge">
-                <span class="badge-name"><del>Помідори</del></span>
-                <span class="badge-amount"><del>2</del></span>
-            </span>
+        <div class="summary-items" id="bought-panel">
         </div>
     </section>
 </aside>
@@ -94,6 +43,7 @@
         <span class="author-name">П'ятаченко Гліб</span>
     </div>
 </div>
-    
+
+<script src="script.js" defer></script>
 </body>
 </html>
