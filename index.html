@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Кошик покупок</title>
     <link rel="stylesheet" type="text/css" href="main.css" />
+    <script src="script.js" defer></script>
 </head>
 <body>
     <main class="wrapper">
@@ -12,33 +13,32 @@
                 <input type="text" id="item-input" placeholder="Назва товару">
                 <button id="addItemButton" data-tooltip="Додати товар">Додати</button>
             </div>
-            <div class="item-of-bucket">
-                <span class="not-bought product-name">Помідори</span>
+            <div class="item-of-bucket bought">
+                <span class="label-bought product-name">Помідори</span>
                 <span class="count">2</span>
-                <button class="btn-unbought btn-bought-or-unbought" data-tooltip="Позначити як не куплено">Не куплено</button>
+                <button class="btn-bought btn-bought-or-unbought" data-tooltip="Позначити як не куплено">Не куплено</button>
             </div>
-            <div class="item-of-bucket">
+            <div class="item-of-bucket unbought">
                 <span class="product-name">Печиво</span>
-               <div>
+               <div class="counter-div">
                     <button class="button-decrease" id="product-cookie-decrease" data-tooltip="Зменшити кількість">-</button>
                     <span class="count">2</span>
                     <button class="button-increase" id="product-cookie-increase" data-tooltip="Збільшити кількість">+</button>
                </div>
-                <div>
-                    <button class="btn-bought btn-bought-or-unbought" data-tooltip="Позначити як куплено">Куплено</button>
+                <div class="switch-div">
+                    <button class="btn-unbought btn-bought-or-unbought" data-tooltip="Позначити як куплено">Куплено</button>
                     <button class="btn-cancel" data-tooltip="Видалити товар">×</button>
                 </div>
             </div>
-            <div class="item-of-bucket">
-				<label for="product-cheese">Сир</label>
-                <input type="text" id="product-cheese" class="product-by-input" name="Продукт" value="Сир">
-               <div>
+            <div class="item-of-bucket unbought">
+				<span class="product-name">Сир</span>
+               <div class="counter-div">
                     <button class="button-decrease" disabled data-tooltip="Зменшити кількість">-</button>
                     <span class="count">1</span>
                     <button class="button-increase" data-tooltip="Збільшити кількість">+</button>
                </div>
-                <div>
-                    <button class="btn-bought btn-bought-or-unbought" data-tooltip="Позначити як куплено">Куплено</button>
+                <div class="switch-div">
+                    <button class="btn-unbought btn-bought-or-unbought" data-tooltip="Позначити як куплено">Куплено</button>
                     <button class="btn-cancel" data-tooltip="Видалити товар">×</button>
                 </div>
             </div>
@@ -60,9 +60,9 @@
 
             <h2>Куплено</h2>
             <div class="bought-product-list product-list">
-                <span class="product-item not-bought">
+                <span class="product-item label-bought">
                      Помідори
-                <span class="amount not-bought">2</span>
+                <span class="amount label-bought">2</span>
                 </span>
             </div>
         </span>
