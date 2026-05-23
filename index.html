@@ -1,16 +1,49 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Homework</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <header>
+        <h1>Кошик</h1>
+    </header>
+
+    <main>
+        <section class="left-side">
+            
+            <fieldset>
+                <legend>Каталог товарів</legend>
+                <form action="/search" method="GET" id="add-field">
+                    <label for="q">Назва товару</label>
+                    <input type="text" id="q" name="q" required>
+                    <button type="submit">Додати</button>
+                </form>
+            </fieldset>
+            
+                <ul>
+
+                </ul>
+                
+        </section>
+
+        <section class="right-side">
+            
+            <h2>Залишилося</h2>
+            <hr>
+            <div class="left-items-section" id="left-items">
+            </div>
+                        
+            <h2>Куплено</h2>
+            <hr>
+            <div class="left-items-section" id="bought-items">
+            </div>
+			
+        </section>
+        <div class="badge">Buy List</div>
+    </main>
 </body>
 </html>
