@@ -1,16 +1,44 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
     <title>My Page</title>
-
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
     <link rel="stylesheet" type="text/css" href="main.css" />
+    <script src="app.js" defer></script>
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <main class="main-container">
+        
+        <section class="left-column">
+            <form class="form" id="shopping-form">
+                <input type="text" id="item-input" placeholder="Назва товару" aria-label="Назва товару" required>
+                <button type="submit">Додати</button>
+            </form>
+            
+            <ul class="items-list" id="items-list"></ul>
+        </section>
+
+        <aside class="sidebar">
+            <div class="stats-block">
+                <h2>Залишилося</h2>
+                <div class="tags-container" id="remaining-container"></div>
+            </div>
+
+            <hr class="divider"> 
+
+            <div class="stats-block">
+                <h2>Куплено</h2>
+                <div class="tags-container" id="bought-container"></div>
+            </div>
+        </aside>
+
+    </main>
+
+    <div class="badge">
+        <span class="badge-title">Buy List</span>
+        <span class="badge-author">Created by:<br>Микола Ващук</span>
+    </div>
+    
 </body>
 </html>
