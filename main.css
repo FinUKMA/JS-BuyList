@@ -297,4 +297,14 @@ button[data-tooltip]:hover::after {
     opacity: 1;
     transform: translate(-50%, 0) scale(1);
 }
+.hidden{
+	display: none !important;
+}
+.input-edit{
+	width: 100%;
+	font-size: 18px;
+	padding: 2px 5px;
+	border:1px solid grey ;
+	border-radius: 3px;
 
+}
