@@ -2,15 +2,42 @@
 <html>
 <head lang="uk">
     <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Page</title>
 
 
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+	<div class="container">
+
+		<div class="firstBlock">
+			<form id="add-form">
+  				<input type="text" id="product-input" placeholder="Назва товару">
+  				<button type="submit" data-tooltip="Додати товар">Додати</button>
+			</form>
+		
+			<div id="product-item"></div>
+		</div>
+
+		<div class="secondBlock">
+			<div class="status">
+				<h3>Залишилось</h3>
+				<div id="product-left"></div>
+			</div>
+			<div class="status">
+				<h3>Куплено</h3>
+				<div id="product-bought"></div>
+			</div>
+		</div>
+
+	</div>
+
+	<div class="badge">
+		<p class="title">Buy List</p>
+		<p class="created">Created by: </p>
+		<p class="author">Radko Daria</p>
+	</div>
+	<script src="javaScript.js"></script>
 </body>
 </html>
