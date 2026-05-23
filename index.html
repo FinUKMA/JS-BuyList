@@ -1,16 +1,43 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuyList - Shopping Cart</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    
+<main class="container">
+    <section class="items-section card">
+        <div class="add-item">
+            <input type="text" id="new-item-input" placeholder="Назва товару" aria-label="Назва товару">
+            <button class="btn-add" id="btn-add" data-tooltip="Додати новий товар">Додати</button>
+        </div>
+        <ul class="items-list" id="items-list"></ul>
+    </section>
+
+    <aside class="stats-section">
+        <div class="card stats-card">
+            <h3>Залишилося</h3>
+            <div class="stats-tags" id="stats-left">
+            </div>
+        </div>
+        <div class="card stats-card">
+            <h3>Куплено</h3>
+            <div class="stats-tags" id="stats-bought">
+            </div>
+        </div>
+    </aside>
+</main>
+
+<div class="badge-container">
+    <div class="badge">
+        <span class="badge-title">BuyList</span>
+        <span class="badge-author">Виконав Паламарчук Ярослав</span>
+    </div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
