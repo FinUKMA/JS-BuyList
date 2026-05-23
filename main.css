@@ -1,5 +1,5 @@
 body {
-	background-color: rgb(175, 175, 175);
+	background-color: #afafaf;
 }
 
 [data-tooltip] {
@@ -72,7 +72,7 @@ body {
 }
 
 .badge:active {
-	background-color: aliceblue;
+	background-color: #f0f8ff;
 	border: 2px solid #d00ad7;
 	color: #d00ad7;
 }
@@ -82,7 +82,7 @@ body {
 }
 
 .add-product-item {
-	color: lightslategray;
+	color: #778899;
 	padding-bottom: 5px;
 	font-size: 20px;
 }
@@ -94,14 +94,14 @@ body {
 
 .button-add {
 	background-color: #2954ca;
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 4px 8px;
 }
 
 .product-item {
 	width: 450px;
-	background-color: rgb(255, 255, 255);
+	background-color: #ffffff;
 	display: inline-block;
 	height: 25px;
 	padding: 5px;
@@ -117,7 +117,7 @@ body {
 }
 
 .amount {
-	background-color: rgb(175, 175, 175);
+	background-color: #afafaf;
 	border-radius: 5px;
 	
 	display: inline-block;
@@ -128,7 +128,7 @@ body {
 
 .plus {
 	background-color: #2ac92f;
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 4px 8px;	
 	border-radius: 15px;
@@ -140,7 +140,7 @@ body {
 
 .minus {
 	background-color: #ca2929;
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 4px 8px;	
 	border-radius: 15px;
@@ -157,7 +157,7 @@ body {
 
 .button-del {
 	background-color: #ca2929;
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 4px 8px;	
 	border-radius: 5px;
@@ -178,7 +178,7 @@ body {
 	width: 450px;
 	margin-top: 20px;
 	padding: 10px;
-	background-color: white;
+	background-color: #ffffff;
 	border-radius: 8px;
 }
 
@@ -193,7 +193,7 @@ body {
 
 .stats-divider {
 	height: 1px;
-	background-color: rgb(175, 175, 175);
+	background-color: #afafaf;
 }
 
 .stats-list {
@@ -205,7 +205,7 @@ body {
 	align-items: center;
 	gap: 8px;
 	padding: 4px 6px;
-	background-color: rgb(175, 175, 175);
+	background-color: #afafaf;
 	border-radius: 6px;
 	margin: 5px;
 }
@@ -215,8 +215,8 @@ body {
 }
 
 .stats-amount {
-	background-color: orange;
-	color: white;
+	background-color: #ffa500;
+	color: #ffffff;
 	padding: 2px 7px;
 	border-radius: 12px;
 	font-weight: bold;
