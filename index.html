@@ -8,70 +8,80 @@
 </head>
 <body>
 
-    <main class="wrap">
-        <section class="left card">
-            <header class="top">
-                <input type="text" class="input" placeholder="Назва товару">
-                <button class="btn-add has-tooltip" data-tooltip="Додати новий товар до списку">Додати</button>
-            </header>
-            
-            <div class="list">
-                <article class="item">
-                    <span class="name done">Помідори</span>
-                    <div class="acts">
-                        <span class="num">2</span>
-                        <button class="btn-state has-tooltip" data-tooltip="Повернути товар до списку покупок">Не куплено</button>
-                    </div>
-                </article>
+    <div class="wrap">
 
-                <article class="item">
+        <div class="left card">
+
+            <div class="top">
+
+                <input type="text" id="new-item-input" class="input" placeholder="Назва товару">
+                <button id="btn-add-new" class="btn-add">Додати</button>
+            </div>
+
+            
+            <ul class="list" id="items-list">
+                
+                <li class="item">
+                    <span class="name done">Помідори</span>
+
+                    <div class="acts">
+
+                        <span class="num">2</span>
+                        <button class="btn-state" data-action="toggle">Не куплено</button>
+                    </div>
+                </li>
+
+                <li class="item">
                     <span class="name">Печиво</span>
                     <div class="acts">
                         <div class="qty">
-                            <button class="btn-icon btn-minus has-tooltip" data-tooltip="Зменшити кількість">−</button>
-                            <span class="num">2</span>
-                            <button class="btn-icon btn-plus has-tooltip" data-tooltip="Збільшити кількість">+</button>
-                        </div>
-                        <button class="btn-state has-tooltip" data-tooltip="Відмітити як куплене">Куплено</button>
-                        <button class="btn-del has-tooltip" data-tooltip="Видалити товар зі списку">×</button>
-                    </div>
-                </article>
 
-                <!-- Товар 3: Сир (Редагується) -->
-                <article class="item">
-                    <span class="name edit">Сир</span>
+                            <button class="btn-icon btn-minus" data-action="minus">−</button>
+                            <span class="num">2</span>
+                            <button class="btn-icon btn-plus" data-action="plus">+</button>
+                        </div>
+
+                        <button class="btn-state" data-action="toggle">Куплено</button>
+                        <button class="btn-del" data-action="delete">×</button>
+                    </div>
+                </li>
+
+                <li class="item">
+                    <span class="name">Сир</span>
                     <div class="acts">
                         <div class="qty">
-                            <button class="btn-icon btn-minus off has-tooltip" data-tooltip="Мінімум 1 товар">−</button>
+
+                            <button class="btn-icon btn-minus off" data-action="minus">−</button>
                             <span class="num">1</span>
-                            <button class="btn-icon btn-plus has-tooltip" data-tooltip="Збільшити кількість">+</button>
+                            <button class="btn-icon btn-plus" data-action="plus">+</button>
                         </div>
-                        <button class="btn-state has-tooltip" data-tooltip="Відмітити як куплене">Куплено</button>
-                        <button class="btn-del has-tooltip" data-tooltip="Видалити товар зі списку">×</button>
+
+                        <button class="btn-state" data-action="toggle">Куплено</button>
+                        <button class="btn-del" data-action="delete">×</button>
                     </div>
-                </article>
-            </div>
-        </section>
-        <aside class="right card">
-            <section class="block">
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="right card">
+            <div class="block">
                 <h2>Залишилося</h2>
-                <div class="tags">
-                    <span class="tag">Печиво <span class="t-num">2</span></span>
-                    <span class="tag">Сир <span class="t-num">1</span></span>
-                </div>
-            </section>
+                <div class="tags" id="left-stats"></div>
+            </div>
             
-            <section class="block">
+            <div class="block">
                 <h2>Куплено</h2>
-                <div class="tags">
-                    <span class="tag done">Помідори <span class="t-num">2</span></span>
-                </div>
-            </section>
-        </aside>
-    </main>
-    <div class="badge">
-        <span class="title">BuyList</span>
-        <span class="user">Made by:<br><strong>Badion Vladyslav</strong></span>
+                <div class="tags" id="right-stats"></div>
+            </div>
+        </div>
     </div>
 
+    <div class="badge">
+        <span class="title">BuyList</span>
+        <span class="user">Зроблено:<br><strong>Badion Vladyslav</strong></span>
+    </div>
+
+    <script src="main.js"></script>
 </body>
+</html>
