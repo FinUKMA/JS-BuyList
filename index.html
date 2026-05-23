@@ -15,63 +15,24 @@
                     <button data-tooltip="Додати товар до списку">Додати</button>
                 </div>
                 
-                <ul>
-                    <li>
-                        <span class="prod-name" id="tomato">Помідори</span>
-                        <div class="quantity-reg">
-                            <span class="prod-quantity-left">2</span>
-                        </div>
-                        <div class="card-status">
-                            <span class="status">Не куплено</span>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="prod-name">Печиво</span>
-
-                        <div class="quantity-reg">
-                            <button class="sub" data-tooltip="Відняти одиницю товару">-</button>
-                            <span class="prod-quantity-left">2</span>
-                            <button class="add" data-tooltip="Додати одиницю товару">+</button>
-                        </div>
-                        <div class="card-status">
-                            <span class="status">Куплено</span>
-                            <button class="discard" data-tooltip="Вилучити товар">&times;</button>
-                        </div>
-                        
-                    </li>
-                    <li>
-                        <span class="prod-name"><input type="text" id="last-input-bar"></span>
-
-                        <div class="quantity-reg">
-                            <button class="sub" data-tooltip="Відняти одиницю товару">-</button>
-                            <span class="prod-quantity-left">2</span>
-                            <button class="add" data-tooltip="Додати одиницю товару">+</button>
-                        </div>
-                        
-                        <div class="card-status">
-                            <span class="status">Куплено</span>
-                            <button class="discard" data-tooltip="Вилучити товар">&times;</button>
-                        </div>
-                    </li>
-                </ul>
+                <ul></ul>
             </div>
 
             <div class="secondary-cont" id="right-cont">
                 <div class="prod-remained">
                     <h2>Залишилося</h2>
                     <div class="prod-list">
-                        <span class="prod-item-rem">Печиво<span class="prod-quantity-right">2</span></span>
-                        <span class="prod-item-rem">Сир<span class="prod-quantity-right">1</span></span>
                     </div>
                 </div>
                 
                 <div class="prod-bought">
                     <h2>Куплено</h2>
                     <div class="prod-list">
-                        <span class="prod-item-bought">Помідори<span class="prod-quantity-right">2</span></span>
                     </div>
                 </div>
-                
+                <div>
+                    <button id="save-btn">Зберегти кошик</button>
+                </div>
             </div>
         </div>
         <div class="badge">
@@ -83,5 +44,6 @@
                 <span class="creator">Ihor Movchan</span> 
             </div>
         </div>
+        <script src="main.js"></script>
     </body>
 </html>

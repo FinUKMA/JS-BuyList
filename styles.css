@@ -73,19 +73,20 @@ li {
     gap: 15px;
 }
 
-.prod-name, #last-input-bar {
+.prod-name, .turn-into-input {
     flex: 1;
     display: flex;
     justify-content: flex-start;
     font-size: large;
     box-sizing: border-box;
+    cursor: pointer;
 }
 
-#tomato {
+.bought {
     text-decoration: line-through;
 }
 
-#last-input-bar {
+.turn-into-input {
     outline: none;
     border-radius: var(--main-border-radius);
     border: 1px solid lightgray;
@@ -95,12 +96,12 @@ li {
     font-size: small;
 }
 
-#last-input-bar:focus {
+.turn-into-input:focus {
     border-color: rgb(70, 210, 245);
     box-shadow: 0 0 8px rgba(102, 175, 233, 0.6);
 }
 
-#last-input-bar:hover {
+.turn-into-input:hover {
     border-color: rgb(70, 210, 245);
 }
 
@@ -128,6 +129,11 @@ li {
     box-shadow: 0px 2px 0px darkred;
 }
 
+.sub-non-active {
+    background-color: lightcoral;
+    box-shadow: none;
+}
+
 .add {
     background-color: rgb(54, 199, 54);
     box-shadow: 0px 2px 0px green;
@@ -151,7 +157,7 @@ li {
     gap: 5px;
 }
 
-.status {
+.status, .buy-btn, #save-btn{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -161,6 +167,19 @@ li {
     border: 1px solid lightgray;
     border-radius: var(--main-border-radius);
     box-shadow: 0px 3px 0px lightgray;
+}
+
+.buy-btn, #save-btn {
+    background-color: rgb(163, 69, 251);
+    border: 1px solid darkviolet;
+    box-shadow: 0px 3px 0px darkviolet;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#save-btn {
+    margin: 7px;
 }
 
 .discard {
