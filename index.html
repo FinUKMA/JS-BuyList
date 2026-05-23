@@ -9,12 +9,12 @@
 	<main class="app-container">
 
 		<section class="product-list">
-			<form class="add-item">
+			<form class="add-item" id="add-item">
 				<input type="text" id="item" placeholder="Назва товару">
-				<button class="btn-add" data-tooltip="Додати товар">Додати</button>
+				<button class="btn-add" type="submit" data-tooltip="Додати товар">Додати</button>
 			</form>
-			<ul class="product-list-items">
-				<li>
+			<ul class="product-list-items" id="product-list-items">
+				<!-- <li>
 					<span class="product-item">Помідори</span>
 					<button class="btn-minus" data-tooltip="Зменшити кількість">-</button>
 					<span class="amount">2</span> 
@@ -37,23 +37,23 @@
 					<button class="btn-plus" data-tooltip="Збільшити кількість">+</button>
 					<button class="btn-bought" data-tooltip="Призначити як куплене">Куплено</button>
 					<button class="btn-remove" data-tooltip="Прибрати товар">x</button>
-				</li>
+				</li> -->
 			</ul>
 		</section>
 
 		<section class="panel">
 			<section class="left-items-panel">
 				<h2>Залишилося</h2>
-				<ul class="left-list">
-					<li class="l-item">Печиво<span class="l-amount">2</span></li>
-					<li class="l-item">Сир<span class="l-amount">1</span></li>
+				<ul class="left-list" id="left-list">
+					<!-- <li class="l-item">Печиво<span class="l-amount">2</span></li>
+					<li class="l-item">Сир<span class="l-amount">1</span></li> -->
 				</ul>
 			</section>
 
 			<section class="bought-items-panel">
 				<h2>Куплено</h2>
-				<ul class="bought-list">
-					<li class="b-item">Помідори<span class="b-amount">2</span></li>
+				<ul class="bought-list" id="bought-list">
+					<!-- <li class="b-item">Помідори<span class="b-amount">2</span></li> -->
 				</ul>
 			</section>
 		</section>
@@ -64,5 +64,6 @@
 		<p class="badge-label">Buy List</p>
 		<p class="badge-author">Created by: Veronika Burmetska</p>
 	</aside>
+	<script src="buy-list.js"></script>
 </body>
 </html>
