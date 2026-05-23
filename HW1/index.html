@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy List</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+
+    <div class="columns-container">
+        
+        <div class="column left-panel">
+            
+            <div class="add-item-row">
+                <input type="text" id="item-input" class="add-input" placeholder="Назва товару">
+                <button id="add-btn" class="btn-add" data-tooltip="Додати новий товар">Додати</button>
+            </div>
+
+            <div class="product-list" id="product-list">
+            </div>
+        </div>
+
+        <div class="column right-panel">
+            
+            <div class="stats-section">
+                <h2>Залишилося</h2>
+                <div class="badges-row" id="left-stats"></div>
+            </div>
+
+            <div class="stats-section">
+                <h2>Куплено</h2>
+                <div class="badges-row" id="bought-stats"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <aside class="badge">
+      <div class="title">Buy List</div>
+      <div class="author">
+        Created by:<br>
+        Yulianna Hnatiuk
+      </div>
+    </aside>
+
+</body>
+</html>
