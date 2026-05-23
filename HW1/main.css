@@ -326,3 +326,24 @@ button[data-tooltip]:hover::after {
         margin-right: 10px;
     }
 }
+
+.product-row.is-bought .product-name {
+    text-decoration: line-through;
+    color: #888;
+    cursor: default;
+}
+
+.btn-circle:disabled {
+    background-color: transparent;
+    color: transparent;
+    cursor: default;
+    border: 1px solid #f2a6a6;
+}
+
+.product-row.is-bought .product-actions {
+    width: auto;
+}
+
+.product-row:not(.is-bought) .product-name {
+    cursor: pointer;
+}
