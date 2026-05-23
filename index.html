@@ -1,16 +1,78 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
+<html lang="en">
+    <head>
+        <title>Buy List</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="main.css">
+    </head>
+    <body>
+        <header>
+            <h1>Buy List</h1>
+        </header>
+        <div class="layout">
 
+            <main class="card">
+            <!--Ліва колонка, кошик-->
 
-    <link rel="stylesheet" type="text/css" href="main.css" />
-</head>
-<body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
-</body>
+                <form class="add-row">
+                <!--Рядок з пошуком та додаванням-->
+                    <input class="input-find" type="text" placeholder="Product name">
+                    <button type="submit" class="btn-add" data-tooltip="Add the product">Add</button>
+                </form>
+
+                <ul class="product-list">
+                    <!--Шаблон створення нового елемента при додаванні-->
+                    <template id="template-product-row">
+                        <li class="product-row">
+                            <div class="product-name"></div>
+                            <div class="quantity">
+                                <button type="button" class="btn-minus" disabled data-tooltip="Decrease the number">-</button>
+                                <div class="quantity-num">1</div>
+                                <button type="button" class="btn-plus" data-tooltip="Increase the number">+</button>
+                            </div>
+                            <div class="actions">
+                                <button type="button" class="btn-status" data-tooltip="Change the status">Buy</button>
+                                <button type="button" class="btn-del" data-tooltip="Delete the product">⨯</button>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </main>
+
+            <aside class="sidebar">
+            <!--Права колонка, список-->
+                <!--Шаблон створення статистики продукту-->
+                <template id="template-sidebar-product">
+                    <div class="product-tag">
+                            <span class="product-name"></span>
+                            <span class="num-tag"></span>
+                    </div>
+                </template>
+
+                <section class="sidebar-left-to-buy">
+                    <h2 class="sidebar-title">Left to buy:</h2>
+                        <div class="product-tags">
+                        </div>
+                </section>
+
+                <section class="sidebar-bought">
+                    <h2 class="sidebar-title">Bought:</h2>
+                        <div class="product-tags">
+                        </div>
+                </section>
+            </aside>
+
+        </div>
+
+        <div class="badge">
+            <div class="badge-content">
+                <div class="badge-title">Buy List</div>
+                <div class="badge-creator">Created by:<br>Julia Sakharova</div>
+            </div>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+
 </html>
