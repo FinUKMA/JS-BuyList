@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head lang="uk">
+<head lang="en">
     <meta charset="UTF-8">
     <title>My Page</title>
 
@@ -8,9 +8,30 @@
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+	<div class="block">
+		<div class="add-product-item">
+			<input type="text" class="text_input" data-tooltip="Input item you want to add">
+			<button value="Save" class="button-add" data-tooltip="Button to add an item">Add</button>
+		</div>
+	</div>
+
+	<div class="stats-section">
+		<div class="stats-group">
+			<div class="stats-title">To Buy</div>
+			<div class="stats-list" id="stats-left"></div>
+		</div>
+		<div class="stats-divider"></div>
+		<div class="stats-group">
+			<div class="stats-title">Bought</div>
+			<div class="stats-list" id="stats-bought"></div>
+		</div>
+	</div>
+
+	<button class="badge" data-tooltip="badge">
+		<b>Buy List</b>
+		<span class="badge-by">Created by:</span>
+		<span class="badge-name">Jane K.</span>
+	</button>
+	<script src=".js"></script>
 </body>
 </html>

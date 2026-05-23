@@ -1,17 +1,232 @@
+body {
+	background-color: rgb(175, 175, 175);
+}
+
+[data-tooltip] {
+    position: relative;
+    cursor: pointer;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 0%;
+    border: none;
+	background-color: #d00ad7;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  
+    opacity: 0;
+    transition: 1s;
+    pointer-events: none;
+}
+
+[data-tooltip]:hover::after {
+    display: block;
+    position: absolute;
+    padding: 7px;
+    border-radius: 7px;
+	opacity: 1;
+}
+
+.badge {
+	border: none;
+	background-color: #d00ad7;
+    color: #ffffff;
+    border-radius: 10px 10px 0px 0;
+    font-size: 16px;
+	padding: 13px;
+	position: fixed;
+	bottom: 0;
+	left: 5px;
+	text-align: left;
+	transition: background-color 1s, height 2s linear;
+}
+
+.badge-by {
+	display: block;
+	font-size: 10px;
+	margin: 10px 0 2px 0;
+	visibility: hidden;
+	height: 0;
+	transition: height 2s linear;
+}
+
+.badge-name{
+	display: block;
+	visibility: hidden;
+	height: 0;
+	transition: height 2s linear;
+}
+
+.badge:hover {
+	background-color: #2954ca;
+}
+
+.badge:hover .badge-by, .badge:hover .badge-name {
+	visibility: visible;
+	height: auto;
+}
+
+.badge:active {
+	background-color: aliceblue;
+	border: 2px solid #d00ad7;
+	color: #d00ad7;
+}
+
+.badge:active b {
+	display: none;
+}
+
+.add-product-item {
+	color: lightslategray;
+	padding-bottom: 5px;
+	font-size: 20px;
+}
+
+.text_input {
+	width: 300px;
+	padding: 3px;
+}
+
+.button-add {
+	background-color: #2954ca;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+}
+
 .product-item {
-	background-color: gray;
+	width: 450px;
+	background-color: rgb(255, 255, 255);
 	display: inline-block;
 	height: 25px;
 	padding: 5px;
 	border-radius: 5px;
+	margin: 0px 0px 5px 0px;
+	position: relative;
+}
+
+.amount-block {
+	display: inline-block;
+	position: absolute;
+	right: 40%;
 }
 
 .amount {
-	background-color: yellow;
-	border-radius: 10px;
+	background-color: rgb(175, 175, 175);
+	border-radius: 5px;
 	
 	display: inline-block;
 	height: 20px;
 	width: 20px;
 	text-align: center;
+}
+
+.plus {
+	background-color: #2ac92f;
+    color: white;
+    border: none;
+    padding: 4px 8px;	
+	border-radius: 15px;
+}
+
+.plus:hover {
+	background-color: #166818;
+}
+
+.minus {
+	background-color: #ca2929;
+    color: white;
+    border: none;
+    padding: 4px 8px;	
+	border-radius: 15px;
+}
+
+.minus:hover {
+	background-color: #991e1e;
+}
+
+.button-bought {
+	position: absolute;
+	right: 15%;
+}
+
+.button-del {
+	background-color: #ca2929;
+    color: white;
+    border: none;
+    padding: 4px 8px;	
+	border-radius: 5px;
+	float: right;
+}
+
+.button-del:hover {
+	background-color: #991e1e;
+}
+
+.minus:disabled,
+.plus:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.stats-section {
+	width: 450px;
+	margin-top: 20px;
+	padding: 10px;
+	background-color: white;
+	border-radius: 8px;
+}
+
+.stats-group {
+	padding: 10px 0;
+}
+
+.stats-title {
+	font-weight: bold;
+	margin-bottom: 8px;
+}
+
+.stats-divider {
+	height: 1px;
+	background-color: rgb(175, 175, 175);
+}
+
+.stats-list {
+	display: block;
+}
+
+.stats-item {
+	display: inline-block;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 6px;
+	background-color: rgb(175, 175, 175);
+	border-radius: 6px;
+	margin: 5px;
+}
+
+.stats-product-name {
+	font-size: 14px;
+}
+
+.stats-amount {
+	background-color: orange;
+	color: white;
+	padding: 2px 7px;
+	border-radius: 12px;
+	font-weight: bold;
+	text-align: center;
+}
+
+.product-item.bought .product-name {
+	text-decoration: line-through;
+}
+
+.product-item.bought .amount-block, .product-item.bought .button-del {
+	display: none;
 }
