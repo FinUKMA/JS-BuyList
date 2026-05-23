@@ -1,16 +1,112 @@
 <!DOCTYPE html>
 <html>
 <head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
+	<meta charset="UTF-8">
+	<title>My Page</title>
 
 
-    <link rel="stylesheet" type="text/css" href="main.css" />
+	<link rel="stylesheet" type="text/css" href="main.css"/>
+	<script src="index.js"></script>
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+
+<div class="main-container">
+	<div class="container left-field">
+		<section class="shop-list">
+			<div class="input-container">
+				<input type="text" aria-label="назва товару">
+				<button class="btn btn-add">Додати</button>
+			</div>
+
+			<ul class="product-list">
+				<li class="product-row">
+					<div class="product-info">
+						<span class="product-name product-name-excluded">Помідори</span>
+					</div>
+					<div class="quantity-controls">
+						<button class="btn-round btn-minus">&minus;</button>
+						<span class="amount-2">2</span>
+						<button class="btn-round btn-plus">&plus;</button>
+					</div>
+					<div class="action-controls">
+						<button class="btn btn-status">Нe куплено</button>
+						<button class="btn btn-remove hidden-controls">&times;</button>
+					</div>
+				</li>
+
+
+				<li class="product-row">
+					<div class="product-info">
+						<span class="product-name">Печиво</span>
+					</div>
+					<div class="quantity-controls">
+						<button class="btn-round btn-minus">&minus;</button>
+						<span class="amount-2">2</span>
+						<button class="btn-round btn-plus">&plus;</button>
+					</div>
+					<div class="action-controls">
+						<button class="btn btn-status">Куплено</button>
+						<button class="btn btn-remove">&times;</button>
+					</div>
+
+				</li>
+
+				<li class="product-row">
+					<div class="product-info">
+						<span class="product-name">Сир</span>
+					</div>
+
+					<div class="quantity-controls">
+						<button class="btn-round disabled">&minus;</button>
+						<span class="amount-2">1</span>
+						<button class="btn-round btn-plus">&plus;</button>
+					</div>
+					<div class="action-controls">
+						<button class="btn btn-status">Куплено</button>
+						<button class="btn btn-remove">&times;</button>
+					</div>
+				</li>
+			</ul>
+		</section>
+
+
+	</div>
+	<div class="container right-field">
+		<section class="checklist">
+			<h3>Залишилося</h3>
+			<hr>
+			<span class="checklist-row" >
+
+                <span class="product-item">
+                    Печиво
+                    <span class="amount">2</span>
+                </span>
+                <span class="product-item">
+                    Сир
+                    <span class="amount">1</span>
+                </span>
+            </span>
+
+			<h3>Куплено</h3>
+			<hr>
+			<span class="checklist-row" >
+
+                <span class="product-item">
+                    Печиво
+                    <span class="amount">2</span>
+                </span>
+                <span class="product-item">
+                    Сир
+                    <span class="amount">1</span>
+                </span>
+            </span>
+		</section>
+	</div>
+
+
+</div>
+<section class="badge">
+	<p>Developed by Ihor Horiidenko</p>
+</section>
 </body>
 </html>
