@@ -1,16 +1,87 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy List</title>
+    <link rel="stylesheet" type="text/css" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+
+    <div class="wrap">
+
+        <div class="left card">
+
+            <div class="top">
+
+                <input type="text" id="new-item-input" class="input" placeholder="Назва товару">
+                <button id="btn-add-new" class="btn-add">Додати</button>
+            </div>
+
+            
+            <ul class="list" id="items-list">
+                
+                <li class="item">
+                    <span class="name done">Помідори</span>
+
+                    <div class="acts">
+
+                        <span class="num">2</span>
+                        <button class="btn-state" data-action="toggle">Не куплено</button>
+                    </div>
+                </li>
+
+                <li class="item">
+                    <span class="name">Печиво</span>
+                    <div class="acts">
+                        <div class="qty">
+
+                            <button class="btn-icon btn-minus" data-action="minus">−</button>
+                            <span class="num">2</span>
+                            <button class="btn-icon btn-plus" data-action="plus">+</button>
+                        </div>
+
+                        <button class="btn-state" data-action="toggle">Куплено</button>
+                        <button class="btn-del" data-action="delete">×</button>
+                    </div>
+                </li>
+
+                <li class="item">
+                    <span class="name">Сир</span>
+                    <div class="acts">
+                        <div class="qty">
+
+                            <button class="btn-icon btn-minus off" data-action="minus">−</button>
+                            <span class="num">1</span>
+                            <button class="btn-icon btn-plus" data-action="plus">+</button>
+                        </div>
+
+                        <button class="btn-state" data-action="toggle">Куплено</button>
+                        <button class="btn-del" data-action="delete">×</button>
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="right card">
+            <div class="block">
+                <h2>Залишилося</h2>
+                <div class="tags" id="left-stats"></div>
+            </div>
+            
+            <div class="block">
+                <h2>Куплено</h2>
+                <div class="tags" id="right-stats"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="badge">
+        <span class="title">BuyList</span>
+        <span class="user">Зроблено:<br><strong>Badion Vladyslav</strong></span>
+    </div>
+
+    <script src="main.js"></script>
 </body>
 </html>
