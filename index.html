@@ -1,16 +1,40 @@
 <!DOCTYPE html>
 <html>
-<head lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+    <title>Buy List</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+
+    <div class="container">
+        <div class="left-column">
+            <div class="add-form">
+                <input type="text" id="add-input" placeholder="Назва товару">
+                <button id="add-btn" data-tooltip="Додати новий товар">Додати</button>
+            </div>
+            
+            <div id="items-list"></div>
+        </div>
+
+        <div class="right-column">
+            <div class="stat-box">
+                <h2>Залишилося</h2>
+                <div id="left-to-buy-list"></div>
+            </div>
+            
+            <div class="stat-box">
+                <h2>Куплено</h2>
+                <div id="bought-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="badge">
+        <div class="badge-title">Buy List</div>
+        <div class="badge-author">Created by:<br>Пожаров Костянтин</div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
