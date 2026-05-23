@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
     <title>My Page</title>
 
@@ -8,9 +8,20 @@
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+	<main class="page">
+        <h1 class="page-title">Список покупок</h1>
+        <section class="left_card">
+            <label for="product_name">Назва товару</label>
+            <input id="product_name" type="text" placeholder="Нaзвва товару">
+            <button class="add" type="button" data-tooltip="Додати товар">Додати</button>
+            <div class="shopping-list"></div>
+        </section>
+        <aside class="right_card">
+        </aside>
+        <div class="author-badge" data-author="Роботу виконала: Танчук Уляна">
+            BuyList
+        </div>
+    </main>
+    <script src="main.js"></script>
 </body>
 </html>
