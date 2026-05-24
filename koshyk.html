@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Кошик покупок</title>
+</head>
+<body>
+    <div class="main">
+        <div class="input_field">
+        <input class="main_inp" id="main_inp" placeholder="Назва товару"/>
+        <button class="add_prod" type="button" for="main_inp" data-tooltip="Додати продукт (ENTER)">Додати</button>
+        </div>
+        <ul class="main_list" id="main_list">
+            <li class="main_bought">
+                <span class="li_text">Помідори</span>
+                <button hidden class="sub_quantity" for="main_quantity" type="button" data-tooltip="Зменшити кількість на 1">-</button>
+                <span class="main_quantity" id="main_quantity">2</span>
+                <button hidden class="add_quantity" for="main_quantity" type="button" data-tooltip="Збільшити кількість на 1">+</button>
+                <button hidden class="buy" type="button" data-tooltip="Купити продукт">Куплено</button>
+                <button hidden class="delete" type="button" data-tooltip="Видалити продукт">x</button>
+                <button class="reverse_buy" type="button" data-tooltip="Відмінити покупку">Не куплено</button>
+            </li>
+            <li class="main_not_bought">
+                <span class="li_text">Печиво</span>
+                <button class="sub_quantity" for="main_quantity" type="button" data-tooltip="Зменшити кількість на 1">-</button>
+                <span class="main_quantity" id="main_quantity">2</span>
+                <button class="add_quantity" for="main_quantity" type="button" data-tooltip="Збільшити кількість на 1">+</button>
+                <button class="buy" type="button" data-tooltip="Купити продукт">Куплено</button>
+                <button class="delete" type="button" data-tooltip="Видалити продукт">x</button>
+                <button hidden class="reverse_buy" type="button" data-tooltip="Відмінити покупку">Не куплено</button>
+            </li>
+            <li class="main_not_bought">
+                <span class="li_text">Сир</span>
+                <button class="sub_quantity" for="main_quantity" type="button" data-tooltip="Зменшити кількість на 1">-</button>
+                <span class="main_quantity" id="main_quantity">2</span>
+                <button class="add_quantity" for="main_quantity" type="button" data-tooltip="Збільшити кількість на 1">+</button>
+                <button class="buy" type="button" data-tooltip="Купити продукт">Куплено</button>
+                <button class="delete" type="button" data-tooltip="Видалити продукт">x</button>
+                <button hidden class="reverse_buy" type="button" data-tooltip="Відмінити покупку">Не куплено</button>
+            </li>   
+        </ul>
+    </div>
+    <div class="statistic">  
+        <h3 class="stat_rem_label">Залишилося</h2>
+        <ul class="stat_rem">
+        </ul>    
+        <h3 class="stat_bought_label">Куплено</h2>
+        <ul class="stat_bought">
+        </ul>   
+    </div>
+    <div class="badge_container">
+        <div class="badge">
+            <h2 class="web_part">Buy List</h2>
+            <p class="print_part">
+                Created by:<br>
+                Ластівка Іван
+            </p>
+        </div>s
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
