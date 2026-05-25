@@ -1,16 +1,34 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
     <title>My Page</title>
-
-
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <div class="app-container">
+        <div class="left-panel">
+            <div class="add-row">
+                <input type="text" class="add-input" placeholder="Назва товару">
+                <button class="add-btn with-tooltip" data-tooltip="Додати новий товар">Додати</button>
+            </div>
+            <div id="items-container"></div>
+        </div> 
+        <div class="right-panel">
+            <div class="stats-block">
+                <h2>Залишилося</h2>
+                <div class="badge-list" id="left-stats"></div>
+            </div>
+            <hr class="divider"> 
+            <div class="stats-block">
+                <h2>Куплено</h2>
+                <div class="badge-list" id="bought-stats"></div>
+            </div>
+        </div>
+    </div>
+    <span class="badge">
+        Buy List
+    </span>
+    <script src="script.js"></script>
 </body>
 </html>
