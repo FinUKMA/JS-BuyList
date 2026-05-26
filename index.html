@@ -1,16 +1,80 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
+    <title>Buy List</title>
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+    <div class="container">
+        <section class="left-panel">
+            <div class="add-item-container">
+                <input type="text" class="add-input" placeholder="Назва товару">
+                <button class="add-button">Додати</button>
+            </div>
+            
+            <ul class="items-list">
+                <li class="item-row">
+                    <span class="item-title crossed-out">Помідори</span>
+                    <div class="quantity-controls">
+                        <span class="quantity-value">2</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="status-btn" data-tooltip="Не куплено">Не куплено</button>
+                    </div>
+                </li>
+
+                <li class="item-row">
+                    <span class="item-title">Печиво</span>
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus" data-tooltip="Зменшити">−</button>
+                        <span class="quantity-value">2</span>
+                        <button class="qty-btn plus" data-tooltip="Збільшити">+</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="status-btn" data-tooltip="Куплено">Куплено</button>
+                        <button class="delete-btn" data-tooltip="Видалити">×</button>
+                    </div>
+                </li>
+
+                <li class="item-row">
+                    <input type="text" class="item-title-edit" value="Сир">
+                    <div class="quantity-controls">
+                        <button class="qty-btn minus faded" data-tooltip="Зменшити">−</button>
+                        <span class="quantity-value">1</span>
+                        <button class="qty-btn plus" data-tooltip="Збільшити">+</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="status-btn" data-tooltip="Куплено">Куплено</button>
+                        <button class="delete-btn" data-tooltip="Видалити">×</button>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="right-panel">
+            <div class="stats-card">
+                <h2>Залишилося</h2>
+                <div class="stats-items-list">
+                    <span class="stat-badge">Печиво <span class="stat-qty">2</span></span>
+                    <span class="stat-badge">Сир <span class="stat-qty">1</span></span>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <h2>Куплено</h2>
+                <div class="stats-items-list">
+                    <span class="stat-badge crossed-out">Помідори <span class="stat-qty">2</span></span>
+                </div>
+            </div>           
+        </section>
+    </div>
+
+    <div class="author-badge">
+        <span class="badge-title">Buy List</span>
+        <span class="badge-author">Created by:<br>Vadim Dudar</span>
+    </div>
+
+    <script src="main.js"></script>
 </body>
 </html>
