@@ -8,9 +8,41 @@
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
-</body>
+
+<div class="badge">
+    <div class="badge-title">Buy List</div>
+    <div class="badge-author">Created by:<br>Коротков Андрій</div>
+</div>
+
+<div class="main-container">
+    <div class="left-column">
+        <div class="add-panel">
+            <label for="product-input">Новий товар:</label>
+            <input type="text" id="product-input" placeholder="Назва товару">
+            <button class="add-btn" id="add-btn" data-tooltip="Додати новий товар">Додати</button>
+        </div>
+        
+        <div id="items-list"></div>
+
+    </div>
+
+    <div class="right-column">
+        
+        <div class="stats-box">
+            <h3 class="stats-title">Залишилося</h3>
+            <div class="stats-items" id="stats-unbought"></div>
+        </div>
+
+        <div class="stats-box">
+            <h3 class="stats-title">Куплено</h3>
+            <div class="stats-items" id="stats-bought"></div>
+        </div>
+    </div>
+
+    </div>
+</div>
+
+    <script src="main.js"></script>
+
+    </body>
 </html>
