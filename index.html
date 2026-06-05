@@ -1,16 +1,72 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
-    <meta charset="UTF-8">
-    <title>My Page</title>
-
-
-    <link rel="stylesheet" type="text/css" href="main.css" />
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BuyList — кошик покупок</title>
+  <link rel="stylesheet" href="main.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+  <header class="visually-hidden">
+    <h1>BuyList — сервіс керування покупками</h1>
+  </header>
+
+  <main class="layout">
+    <section class="column column-main" aria-labelledby="shopping-title">
+      <h2 id="shopping-title" class="section-title">Список покупок</h2>
+
+      <form class="add-item-form" id="add-item-form" autocomplete="off">
+        <div class="field">
+          <label class="field-label" for="item-name">Назва товару</label>
+          <div class="input-group">
+            <input
+              id="item-name"
+              class="item-input"
+              type="text"
+              name="item-name"
+              placeholder="Назва товару"
+              aria-label="Назва товару"
+            >
+            <button
+              type="submit"
+              class="control-button"
+              data-tooltip="Додати новий товар"
+              aria-label="Додати новий товар"
+            >
+              Додати
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <ul class="items-list" id="items-list" aria-live="polite"></ul>
+    </section>
+
+    <aside class="column column-side" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="section-title">Підсумок</h2>
+
+      <section class="summary-section" aria-labelledby="left-title">
+        <h3 id="left-title" class="summary-title">Залишилося</h3>
+        <ul class="summary-tags-container" id="remaining-summary"></ul>
+      </section>
+
+      <section class="summary-section" aria-labelledby="bought-title">
+        <h3 id="bought-title" class="summary-title">Куплено</h3>
+        <ul class="summary-tags-container" id="bought-summary"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div class="badge" aria-hidden="true">
+    <div class="badge-inner">
+      <span class="badge-front">BuyList</span>
+      <span class="badge-back">Щербак Михайло</span>
+    </div>
+  </div>
+
+  <footer class="visually-hidden">
+    <p>© 2026 BuyList App. Всі права захищені.</p>
+  </footer>
 </body>
 </html>
