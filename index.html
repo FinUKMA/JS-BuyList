@@ -1,16 +1,75 @@
 <!DOCTYPE html>
-<html>
-<head lang="uk">
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошик покупок</title>
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
 <body>
-	<span class="product-item">
-		Apple
-		<span class="amount">4</span>
-	</span>
+
+    <main class="app-container">
+        <section class="products-section">
+            <div class="add-item-box">
+                <input type="text" placeholder="Назва товару" aria-label="Назва нового товару" class="input-field" />
+                <button type="button" class="btn-add" data-tooltip="Додати товар до списку">Додати</button>
+            </div>
+
+            <div class="products-list">
+                <div class="product-row bought">
+                    <span class="product-name">Помідори</span>
+                    <div class="controls">
+                        <span class="amount-badge" style="grid-column: 2;">2</span>
+                        <button type="button" class="btn-status" style="grid-column: 4;" data-tooltip="Повернути в список залишившихся">Не куплено</button>
+                    </div>
+                </div>
+
+                <div class="product-row">
+                    <span class="product-name">Печиво</span>
+                    <div class="controls">
+                        <button type="button" class="btn-minus" aria-label="Зменшити кількість" data-tooltip="Зменшити">-</button>
+                        <span class="amount-badge">2</span>
+                        <button type="button" class="btn-plus" aria-label="Збільшити кількість" data-tooltip="Збільшити">+</button>
+                        <button type="button" class="btn-status active" data-tooltip="Позначити як куплене">Куплено</button>
+                        <button type="button" class="btn-delete" aria-label="Видалити товар" data-tooltip="Видалити зі списку">×</button>
+                    </div>
+                </div>
+
+                <div class="product-row">
+                    <input type="text" value="Сир" aria-label="Редагувати назву товару" class="input-edit" />
+                    <div class="controls">
+                        <button type="button" class="btn-minus disabled" disabled aria-label="Зменшити кількість" data-tooltip="Мінімум 1">-</button>
+                        <span class="amount-badge">1</span>
+                        <button type="button" class="btn-plus" aria-label="Збільшити кількість" data-tooltip="Збільшити">+</button>
+                        <button type="button" class="btn-status active" data-tooltip="Позначити як куплене">Куплено</button>
+                        <button type="button" class="btn-delete" aria-label="Видалити товар" data-tooltip="Видалити зі списку">×</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="summary-section">
+            <div class="summary-card">
+                <h2>Залишилося</h2>
+                <div class="summary-tags">
+                    <span class="product-tag">Печиво <span class="tag-count">2</span></span>
+                    <span class="product-tag">Сир <span class="tag-count">1</span></span>
+                </div>
+                
+                <hr class="summary-divider" />
+                
+                <h2>Куплено</h2>
+                <div class="summary-tags">
+                    <span class="product-tag bought">Помідори <span class="tag-count">2</span></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="author-badge" tabindex="0">
+        <span class="badge-text-main">Buy List</span>
+        <span class="badge-text-author">Виконано: Мартинов Богдан</span>
+    </div>
+    <script src="main.js"></script>
 </body>
 </html>
