@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-UK">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Гра Судоку</title>
+        <link rel="stylesheet" href="bonus.css">
+
+        <!--WebDataRocks-->
+        <link href="https://cdn.webdatarocks.com/latest/webdatarocks.min.css" rel="stylesheet"/>
+        <script src="https://cdn.webdatarocks.com/latest/webdatarocks.toolbar.min.js"></script>
+        <script src="https://cdn.webdatarocks.com/latest/webdatarocks.js"></script>
+    </head>
+    <body>
+        <div id="start-screen">
+            <h1>SUDOKU</h1>
+
+            <section class="difficulty">
+                <label for="difficulty-select">Choose difficulty: </label>
+                <select id="difficulty-select">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </section>
+
+            <section class="start">
+               <button id="start-bttn" type="button">Start</button>
+            </section>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <div id="sudoku"></div>
+            <button id="exit-bttn" type="button">Exit</button>
+            <template class="input-template">
+                <input class="user-input" name="user-number-input" type="text" pattern="[1-9]{1}" maxlength="1">
+            </template>
+        </div>
+
+        <div id="win-creen">
+            <dialog id="win-dialog">
+                <button id="close-dialog-bttn">X</button>
+                <h2>You won!</h2>
+            </dialog>
+        </div>
+
+        <script src="bonus.js"></script>
+    </body>
+</html>
