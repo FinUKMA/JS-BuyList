@@ -1,0 +1,66 @@
+* {
+    box-sizing: border-box;
+}
+
+#pivotContainer .wdr-cell {
+    padding: 0 !important;
+    border: 1px solid lightgray !important;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+    gap: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    border: 1px solid lightblue;
+    width: 30%;
+    border-radius: 6px;
+    background-color: aliceblue;
+}
+
+#game-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 480px;
+    height: 504px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#pivotContainer {
+    width: 100%;
+    height: 100%;
+}
+
+.value-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    background-color: #3498db;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.value-cell:hover {
+    background-color: #2980b9;
+}
+
+.empty-cell {
+    height: 100%;
+    width: 100%;
+}
