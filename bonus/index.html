@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💣 Сапер — Minesweeper на WebDataRocks</title>
+    <meta name="description" content="Класична гра Сапер (Minesweeper) 9×9 з 10 мінами, побудована на основі зведеної таблиці WebDataRocks.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.webdatarocks.com/latest/webdatarocks.min.css" rel="stylesheet"/>
+    <script src="https://cdn.webdatarocks.com/latest/webdatarocks.toolbar.min.js"></script>
+    <script src="https://cdn.webdatarocks.com/latest/webdatarocks.js"></script>
+
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <div id="game-header">
+        <h1 id="game-title">💣 САПЕР</h1>
+        <div id="scoreboard">
+            <div class="score-cell" id="mine-counter-box">
+                <span class="score-label">🚩 Міни</span>
+                <span class="score-value" id="mine-counter">10</span>
+            </div>
+
+            <div class="score-cell" id="mode-toggle-box">
+                <button id="mode-toggle" title="Перемикач: Копати / Прапорець">
+                    <span id="mode-icon">⛏️</span>
+                    <span id="mode-text">Копати</span>
+                </button>
+            </div>
+
+            <div class="score-cell" id="restart-box">
+                <button id="restart-btn" title="Нова гра">
+                    <span id="face">🙂</span>
+                </button>
+            </div>
+
+            <div class="score-cell" id="timer-box">
+                <span class="score-label">⏱️ Час</span>
+                <span class="score-value" id="timer">000</span>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div id="pivot-wrapper">
+        <div id="wdr-container"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
